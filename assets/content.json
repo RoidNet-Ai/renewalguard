@@ -1,0 +1,729 @@
+{
+ "chapters": [
+  {
+   "id": "start",
+   "titleEn": "Start with what already charges you",
+   "titleAr": "ابدأ بما يخصم منك فعلاً",
+   "subtitleEn": "Most people underestimate by half. The bank statement is the honest list.",
+   "subtitleAr": "معظم الناس يقللون التقدير إلى النصف. كشف الحساب هو القائمة الصادقة.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Read three months of statements",
+     "titleAr": "اقرأ ثلاثة أشهر من الكشوف",
+     "bodyEn": "Recurring charges repeat in the same week each month. Reading three months catches the quarterly ones too, which are the easiest to forget.",
+     "bodyAr": "الخصومات المتكررة تتكرر في الأسبوع نفسه كل شهر. قراءة ثلاثة أشهر تكشف أيضاً الاشتراكات الربع سنوية، وهي الأسهل في النسيان.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Open the last three statements",
+       "ar": "افتح آخر ثلاثة كشوف"
+      },
+      {
+       "id": "a1t2",
+       "en": "Mark every repeating charge",
+       "ar": "علّم كل خصم متكرر"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "Add each one with its real date",
+     "titleAr": "أضف كل واحد بتاريخه الحقيقي",
+     "bodyEn": "The next charge date, not the date you subscribed. A subscription added with a wrong date is a reminder that fires too late.",
+     "bodyAr": "تاريخ الخصم القادم، لا تاريخ الاشتراك. الاشتراك بتاريخ خاطئ تذكير يصل متأخراً.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Add every charge found",
+       "ar": "أضف كل خصم وجدته"
+      },
+      {
+       "id": "a2t2",
+       "en": "Set the next charge date",
+       "ar": "اضبط تاريخ الخصم القادم"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "Look at the yearly total once",
+     "titleAr": "انظر إلى الإجمالي السنوي مرة",
+     "bodyEn": "Multiply each monthly one by twelve and add them up. That number is the argument for cancelling two of them, and it is usually a surprise.",
+     "bodyAr": "اضرب كل شهري في اثني عشر واجمعها. هذا الرقم هو حجة إلغاء اثنين منها، وغالباً يكون مفاجئاً.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Calculate the yearly cost",
+       "ar": "احسب التكلفة السنوية"
+      },
+      {
+       "id": "a3t2",
+       "en": "Write down the total",
+       "ar": "دوّن الإجمالي"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "titleEn": "Name the ones you actually use",
+     "titleAr": "سمِّ التي تستخدمها فعلاً",
+     "bodyEn": "Usage is the only test that matters. If you cannot remember the last time you opened it, it is a candidate for cancellation this week.",
+     "bodyAr": "الاستخدام هو الاختبار الوحيد المهم. إن لم تتذكر آخر مرة فتحته، فهو مرشح للإلغاء هذا الأسبوع.",
+     "tasks": [
+      {
+       "id": "a4t1",
+       "en": "Mark each one used or unused",
+       "ar": "علّم كل واحد مستخدم أو غير مستخدم"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trial",
+   "titleEn": "The free trial trap",
+   "titleAr": "فخ التجربة المجانية",
+   "subtitleEn": "A trial is a payment with a delay.",
+   "subtitleAr": "التجربة المجانية دفعة مؤجلة.",
+   "items": [
+    {
+     "id": "b1",
+     "titleEn": "Add the trial the day you start it",
+     "titleAr": "أضف التجربة يوم بدئها",
+     "bodyEn": "A trial you add on day one has a date you can see. A trial you mean to add later is the one that charges you.",
+     "bodyAr": "التجربة التي تضيفها في يومها الأول لها تاريخ تراه. التجربة التي تنوي إضافتها لاحقاً هي التي تخصم منك.",
+     "tasks": [
+      {
+       "id": "b1t1",
+       "en": "Add the trial with its end date",
+       "ar": "أضف التجربة بتاريخ نهايتها"
+      },
+      {
+       "id": "b1t2",
+       "en": "Mark it as a free trial",
+       "ar": "علّمها كتجربة مجانية"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "titleEn": "Set the reminder before the last day",
+     "titleAr": "اضبط التذكير قبل اليوم الأخير",
+     "bodyEn": "Cancelling on the final day fails when the store is slow or the page is broken. Decide two days early, when you still have room.",
+     "bodyAr": "الإلغاء في اليوم الأخير يفشل حين يكون المتجر بطيئاً أو الصفحة معطلة. قرر قبل يومين، حين يبقى لديك متسع.",
+     "tasks": [
+      {
+       "id": "b2t1",
+       "en": "Set a reminder two days early",
+       "ar": "اضبط تذكيراً قبل يومين"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "titleEn": "Know where the trial was started",
+     "titleAr": "اعرف من أين بدأت التجربة",
+     "bodyEn": "A trial started inside an app store is cancelled in that store's subscription settings, not on the service's website. Write down which one it was.",
+     "bodyAr": "التجربة التي بدأت من متجر التطبيقات تُلغى في إعدادات اشتراكات المتجر نفسه، لا في موقع الخدمة. اكتب أي متجر كان.",
+     "tasks": [
+      {
+       "id": "b3t1",
+       "en": "Note the store or the service",
+       "ar": "دوّن المتجر أو الخدمة"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "titleEn": "Check what the trial converts to",
+     "titleAr": "تحقق إلى ماذا تتحول التجربة",
+     "bodyEn": "The price after the trial is often higher than the price shown on the trial page. Read the renewal line before you agree.",
+     "bodyAr": "السعر بعد التجربة غالباً أعلى من السعر المعروض في صفحة التجربة. اقرأ سطر التجديد قبل الموافقة.",
+     "tasks": [
+      {
+       "id": "b4t1",
+       "en": "Write the price after the trial",
+       "ar": "اكتب السعر بعد التجربة"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "titleEn": "Cancel the trial you do not need today",
+     "titleAr": "ألغِ التجربة التي لا تحتاجها اليوم",
+     "bodyEn": "Most stores let you cancel immediately and keep the remaining trial days. Cancelling early is not losing the trial; it is keeping the decision.",
+     "bodyAr": "معظم المتاجر تتيح الإلغاء فوراً والاحتفاظ بأيام التجربة المتبقية. الإلغاء المبكر ليس خسارة للتجربة بل حفظ للقرار.",
+     "tasks": [
+      {
+       "id": "b5t1",
+       "en": "Cancel the ones you will not keep",
+       "ar": "ألغِ ما لن تحتفظ به"
+      },
+      {
+       "id": "b5t2",
+       "en": "Mark it handled",
+       "ar": "علّمه معالَجاً"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cancel",
+   "titleEn": "Cancel properly",
+   "titleAr": "ألغِ بالطريقة الصحيحة",
+   "subtitleEn": "A cancelled subscription is a confirmation, not an intention.",
+   "subtitleAr": "الاشتراك الملغى إثبات، لا نية.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "Cancel where you subscribed",
+     "titleAr": "ألغِ من حيث اشتركت",
+     "bodyEn": "Deleting the app does not cancel a subscription. Uninstalling a service's app leaves the charge running, which is the most common expensive mistake.",
+     "bodyAr": "حذف التطبيق لا يلغي الاشتراك. إزالة تطبيق خدمة تُبقي الخصم جارياً، وهو أشهر خطأ مكلف.",
+     "tasks": [
+      {
+       "id": "c1t1",
+       "en": "Cancel from the store or the service",
+       "ar": "ألغِ من المتجر أو الخدمة"
+      },
+      {
+       "id": "c1t2",
+       "en": "Write down where you cancelled",
+       "ar": "اكتب أين ألغيت"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Keep the confirmation",
+     "titleAr": "احفظ إثبات الإلغاء",
+     "bodyEn": "A screenshot or the email that says the subscription ends on a date. Without it, the next charge is your word against theirs.",
+     "bodyAr": "لقطة شاشة أو رسالة تقول إن الاشتراك ينتهي في تاريخ محدد. بدونها، الخصم القادم كلامك مقابل كلامهم.",
+     "tasks": [
+      {
+       "id": "c2t1",
+       "en": "Save the confirmation",
+       "ar": "احفظ الإثبات"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Check the next statement",
+     "titleAr": "راجع الكشف القادم",
+     "bodyEn": "Cancellations fail quietly. One look at the following statement proves the charge stopped, and it is the only proof that counts.",
+     "bodyAr": "الإلغاء يفشل بصمت. نظرة واحدة على الكشف التالي تثبت توقف الخصم، وهي الإثبات الوحيد المعتبر.",
+     "tasks": [
+      {
+       "id": "c3t1",
+       "en": "Check the next statement",
+       "ar": "راجع الكشف التالي"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Mark it cancelled, do not delete it",
+     "titleAr": "علّمه ملغى ولا تحذفه",
+     "bodyEn": "The record of what you used to pay is worth keeping for a year. It explains a gap in your spending and it stops you re-subscribing by accident.",
+     "bodyAr": "سجل ما كنت تدفعه يستحق الحفظ سنة. يفسر فجوة في مصروفك ويمنعك من الاشتراك مجدداً بالخطأ.",
+     "tasks": [
+      {
+       "id": "c4t1",
+       "en": "Set the status to cancelled",
+       "ar": "اجعل الحالة ملغى"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "titleEn": "Ask for a refund when the charge was wrong",
+     "titleAr": "اطلب استرداداً حين يكون الخصم خاطئاً",
+     "bodyEn": "Stores have a refund path for accidental renewals, and it works best within days of the charge. Ask in writing and keep the reply.",
+     "bodyAr": "المتاجر لديها طريق لاسترداد التجديد العارض، وينجح أكثر خلال أيام من الخصم. اطلب كتابةً واحفظ الرد.",
+     "tasks": [
+      {
+       "id": "c5t1",
+       "en": "Request the refund in writing",
+       "ar": "اطلب الاسترداد كتابةً"
+      },
+      {
+       "id": "c5t2",
+       "en": "Keep the reply",
+       "ar": "احفظ الرد"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prices",
+   "titleEn": "Price rises and plan changes",
+   "titleAr": "زيادات الأسعار وتغيير الخطط",
+   "subtitleEn": "The same service at a lower tier is often the same value.",
+   "subtitleAr": "الخدمة نفسها بخطة أقل كثيراً ما تكون القيمة نفسها.",
+   "items": [
+    {
+     "id": "e1",
+     "titleEn": "Log the new price when it changes",
+     "titleAr": "سجّل السعر الجديد عند تغيره",
+     "bodyEn": "Update the amount, not the record. Then the yearly total stays true and the increase is visible in the history rather than felt as a vague annoyance.",
+     "bodyAr": "حدّث المبلغ لا السجل. فيبقى الإجمالي السنوي صحيحاً وتظهر الزيادة في التاريخ بدل أن تُشعر كضيق غامض.",
+     "tasks": [
+      {
+       "id": "e1t1",
+       "en": "Update the amount",
+       "ar": "حدّث المبلغ"
+      },
+      {
+       "id": "e1t2",
+       "en": "Note the old price",
+       "ar": "دوّن السعر القديم"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "titleEn": "Ask for the retention price",
+     "titleAr": "اطلب سعر الاستبقاء",
+     "bodyEn": "Before cancelling, ask support for a lower plan or a discount. It works often enough that the message is worth sending once.",
+     "bodyAr": "قبل الإلغاء، اطلب من الدعم خطة أقل أو خصماً. ينجح بما يكفي ليستحق إرسال الرسالة مرة.",
+     "tasks": [
+      {
+       "id": "e2t1",
+       "en": "Send one message to support",
+       "ar": "أرسل رسالة واحدة للدعم"
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "titleEn": "Drop a tier before dropping the service",
+     "titleAr": "أنزل درجة قبل إلغاء الخدمة",
+     "bodyEn": "Most services sell three tiers and most people use the middle one's features. Check which tier you actually use before you leave.",
+     "bodyAr": "معظم الخدمات تبيع ثلاث خطط ومعظم الناس يستخدمون ميزات الوسطى. تحقق من الخطة التي تستخدمها فعلاً قبل الرحيل.",
+     "tasks": [
+      {
+       "id": "e3t1",
+       "en": "Compare the tiers",
+       "ar": "قارن الخطط"
+      },
+      {
+       "id": "e3t2",
+       "en": "Downgrade if it fits",
+       "ar": "أنزل الخطة إن ناسبت"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "titleEn": "Watch the annual plan trap",
+     "titleAr": "احترس من فخ الخطة السنوية",
+     "bodyEn": "An annual plan is cheaper per month and worse to leave. Only take it for a service you have already kept for six months.",
+     "bodyAr": "الخطة السنوية أرخص شهرياً وأصعب في المغادرة. خذها فقط لخدمة احتفظت بها ستة أشهر فعلاً.",
+     "tasks": [
+      {
+       "id": "e4t1",
+       "en": "Check the annual break-even",
+       "ar": "احسب نقطة تعادل السنوي"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "titleEn": "Family and shared plans",
+   "titleAr": "الخطط العائلية والمشتركة",
+   "subtitleEn": "One plan split three ways is cheaper than three plans.",
+   "subtitleAr": "خطة واحدة على ثلاثة أرخص من ثلاث خطط.",
+   "items": [
+    {
+     "id": "f1",
+     "titleEn": "Count the people who would share it",
+     "titleAr": "أحصِ من قد يشارك",
+     "bodyEn": "A family tier is usually priced for five. If two people use it, the family plan is the cheaper one and nobody has to argue about it.",
+     "bodyAr": "الخطة العائلية عادةً مسعّرة لخمسة. إن استخدمها اثنان فهي الأرخص ولا يحتاج أحد للجدال.",
+     "tasks": [
+      {
+       "id": "f1t1",
+       "en": "List who would share",
+       "ar": "اكتب من قد يشارك"
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "titleEn": "Write down who pays for what",
+     "titleAr": "اكتب من يدفع ماذا",
+     "bodyEn": "Shared plans turn into unpaid favours. One note in the app saying who pays and how it is split prevents the awkward conversation later.",
+     "bodyAr": "الخطط المشتركة تتحول إلى خدمات غير مدفوعة. ملاحظة في التطبيق تقول من يدفع وكيف يُقسّم تمنع الحديث المحرج لاحقاً.",
+     "tasks": [
+      {
+       "id": "f2t1",
+       "en": "Note the split",
+       "ar": "دوّن التقسيم"
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "titleEn": "Check the household limit",
+     "titleAr": "تحقق من حد الأسرة",
+     "bodyEn": "Some plans require living at the same address, and some check it. Read the terms before you invite someone who lives elsewhere.",
+     "bodyAr": "بعض الخطط تشترط السكن في العنوان نفسه، وبعضها يتحقق منه. اقرأ الشروط قبل دعوة شخص يسكن في مكان آخر.",
+     "tasks": [
+      {
+       "id": "f3t1",
+       "en": "Read the household rule",
+       "ar": "اقرأ قاعدة الأسرة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "titleEn": "Staying in control",
+   "titleAr": "البقاء مسيطراً",
+   "subtitleEn": "Ten minutes a month is the whole maintenance.",
+   "subtitleAr": "عشر دقائق شهرياً هي كل الصيانة.",
+   "items": [
+    {
+     "id": "h1",
+     "titleEn": "Do a monthly five-minute review",
+     "titleAr": "راجع خمس دقائق شهرياً",
+     "bodyEn": "Open the list, look at what charges this month, and cancel one thing. One a month is enough to keep the total falling.",
+     "bodyAr": "افتح القائمة، انظر ما سيُخصم هذا الشهر، وألغِ شيئاً واحداً. واحد شهرياً يكفي لإبقاء الإجمالي ينخفض.",
+     "tasks": [
+      {
+       "id": "h1t1",
+       "en": "Review the month",
+       "ar": "راجع الشهر"
+      },
+      {
+       "id": "h1t2",
+       "en": "Cancel one thing",
+       "ar": "ألغِ شيئاً واحداً"
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "titleEn": "Never store a card in the app",
+     "titleAr": "لا تحفظ بطاقة في التطبيق",
+     "bodyEn": "This app needs a name, an amount and a date. If something asks you for card details to track subscriptions, that is a warning sign, not a feature.",
+     "bodyAr": "هذا التطبيق يحتاج اسماً ومبلغاً وتاريخاً. إن طلب منك شيء بيانات بطاقة لتتبع الاشتراكات، فهذا تحذير لا ميزة.",
+     "tasks": [
+      {
+       "id": "h2t1",
+       "en": "Keep card details out",
+       "ar": "أبقِ بيانات البطاقة خارجاً"
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "titleEn": "Back up before you change phones",
+     "titleAr": "خذ نسخة قبل تغيير الهاتف",
+     "bodyEn": "The list lives on this phone. Save a backup and restore it on the new one; it takes a minute and it saves rebuilding twenty entries.",
+     "bodyAr": "القائمة على هذا الهاتف. احفظ نسخة واستعدها على الجديد؛ دقيقة توفر إعادة بناء عشرين قيداً.",
+     "tasks": [
+      {
+       "id": "h3t1",
+       "en": "Save a backup",
+       "ar": "احفظ نسخة"
+      }
+     ]
+    },
+    {
+     "id": "h4",
+     "titleEn": "Teach the household the rule",
+     "titleAr": "علّم أهل البيت القاعدة",
+     "bodyEn": "The subscriptions you did not know about are usually someone else's trial. One shared rule, add it the day you start it, fixes most of it.",
+     "bodyAr": "الاشتراكات التي لا تعرفها غالباً تجربة شخص آخر. قاعدة واحدة مشتركة، أضفها يوم بدئها، تحل معظم المشكلة.",
+     "tasks": [
+      {
+       "id": "h4t1",
+       "en": "Agree the household rule",
+       "ar": "اتفق على قاعدة البيت"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "titleEn": "Where to cancel, by where you subscribed",
+   "titleAr": "أين تلغي، حسب مكان الاشتراك",
+   "subtitleEn": "Five places a subscription can live, and the one that actually owns the charge.",
+   "subtitleAr": "خمسة أماكن يمكن أن يسكن فيها الاشتراك، والمكان الذي يملك الخصم فعلاً.",
+   "items": [
+    {
+     "id": "m1",
+     "titleEn": "Bought inside an app store",
+     "titleAr": "اشتُري داخل متجر تطبيقات",
+     "bodyEn": "The store owns the charge, so the service's website cannot cancel it. Cancel in the store's own subscription settings, on the same account that bought it.",
+     "bodyAr": "المتجر يملك الخصم، فموقع الخدمة لا يستطيع إلغاءه. ألغِ في إعدادات اشتراكات المتجر نفسه وبالحساب الذي اشترى.",
+     "tasks": [
+      {
+       "id": "m1-1",
+       "en": "Open the store's subscription settings",
+       "ar": "افتح إعدادات اشتراكات المتجر"
+      },
+      {
+       "id": "m1-2",
+       "en": "Cancel there and screenshot it",
+       "ar": "ألغِ هناك وصوّر الشاشة"
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "titleEn": "Bought on the service's own website",
+     "titleAr": "اشتُري على موقع الخدمة",
+     "bodyEn": "The charge is a card payment the service controls. It is cancelled in the account page, usually under billing, and the confirmation arrives by email.",
+     "bodyAr": "الخصم دفعة بطاقة تتحكم بها الخدمة. يُلغى في صفحة الحساب، غالباً تحت الفوترة، ويصل التأكيد بالبريد.",
+     "tasks": [
+      {
+       "id": "m2-1",
+       "en": "Cancel in the account's billing page",
+       "ar": "ألغِ في صفحة الفوترة"
+      },
+      {
+       "id": "m2-2",
+       "en": "Keep the email confirmation",
+       "ar": "احفظ تأكيد البريد"
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "titleEn": "A card that keeps charging",
+     "titleAr": "بطاقة تستمر بالخصم",
+     "bodyEn": "If a cancellation is refused or the page is broken, the card issuer is the last resort. Ask for a block on future charges from that merchant, in writing, and keep the reference.",
+     "bodyAr": "إن رُفض الإلغاء أو تعطلت الصفحة، فمصدر البطاقة هو الملاذ الأخير. اطلب حجب الخصومات المستقبلية من ذلك التاجر كتابةً واحفظ المرجع.",
+     "tasks": [
+      {
+       "id": "m3-1",
+       "en": "Ask the issuer in writing",
+       "ar": "اطلب من المصدر كتابةً"
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "titleEn": "Subscribed by phone or in a shop",
+     "titleAr": "اشتراك بالهاتف أو في محل",
+     "bodyEn": "These are the ones with no cancel button. Ask for the cancellation reference and the date it takes effect, and write both into the entry.",
+     "bodyAr": "هذه هي التي بلا زر إلغاء. اطلب مرجع الإلغاء وتاريخ سريانه، واكتب الاثنين في القيد.",
+     "tasks": [
+      {
+       "id": "m4-1",
+       "en": "Get the cancellation reference",
+       "ar": "احصل على مرجع الإلغاء"
+      },
+      {
+       "id": "m4-2",
+       "en": "Record the effective date",
+       "ar": "سجّل تاريخ السريان"
+      }
+     ]
+    },
+    {
+     "id": "m5",
+     "titleEn": "Bundled or free with something else",
+     "titleAr": "مجمّع أو مجاني مع شيء آخر",
+     "bodyEn": "A subscription included with a phone plan, a bank account or a delivery pass ends when the bundle ends, or starts charging when a promo does. Note which.",
+     "bodyAr": "اشتراك مرفق بخط هاتف أو حساب بنكي أو بطاقة توصيل ينتهي بانتهاء الحزمة، أو يبدأ بالخصم عند انتهاء العرض. دوّن أيها.",
+     "tasks": [
+      {
+       "id": "m5-1",
+       "en": "Note what it is bundled with",
+       "ar": "دوّن مع أي شيء مجمّع"
+      },
+      {
+       "id": "m5-2",
+       "en": "Note when the promo ends",
+       "ar": "دوّن نهاية العرض"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "catalog",
+   "titleEn": "What to check in each kind of subscription",
+   "titleAr": "ما تتحقق منه في كل نوع اشتراك",
+   "subtitleEn": "The same eight categories come up again and again, and each one hides its cost somewhere different.",
+   "subtitleAr": "الفئات الثماني نفسها تتكرر، وكل واحدة تخفي تكلفتها في مكان مختلف.",
+   "items": [
+    {
+     "id": "n1",
+     "titleEn": "Streaming video",
+     "titleAr": "بث الفيديو",
+     "bodyEn": "Check the tier, the number of screens, and whether an annual plan quietly renewed. Household sharing rules are the usual surprise.",
+     "bodyAr": "تحقق من الخطة وعدد الشاشات وهل جُددت خطة سنوية بصمت. قواعد مشاركة الأسرة هي المفاجأة المعتادة.",
+     "tasks": [
+      {
+       "id": "n1-1",
+       "en": "Check the tier and screens",
+       "ar": "تحقق من الخطة والشاشات"
+      }
+     ]
+    },
+    {
+     "id": "n2",
+     "titleEn": "Music and audio",
+     "titleAr": "الموسيقى والصوت",
+     "bodyEn": "Often bundled with a phone plan or a student rate that expires. The rate change is the charge that appears without a decision.",
+     "bodyAr": "غالباً مجمّعة مع خط هاتف أو سعر طلابي ينتهي. تغير السعر هو الخصم الذي يظهر بلا قرار.",
+     "tasks": [
+      {
+       "id": "n2-1",
+       "en": "Check for an expiring rate",
+       "ar": "تحقق من سعر ينتهي"
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "titleEn": "Cloud storage",
+     "titleAr": "التخزين السحابي",
+     "bodyEn": "Charges climb with the plan tier, and photos are the reason people never cancel. Check the actual used space before paying for the next tier.",
+     "bodyAr": "الرسوم تصعد مع الخطة، والصور هي سبب عدم الإلغاء. تحقق من المساحة المستخدمة فعلاً قبل الدفع للخطة الأعلى.",
+     "tasks": [
+      {
+       "id": "n3-1",
+       "en": "Check used space",
+       "ar": "تحقق من المساحة المستخدمة"
+      }
+     ]
+    },
+    {
+     "id": "n4",
+     "titleEn": "AI and software tools",
+     "titleAr": "أدوات الذكاء الاصطناعي والبرمجيات",
+     "bodyEn": "Monthly seat pricing that renews yearly is the common trap. Check whether the plan is monthly or annual, and how many seats you actually use.",
+     "bodyAr": "التسعير الشهري للمقعد الذي يتجدد سنوياً هو الفخ الشائع. تحقق إن كانت الخطة شهرية أم سنوية وكم مقعداً تستخدم فعلاً.",
+     "tasks": [
+      {
+       "id": "n4-1",
+       "en": "Check seats versus users",
+       "ar": "قارن المقاعد بالمستخدمين"
+      }
+     ]
+    },
+    {
+     "id": "n5",
+     "titleEn": "Fitness and health apps",
+     "titleAr": "تطبيقات اللياقة والصحة",
+     "bodyEn": "The category with the highest churn and the most aggressive annual plans. If you have not opened it in a month, the annual price is the one to check.",
+     "bodyAr": "الفئة الأعلى في التخلي والأكثر خططاً سنوية عدوانية. إن لم تفتحه شهراً، فالسعر السنوي هو ما تتحقق منه.",
+     "tasks": [
+      {
+       "id": "n5-1",
+       "en": "Check the plan length",
+       "ar": "تحقق من مدة الخطة"
+      }
+     ]
+    },
+    {
+     "id": "n6",
+     "titleEn": "News and reading",
+     "titleAr": "الأخبار والقراءة",
+     "bodyEn": "Trial prices of a fraction of the real price, then the full rate. Note the full rate, not the trial rate, in the entry.",
+     "bodyAr": "أسعار تجريبية بجزء من السعر الحقيقي ثم السعر الكامل. سجّل السعر الكامل لا التجريبي في القيد.",
+     "tasks": [
+      {
+       "id": "n6-1",
+       "en": "Write the full rate",
+       "ar": "اكتب السعر الكامل"
+      }
+     ]
+    },
+    {
+     "id": "n7",
+     "titleEn": "Hosting and domains",
+     "titleAr": "الاستضافة والنطاقات",
+     "bodyEn": "Renewals are annual and the first-year price is not the renewal price. A lapsed domain is a business problem, so this one is worth an early reminder.",
+     "bodyAr": "التجديد سنوي وسعر السنة الأولى ليس سعر التجديد. النطاق المنتهي مشكلة عمل، فهذا يستحق تذكيراً مبكراً.",
+     "tasks": [
+      {
+       "id": "n7-1",
+       "en": "Check each renewal price",
+       "ar": "تحقق من سعر كل تجديد"
+      }
+     ]
+    },
+    {
+     "id": "n8",
+     "titleEn": "Delivery and shopping passes",
+     "titleAr": "بطاقات التوصيل والتسوق",
+     "bodyEn": "They pay for themselves only if used monthly. The yearly total against actual orders is the only honest test.",
+     "bodyAr": "تستحق ثمنها فقط إن استُخدمت شهرياً. الإجمالي السنوي مقابل الطلبات الفعلية هو الاختبار الصادق.",
+     "tasks": [
+      {
+       "id": "n8-1",
+       "en": "Compare the fee with orders made",
+       "ar": "قارن الرسم بالطلبات"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rises",
+   "titleEn": "When the price goes up",
+   "titleAr": "حين يرتفع السعر",
+   "subtitleEn": "An increase is a new decision, not an automatic renewal.",
+   "subtitleAr": "الزيادة قرار جديد لا تجديد تلقائي.",
+   "items": [
+    {
+     "id": "p1",
+     "titleEn": "Log the old price and the new one",
+     "titleAr": "سجّل السعر القديم والجديد",
+     "bodyEn": "A note with both prices and the date turns a vague irritation into a number you can act on at the next review.",
+     "bodyAr": "ملاحظة بالسعرين والتاريخ تحول الضيق الغامض إلى رقم تستطيع التصرف به في المراجعة القادمة.",
+     "tasks": [
+      {
+       "id": "p1-1",
+       "en": "Write both prices",
+       "ar": "اكتب السعرين"
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "titleEn": "Decide before the first charge at the new price",
+     "titleAr": "قرر قبل أول خصم بالسعر الجديد",
+     "bodyEn": "The charge is the deadline. Deciding the week before is calm; deciding the month after is a refund request.",
+     "bodyAr": "الخصم هو الموعد النهائي. القرار قبل أسبوع هادئ، وبعد شهر طلب استرداد.",
+     "tasks": [
+      {
+       "id": "p2-1",
+       "en": "Set a reminder before the charge",
+       "ar": "اضبط تذكيراً قبل الخصم"
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "titleEn": "Ask for the old price once",
+     "titleAr": "اطلب السعر القديم مرة",
+     "bodyEn": "A short message asking whether the previous rate can be kept costs nothing and works often enough to be worth sending.",
+     "bodyAr": "رسالة قصيرة تسأل إن كان السعر السابق يمكن الاحتفاظ به لا تكلف شيئاً وتنجح بما يكفي.",
+     "tasks": [
+      {
+       "id": "p3-1",
+       "en": "Send one message",
+       "ar": "أرسل رسالة واحدة"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

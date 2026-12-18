@@ -1,0 +1,325 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app.dart';
+import '../core/theme.dart';
+import '../data/spec.dart';
+
+AppSpec _specOf(BuildContext context) => AppScope.of(context).spec;
+
+/// Shared page pieces, so every screen keeps the same rhythm: a small label,
+/// a heading, a line of plain text, then cards.
+
+class PageHeader extends StatelessWidget {
+  const PageHeader({
+    super.key,
+    required this.kicker,
+    required this.title,
+    this.trailing,
+  });
+  final String kicker;
+  final String title;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(_specOf(context), theme.brightness);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                kicker.toUpperCase(),
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: p.primary,
+                  letterSpacing: 1.1,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(title, style: theme.textTheme.headlineMedium),
+            ],
+          ),
+        ),
+        ?trailing,
+      ],
+    );
+  }
+}
+
+class SectionCard extends StatelessWidget {
+  const SectionCard({
+    super.key,
+    this.title,
+    this.trailing,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.color,
+  });
+
+  final String? title;
+  final Widget? trailing;
+  final Widget child;
+  final EdgeInsets padding;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(_specOf(context), theme.brightness);
+    return Container(
+      decoration: BoxDecoration(
+        color: color ?? p.card,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: p.line),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(
+          padding: padding,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (title != null) ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(title!, style: theme.textTheme.titleMedium),
+                    ),
+                    ?trailing,
+                  ],
+                ),
+                const SizedBox(height: 12),
+              ],
+              child,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A number that matters, with its label under it.
+class Figure extends StatelessWidget {
+  const Figure({
+    super.key,
+    required this.value,
+    required this.label,
+    this.color,
+    this.size = 26,
+  });
+
+  final String value;
+  final String label;
+  final Color? color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(_specOf(context), theme.brightness);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontFamily: AppType.displayFamily(false),
+            fontSize: size,
+            fontWeight: AppType.displayWeight(false),
+            height: 1.1,
+            color: color ?? p.ink,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(label, style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
+}
+
+class FactRow extends StatelessWidget {
+  const FactRow({super.key, required this.label, required this.value, this.onTap});
+  final String label;
+  final String value;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(_specOf(context), theme.brightness);
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 118,
+              child: Text(
+                label,
+                style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
+              ),
+            ),
+            Expanded(
+              child: Text(
+                value,
+                style: theme.textTheme.bodyMedium?.copyWith(color: p.ink),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+enum PillTone { neutral, primary, accent, quiet }
+
+class Pill extends StatelessWidget {
+  const Pill({super.key, required this.text, this.tone = PillTone.neutral});
+  final String text;
+  final PillTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(_specOf(context), theme.brightness);
+    final (bg, fg) = switch (tone) {
+      PillTone.primary => (p.primarySoft, p.primary),
+      PillTone.accent => (p.accentSoft, p.accent),
+      PillTone.quiet => (p.cardDeep, p.inkSoft),
+      PillTone.neutral => (p.cardDeep, p.ink),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.labelMedium?.copyWith(color: fg, letterSpacing: 0.2),
+      ),
+    );
+  }
+}
+
+/// The empty state every list uses, so "nothing here" never looks broken.
+class EmptyState extends StatelessWidget {
+  const EmptyState({
+    super.key,
+    required this.title,
+    required this.body,
+    this.icon,
+    this.action,
+  });
+  final String title;
+  final String body;
+  final IconData? icon;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(_specOf(context), theme.brightness);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 12),
+      child: Column(
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 38, color: p.inkSoft),
+            const SizedBox(height: 12),
+          ],
+          Text(title,
+              style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          Text(body, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+          if (action != null) ...[
+            const SizedBox(height: 18),
+            action!,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A thin progress line, used by the checklist and by the free-tier meter.
+class ProgressLine extends StatelessWidget {
+  const ProgressLine({super.key, required this.value, this.height = 8});
+  final double value;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(_specOf(context), theme.brightness);
+    final clamped = value.isNaN ? 0.0 : value.clamp(0.0, 1.0);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(height),
+      child: Stack(
+        children: [
+          Container(height: height, color: p.cardDeep),
+          FractionallySizedBox(
+            widthFactor: clamped,
+            child: Container(height: height, color: p.primary),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// One line saying plainly that what is on screen is a worked example and not
+/// the person's own records, with the action that clears it. One line because
+/// the app's own first screen has to stay whole underneath it.
+class ExampleNotice extends StatelessWidget {
+  const ExampleNotice({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final p = Palette.of(c.spec, theme.brightness);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 2, 4, 2),
+      decoration: BoxDecoration(
+        color: p.accentSoft,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.info_outline, size: 15, color: p.accent),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              s.t('exampleTitle'),
+              style: theme.textTheme.bodySmall?.copyWith(color: p.ink),
+            ),
+          ),
+          TextButton(
+            onPressed: c.clearExample,
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              minimumSize: const Size(0, 30),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Text(s.t('exampleClear')),
+          ),
+        ],
+      ),
+    );
+  }
+}

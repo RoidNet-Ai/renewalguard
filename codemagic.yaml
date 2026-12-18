@@ -1,0 +1,23 @@
+workflows:
+  android:
+    name: Android
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      java: 21
+    scripts:
+      - name: Toolchain versions
+        script: |
+          flutter --version
+          java -version
+      - name: Resolve packages
+        script: flutter pub get
+      - name: Analyze
+        script: flutter analyze
+      - name: Test
+        script: flutter test
+      - name: Build debug APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk

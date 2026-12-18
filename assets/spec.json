@@ -1,0 +1,303 @@
+{
+ "id": "renewalguard",
+ "package": "com.roidnet.renewalguard",
+ "nameEn": "Renewal Guard: Subscriptions",
+ "nameAr": "حارس التجديد: الاشتراكات",
+ "taglineEn": "Every renewal and free trial, before it charges you",
+ "taglineAr": "كل تجديد وتجربة مجانية قبل أن تُخصم منك",
+ "descriptionEn": "Track subscriptions and free trials with the date each one charges, the real yearly cost and a reminder before the money leaves. No bank login, no account, Arabic and English.",
+ "readmeEn": "A renewal calendar you fill in yourself: what you pay, when it renews, and what it costs over a year. Free trials get their own end date so the first charge never arrives as a surprise. Nothing is linked to a bank, nothing is read from your email, and the app never asks for a card.",
+ "motif": "repeat",
+ "homeVariant": "timeline",
+ "defaultCurrency": "USD",
+ "freeLimit": 8,
+ "private": true,
+ "palette": {
+  "paper": "#F4F6F8",
+  "ink": "#14181D",
+  "primary": "#1F4E79",
+  "accent": "#C4703A"
+ },
+ "record": {
+  "oneEn": "Subscription",
+  "oneAr": "اشتراك",
+  "manyEn": "Subscriptions",
+  "manyAr": "اشتراكات",
+  "titleField": "service",
+  "amountField": "amount",
+  "dateField": "renews",
+  "groupField": "cycle",
+  "doneField": "paid"
+ },
+ "fields": [
+  {
+   "id": "service",
+   "type": "text",
+   "labelEn": "Service",
+   "labelAr": "الخدمة",
+   "required": true,
+   "hintEn": "What charges you",
+   "hintAr": "ما يخصم منك"
+  },
+  {
+   "id": "amount",
+   "type": "money",
+   "labelEn": "Amount",
+   "labelAr": "المبلغ",
+   "required": true
+  },
+  {
+   "id": "renews",
+   "type": "date",
+   "labelEn": "Next charge",
+   "labelAr": "الخصم القادم",
+   "required": true
+  },
+  {
+   "id": "cycle",
+   "type": "choice",
+   "labelEn": "Billing cycle",
+   "labelAr": "دورة الفوترة",
+   "options": [
+    {
+     "id": "weekly",
+     "en": "Weekly",
+     "ar": "أسبوعي"
+    },
+    {
+     "id": "monthly",
+     "en": "Monthly",
+     "ar": "شهري"
+    },
+    {
+     "id": "quarterly",
+     "en": "Quarterly",
+     "ar": "ربع سنوي"
+    },
+    {
+     "id": "yearly",
+     "en": "Yearly",
+     "ar": "سنوي"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "type": "choice",
+   "labelEn": "Status",
+   "labelAr": "الحالة",
+   "options": [
+    {
+     "id": "active",
+     "en": "Active",
+     "ar": "نشط"
+    },
+    {
+     "id": "trial",
+     "en": "Free trial",
+     "ar": "تجربة مجانية"
+    },
+    {
+     "id": "paused",
+     "en": "Paused",
+     "ar": "موقوف"
+    },
+    {
+     "id": "cancelled",
+     "en": "Cancelled",
+     "ar": "ملغى"
+    }
+   ]
+  },
+  {
+   "id": "trial",
+   "type": "bool",
+   "labelEn": "Ends a free trial",
+   "labelAr": "ينتهي بتجربة مجانية"
+  },
+  {
+   "id": "paid",
+   "type": "bool",
+   "labelEn": "Cancelled or handled",
+   "labelAr": "أُلغي أو عولج"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "How to cancel",
+   "labelAr": "كيف تلغي"
+  }
+ ],
+ "tools": [
+  {
+   "id": "yearly",
+   "titleEn": "What it costs a year",
+   "titleAr": "كم يكلف في السنة",
+   "bodyEn": "A monthly price multiplied by twelve. This is the number that decides whether the subscription is worth keeping.",
+   "bodyAr": "سعر شهري مضروب في اثني عشر. هذا الرقم هو ما يحدد إن كان الاشتراك يستحق البقاء.",
+   "inputs": [
+    {
+     "id": "amount",
+     "labelEn": "Monthly amount",
+     "labelAr": "المبلغ الشهري",
+     "type": "number"
+    },
+    {
+     "id": "months",
+     "labelEn": "Months",
+     "labelAr": "الأشهر",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Yearly cost",
+   "resultLabelAr": "التكلفة السنوية",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "increase",
+   "titleEn": "Cost after a price rise",
+   "titleAr": "التكلفة بعد زيادة السعر",
+   "bodyEn": "Enter the current price and the increase percentage to see the new monthly figure.",
+   "bodyAr": "أدخل السعر الحالي ونسبة الزيادة لترى الرقم الشهري الجديد.",
+   "inputs": [
+    {
+     "id": "price",
+     "labelEn": "Current price",
+     "labelAr": "السعر الحالي",
+     "type": "number"
+    },
+    {
+     "id": "pct",
+     "labelEn": "Increase percent",
+     "labelAr": "نسبة الزيادة %",
+     "type": "number"
+    }
+   ],
+   "formula": "percent",
+   "resultLabelEn": "Increase",
+   "resultLabelAr": "الزيادة",
+   "unit": "money",
+   "noteEn": "Add the increase to the current price for the new charge.",
+   "noteAr": "أضف الزيادة إلى السعر الحالي للحصول على الخصم الجديد."
+  },
+  {
+   "id": "trialend",
+   "titleEn": "Days left in a trial",
+   "titleAr": "الأيام المتبقية في التجربة",
+   "bodyEn": "Two dates, and the number of days between them. Put the earlier date first.",
+   "bodyAr": "تاريخان، وعدد الأيام بينهما. ضع التاريخ الأقدم أولاً.",
+   "inputs": [
+    {
+     "id": "start",
+     "labelEn": "Trial start",
+     "labelAr": "بداية التجربة",
+     "type": "date"
+    },
+    {
+     "id": "end",
+     "labelEn": "Trial end",
+     "labelAr": "نهاية التجربة",
+     "type": "date"
+    }
+   ],
+   "formula": "daysBetween",
+   "resultLabelEn": "Days",
+   "resultLabelAr": "الأيام",
+   "unit": "days",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "See the renewal before it happens",
+   "intro1Body": "Every subscription and trial with the date it charges, sorted so the next one is at the top.",
+   "intro2Title": "The yearly number, not the monthly one",
+   "intro2Body": "Monthly prices hide the real cost. This app shows what each one takes from you over a year.",
+   "intro3Title": "You keep the data, not a bank",
+   "intro3Body": "No bank login, no email access, no card. You type it in, and it stays on this phone.",
+   "tabSignature": "Money leaving",
+   "leavingTitle": "Money leaving",
+   "leavingBody": "The next eight weeks of charges as bars, and what the next thirty days take.",
+   "next30": "Next 30 days",
+   "activeCount": "Active",
+   "eightWeeks": "Next eight weeks",
+   "nextCharges": "Charges coming",
+   "leavingHint": "A week with a tall bar is a week to cancel something before it lands.",
+   "tabRecords": "Subscriptions",
+   "tabLibrary": "Rules",
+   "tabSettings": "Setup"
+  },
+  "ar": {
+   "intro1Title": "اعرف التجديد قبل حدوثه",
+   "intro1Body": "كل اشتراك وتجربة مع تاريخ الخصم، مرتبة ليكون القادم في الأعلى.",
+   "intro2Title": "الرقم السنوي لا الشهري",
+   "intro2Body": "الأسعار الشهرية تخفي التكلفة الحقيقية. هذا التطبيق يظهر ما يأخذه كل اشتراك منك في السنة.",
+   "intro3Title": "بياناتك عندك لا عند البنك",
+   "intro3Body": "بلا تسجيل دخول بنكي، وبلا وصول لبريدك، وبلا بطاقة. تكتبها بنفسك وتبقى على هذا الهاتف.",
+   "tabSignature": "المال الخارج",
+   "leavingTitle": "المال الخارج",
+   "leavingBody": "الأسابيع الثمانية القادمة من الخصومات كأعمدة، وما تأخذه الثلاثون يوماً القادمة.",
+   "next30": "ثلاثون يوماً",
+   "activeCount": "نشط",
+   "eightWeeks": "ثمانية أسابيع",
+   "nextCharges": "خصومات قادمة",
+   "leavingHint": "الأسبوع ذو العمود الطويل أسبوع تلغي فيه شيئاً قبل وصوله.",
+   "tabRecords": "الاشتراكات",
+   "tabLibrary": "القواعد",
+   "tabSettings": "الإعداد"
+  }
+ },
+ "nav": [
+  "signature",
+  "records",
+  "library",
+  "settings"
+ ],
+ "signatureIcon": "chart",
+ "example": [
+  {
+   "service": "Home insurance",
+   "amount": 4200,
+   "renews": "2026-12-20",
+   "cycle": "yearly",
+   "status": "active",
+   "trial": false,
+   "paid": false,
+   "note": "Cancel by 20 Nov to stop the renewal."
+  },
+  {
+   "service": "Cloud storage",
+   "amount": 240,
+   "renews": "2026-12-28",
+   "cycle": "monthly",
+   "status": "active",
+   "trial": false,
+   "paid": true,
+   "note": "2 TB plan."
+  },
+  {
+   "service": "Gym",
+   "amount": 900,
+   "renews": "2027-01-05",
+   "cycle": "monthly",
+   "status": "active",
+   "trial": false,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "service": "Domain",
+   "amount": 350,
+   "renews": "2027-02-01",
+   "cycle": "yearly",
+   "status": "active",
+   "trial": false,
+   "paid": true,
+   "note": "Renews with the registrar."
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+/// Every user-facing line goes through one table per language. Arabic is
+/// written as Arabic, not as English word order with Arabic words.
+class L {
+  L(this.code, this._map);
+  final String code;
+  final Map<String, String> _map;
+
+  String t(String key, [Map<String, String> args = const {}]) {
+    var value = _map[key] ?? baseStrings['en']![key] ?? key;
+    args.forEach((k, v) => value = value.replaceAll('{$k}', v));
+    return d(value);
+  }
+
+  /// Latin digits in every language, and a number run kept in written order
+  /// inside an Arabic sentence.
+  String d(String value) {
+    final latin = latinDigits(value);
+    return code == 'ar' ? bidiNumbers(latin) : latin;
+  }
+
+  bool get isArabic => code == 'ar';
+}
+
+/// Wraps a value in Unicode isolates so a run in the other direction keeps its
+/// own order inside a sentence of the opposite direction.
+String bidiIsolated(String text) {
+  if (text.isEmpty) return text;
+  return '\u2068$text\u2069';
+}
+
+final RegExp _numberRun = RegExp(r'\d+(?:[.,:/-]\d+)+');
+
+String bidiNumbers(String text) {
+  if (text.isEmpty) return text;
+  return text.replaceAllMapped(_numberRun, (m) => '\u2066${m[0]}\u2069');
+}
+
+const List<String> arabicIndicDigits = [
+  '\u0660',
+  '\u0661',
+  '\u0662',
+  '\u0663',
+  '\u0664',
+  '\u0665',
+  '\u0666',
+  '\u0667',
+  '\u0668',
+  '\u0669',
+];
+
+String latinDigits(String text) {
+  if (text.isEmpty) return text;
+  final buffer = StringBuffer();
+  for (var i = 0; i < text.length; i++) {
+    final char = text[i];
+    final idx = arabicIndicDigits.indexOf(char);
+    if (idx >= 0) {
+      buffer.write('$idx');
+    } else if (char == '\u066B') {
+      buffer.write('.');
+    } else if (char == '\u066C') {
+      buffer.write(',');
+    } else {
+      buffer.write(char);
+    }
+  }
+  return buffer.toString();
+}
+
+/// The chrome every app in the family shares. An app's own spec adds the
+/// lines that belong to it and may override any of these.
+const Map<String, Map<String, String>> baseStrings = {
+  'en': {
+    'tabHome': 'Home',
+    'tabRecords': 'Records',
+    'tabLibrary': 'Library',
+    'tabTools': 'Tools',
+    'tabSettings': 'Settings',
+    'tabSignature': 'Overview',
+    'introSkip': 'Skip',
+    'exampleTitle': 'Example, not your records.',
+    'exampleBody': 'These are not your records, and nothing here was saved as yours.',
+    'exampleClear': 'Clear',
+    'introNext': 'Next',
+    'introStart': 'Start',
+    'homeThisMonth': 'This month',
+    'homeUpcoming': 'Coming up',
+    'homeRecent': 'Recent',
+    'homeSeeAll': 'See all',
+    'homeProgress': 'Your checklist',
+    'homeTasksDone': '{done} of {total} done',
+    'homeEmptyTitle': 'Nothing logged yet',
+    'homeEmptyBody': 'Add your first record and this page fills itself in.',
+    'homeAdd': 'Add',
+    'searchHint': 'Search',
+    'filterAll': 'All',
+    'noRecordsTitle': 'No records',
+    'noRecordsBody': 'Records you add are kept on this phone and work offline.',
+    'recordsCount': '{n} records',
+    'addRecord': 'Add',
+    'editRecord': 'Edit',
+    'save': 'Save',
+    'cancel': 'Cancel',
+    'delete': 'Delete',
+    'deleteTitle': 'Delete this record?',
+    'deleteBody': 'It is removed from this phone. This cannot be undone.',
+    'requiredField': 'This field is required',
+    'pickDate': 'Pick a date',
+    'optional': 'Optional',
+    'choosePhoto': 'Add a photo',
+    'removePhoto': 'Remove photo',
+    'exported': 'Saved',
+    'exportFailed': 'Could not save the file',
+    'chapters': 'Chapters',
+    'itemsCount': '{n} items',
+    'tasksDone': '{done} of {total}',
+    'markAll': 'Mark all done',
+    'resetProgress': 'Clear progress',
+    'calculate': 'Calculate',
+    'reset': 'Reset',
+    'result': 'Result',
+    'inputsMissing': 'Fill the fields to see a result',
+    'language': 'Language',
+    'languageSystem': 'Phone language',
+    'currency': 'Currency',
+    'dataTitle': 'Your data',
+    'exportCsv': 'Export CSV',
+    'exportPdf': 'Export PDF',
+    'backup': 'Save a backup',
+    'restore': 'Restore a backup',
+    'restoreHint': 'Paste a backup you saved earlier.',
+    'restoreDone': 'Backup restored',
+    'restoreFailed': 'That backup could not be read',
+    'aboutTitle': 'About',
+    'privacyTitle': 'Privacy',
+    'privacyBody':
+        'Everything you enter stays on this phone. No account, no sign-in, no analytics, no server. Ads are served by Google and are off if you unlock Pro.',
+    'version': 'Version',
+    'restorePurchases': 'Restore purchases',
+    'proTitle': 'Unlock everything',
+    'proBody': 'One payment. No subscription, no renewal, nothing to cancel.',
+    'proCta': 'Unlock',
+    'proRestore': 'I already paid',
+    'proUnavailable': 'The store is not reachable right now',
+    'proThanks': 'Unlocked. Thank you.',
+    'proActive': 'Unlocked',
+    'freeLimitTitle': 'Free limit reached',
+    'freeLimitBody':
+        'The free version keeps {n} records. Unlock Pro for unlimited records, PDF export and no ads.',
+    'unlockPro': 'Unlock Pro',
+    'adsOff': 'No ads',
+    'notNow': 'Not now',
+    'yes': 'Yes',
+    'no': 'No',
+    'close': 'Close',
+    'done': 'Done',
+    'today': 'Today',
+    'tomorrow': 'Tomorrow',
+    'overdue': 'Overdue',
+    'dueIn': 'In {n} days',
+    'days': 'days',
+    'none': 'None',
+    'total': 'Total',
+    'average': 'Average',
+    'count': 'Count',
+    'month': 'Month',
+    'year': 'Year',
+    'thisYear': 'This year',
+    'notes': 'Notes',
+    'of': 'of',
+    'seeAll': 'See all',
+    'saved': 'Saved',
+    'deleted': 'Deleted',
+    'undo': 'Undo',
+    'error': 'Something went wrong',
+    'sum': 'Sum',
+    'allTime': 'All time',
+    'last30': 'Last 30 days',
+    'searchEmpty': 'Nothing matches that search',
+    'addFirst': 'Add the first one',
+    'open': 'Open',
+    'more': 'More',
+    'edit': 'Edit',
+    'share': 'Share',
+    'items': 'items',
+    'progress': 'Progress',
+    'reference': 'Reference',
+    'inLibrary': 'Open the library',
+    'yourRecords': 'Your records',
+    'byGroup': 'By group',
+    'toolsTitle': 'Calculators',
+    'toolsIntro': 'Every figure is computed on this phone from what you type.',
+    'libraryIntro': 'Reference material, checklists and templates, kept offline.',
+    'storedOnPhone': 'Kept on this phone only. No account, no upload.',
+    'proBenefit1': 'Unlimited records',
+    'proBenefit2': 'PDF and CSV export',
+    'proBenefit3': 'No ads',
+    'intro1Title': 'Everything in one place',
+    'intro1Body': 'A record takes fifteen seconds to add and works with no connection.',
+    'intro2Title': 'Know what is coming',
+    'intro2Body': 'Dates, totals and reminders are worked out for you as you add records.',
+    'intro3Title': 'A library that stays useful',
+    'intro3Body': 'Checklists and guides written for the job, in Arabic and English.',
+
+  },
+  'ar': {
+    'tabHome': 'الرئيسية',
+    'tabRecords': 'السجلات',
+    'tabLibrary': 'المكتبة',
+    'tabTools': 'الأدوات',
+    'tabSettings': 'الإعدادات',
+    'tabSignature': 'نظرة عامة',
+    'introSkip': 'تخطي',
+    'exampleTitle': 'مثال، لا سجلاتك.',
+    'exampleBody': 'هذه ليست سجلاتك، ولم يُحفظ شيء منها لك.',
+    'exampleClear': 'امسح',
+    'introNext': 'التالي',
+    'introStart': 'ابدأ',
+    'homeThisMonth': 'هذا الشهر',
+    'homeUpcoming': 'القادم',
+    'homeRecent': 'الأحدث',
+    'homeSeeAll': 'الكل',
+    'homeProgress': 'قائمتك',
+    'homeTasksDone': '{done} من {total} مكتمل',
+    'homeEmptyTitle': 'لا يوجد شيء بعد',
+    'homeEmptyBody': 'أضف أول سجل وستمتلئ هذه الصفحة تلقائياً.',
+    'homeAdd': 'إضافة',
+    'searchHint': 'بحث',
+    'filterAll': 'الكل',
+    'noRecordsTitle': 'لا توجد سجلات',
+    'noRecordsBody': 'السجلات التي تضيفها تبقى على هذا الهاتف وتعمل دون إنترنت.',
+    'recordsCount': '{n} سجل',
+    'addRecord': 'إضافة',
+    'editRecord': 'تعديل',
+    'save': 'حفظ',
+    'cancel': 'إلغاء',
+    'delete': 'حذف',
+    'deleteTitle': 'حذف هذا السجل؟',
+    'deleteBody': 'سيُحذف من هذا الهاتف، ولا يمكن التراجع.',
+    'requiredField': 'هذا الحقل مطلوب',
+    'pickDate': 'اختر تاريخاً',
+    'optional': 'اختياري',
+    'choosePhoto': 'إضافة صورة',
+    'removePhoto': 'إزالة الصورة',
+    'exported': 'تم الحفظ',
+    'exportFailed': 'تعذر حفظ الملف',
+    'chapters': 'الفصول',
+    'itemsCount': '{n} عنصر',
+    'tasksDone': '{done} من {total}',
+    'markAll': 'تحديد الكل',
+    'resetProgress': 'مسح التقدم',
+    'calculate': 'احسب',
+    'reset': 'إعادة',
+    'result': 'النتيجة',
+    'inputsMissing': 'أكمل الحقول لعرض النتيجة',
+    'language': 'اللغة',
+    'languageSystem': 'لغة الهاتف',
+    'currency': 'العملة',
+    'dataTitle': 'بياناتك',
+    'exportCsv': 'تصدير CSV',
+    'exportPdf': 'تصدير PDF',
+    'backup': 'حفظ نسخة احتياطية',
+    'restore': 'استعادة نسخة',
+    'restoreHint': 'الصق نسخة احتياطية حفظتها سابقاً.',
+    'restoreDone': 'تمت الاستعادة',
+    'restoreFailed': 'تعذر قراءة هذه النسخة',
+    'aboutTitle': 'عن التطبيق',
+    'privacyTitle': 'الخصوصية',
+    'privacyBody':
+        'كل ما تدخله يبقى على هذا الهاتف. لا حساب، ولا تسجيل دخول، ولا تحليلات، ولا خادم. الإعلانات من Google وتُطفأ عند فتح النسخة الكاملة.',
+    'version': 'الإصدار',
+    'restorePurchases': 'استعادة المشتريات',
+    'proTitle': 'افتح كل شيء',
+    'proBody': 'دفعة واحدة. بلا اشتراك، بلا تجديد، ولا شيء لإلغائه.',
+    'proCta': 'افتح',
+    'proRestore': 'دفعت سابقاً',
+    'proUnavailable': 'المتجر غير متاح الآن',
+    'proThanks': 'تم الفتح. شكراً لك.',
+    'proActive': 'مفتوح',
+    'freeLimitTitle': 'بلغت حد النسخة المجانية',
+    'freeLimitBody':
+        'النسخة المجانية تحفظ {n} سجلات. افتح النسخة الكاملة لسجلات بلا حد، وتصدير PDF، وبلا إعلانات.',
+    'unlockPro': 'افتح النسخة الكاملة',
+    'adsOff': 'بلا إعلانات',
+    'notNow': 'ليس الآن',
+    'yes': 'نعم',
+    'no': 'لا',
+    'close': 'إغلاق',
+    'done': 'تم',
+    'today': 'اليوم',
+    'tomorrow': 'غداً',
+    'overdue': 'متأخر',
+    'dueIn': 'بعد {n} يوم',
+    'days': 'يوم',
+    'none': 'لا شيء',
+    'total': 'الإجمالي',
+    'average': 'المتوسط',
+    'count': 'العدد',
+    'month': 'شهر',
+    'year': 'سنة',
+    'thisYear': 'هذه السنة',
+    'notes': 'ملاحظات',
+    'of': 'من',
+    'seeAll': 'عرض الكل',
+    'saved': 'تم الحفظ',
+    'deleted': 'تم الحذف',
+    'undo': 'تراجع',
+    'error': 'حدث خطأ',
+    'sum': 'المجموع',
+    'allTime': 'كل الوقت',
+    'last30': 'آخر 30 يوم',
+    'searchEmpty': 'لا شيء يطابق هذا البحث',
+    'addFirst': 'أضف الأول',
+    'open': 'فتح',
+    'more': 'المزيد',
+    'edit': 'تعديل',
+    'share': 'مشاركة',
+    'items': 'عناصر',
+    'progress': 'التقدم',
+    'reference': 'مرجع',
+    'inLibrary': 'افتح المكتبة',
+    'yourRecords': 'سجلاتك',
+    'byGroup': 'حسب المجموعة',
+    'toolsTitle': 'الحاسبات',
+    'toolsIntro': 'كل رقم يُحسب على هذا الهاتف مما تكتبه.',
+    'libraryIntro': 'مواد مرجعية وقوائم وقوالب تعمل دون إنترنت.',
+    'storedOnPhone': 'محفوظ على هذا الهاتف فقط. بلا حساب وبلا رفع.',
+    'proBenefit1': 'سجلات بلا حد',
+    'proBenefit2': 'تصدير PDF وCSV',
+    'proBenefit3': 'بلا إعلانات',
+    'intro1Title': 'كل شيء في مكان واحد',
+    'intro1Body': 'إضافة السجل تستغرق خمس عشرة ثانية وتعمل بلا اتصال.',
+    'intro2Title': 'اعرف ما هو قادم',
+    'intro2Body': 'التواريخ والمجاميع والتذكيرات تُحسب لك وأنت تضيف السجلات.',
+    'intro3Title': 'مكتبة تبقى مفيدة',
+    'intro3Body': 'قوائم وأدلة مكتوبة للعمل نفسه، بالعربية والإنجليزية.',
+
+  },
+};
