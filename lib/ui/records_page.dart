@@ -45,6 +45,16 @@ class _RecordsPageState extends State<RecordsPage> {
     }).toList();
 
     final total = filtered.fold<num>(0, (sum, r) => sum + c.amountOf(r));
+    // Committed money is what counts; pending money is real but not yet part of
+    // the total, which is the promise a ledger makes. With no commit field the
+    // two are the same and nothing changes.
+    final commitField = c.spec.record.commitField;
+    final committed = commitField.isEmpty
+        ? total
+        : filtered
+            .where((r) => r[commitField] == true)
+            .fold<num>(0, (sum, r) => sum + c.amountOf(r));
+    final pending = total - committed;
     final hasMoney = c.spec.record.amountField.isNotEmpty;
 
     Future<void> export({required bool pdf}) async {
@@ -124,19 +134,36 @@ class _RecordsPageState extends State<RecordsPage> {
                 const SizedBox(height: 14),
                 if (hasMoney)
                   SectionCard(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Figure(
-                            value: formatAmount(total, c.currency),
-                            label: s.t('total'),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Figure(
+                                value: formatAmount(committed, c.currency,
+                                    arabic: c.arabic),
+                                label: s.t('total'),
+                              ),
+                            ),
+                            Pill(
+                              text: s.tn('recordsCount', filtered.length),
+                              tone: PillTone.quiet,
+                            ),
+                          ],
+                        ),
+                        if (pending != 0) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            s.t('pendingMoney', {
+                              'amount': formatAmount(pending, c.currency,
+                                  arabic: c.arabic),
+                            }),
+                            style: theme.textTheme.bodySmall
+                                ?.copyWith(color: p.accent),
                           ),
-                        ),
-                        Pill(
-                          text: s.tn('recordsCount', filtered.length),
-                          tone: PillTone.quiet,
-                        ),
+                        ],
                       ],
                     ),
                   )
@@ -213,7 +240,7 @@ class _RecordsPageState extends State<RecordsPage> {
                                   ),
                                 ),
                                 Text(
-                                  formatAmount(entry.value, c.currency),
+                                  formatAmount(entry.value, c.currency, arabic: c.arabic),
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     color: p.primary,
                                   ),

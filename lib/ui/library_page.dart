@@ -72,21 +72,12 @@ class LibraryPage extends StatelessWidget {
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              // Both sides are one unit each and both give way:
-                              // the bar counts steps, so the right-hand side
-                              // says steps, and at 320 dp in Arabic the two
-                              // lines together are wider than the card, so
-                              // each shrinks instead of running off it.
-                              Flexible(
-                                child: Text(
-                                  s.tn('itemsCount', chapter.items.length),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodySmall,
-                                ),
-                              ),
-                              const Spacer(),
-                              Flexible(
+                              // Steps only. A card that says "5 items" on
+                              // one side and "13 steps" on the other invites
+                              // arithmetic that does not work; the number a
+                              // reader wants is how far through the steps
+                              // they are.
+                              Expanded(
                                 child: Text(
                                   s.t('stepsDone', {
                                     'done': '${c.chapterDone(chapter)}',

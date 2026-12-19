@@ -184,6 +184,7 @@ class RecordSpec {
     required this.dateField,
     required this.groupField,
     required this.doneField,
+    this.commitField = '',
   });
 
   final String oneEn;
@@ -198,6 +199,12 @@ class RecordSpec {
   /// The boolean field that means "this one is finished", so a paid rent
   /// payment is not counted as overdue.
   final String doneField;
+
+  /// The boolean field that means "this one counts". A change order that has
+  /// not been approved is real money but it is not committed money, and a
+  /// ledger that folds it into the total breaks its own promise. Empty means
+  /// every row counts.
+  final String commitField;
 
   String one(bool arabic) => arabic ? oneAr : oneEn;
   String many(bool arabic) => arabic ? manyAr : manyEn;
@@ -320,6 +327,7 @@ class AppSpec {
     required this.nav,
     required this.signatureIcon,
     this.example = const [],
+    this.profile,
   });
 
   final String id;
@@ -354,6 +362,12 @@ class AppSpec {
 
   /// Which mark the signature tab carries.
   final String signatureIcon;
+
+  /// The facts that belong to the thing the app is about rather than to one
+  /// entry: the child's school and doctor, the flat's boiler, the pet's vet.
+  /// Optional, because an app that has no such facts should not show a page
+  /// for them.
+  final ProfileSpec? profile;
 
   String name(bool arabic) => arabic ? nameAr : nameEn;
   String tagline(bool arabic) => arabic ? taglineAr : taglineEn;
@@ -414,6 +428,9 @@ class AppSpec {
             ? (m['record'] as Map).cast<String, dynamic>()
             : <String, dynamic>{},
       ),
+      profile: (m['profile'] is Map)
+          ? ProfileSpec.fromJson((m['profile'] as Map).cast<String, dynamic>())
+          : null,
       fields: _list(m, 'fields').map(FieldSpec.fromJson).toList(),
       tools: _list(m, 'tools').map(ToolSpec.fromJson).toList(),
       strings: strings,
@@ -429,4 +446,88 @@ class AppSpec {
       signatureIcon: _s(m, 'signatureIcon', 'grid'),
     );
   }
+}
+
+/// A fact about the person or thing the app is for - the child's school, the
+/// pet's vet, the flat's boiler - rather than an entry in the timeline. It is
+/// stored once and read at 2am, which is the whole point: an entry is a
+/// moment, this is the answer.
+class ProfileFieldSpec {
+  ProfileFieldSpec({
+    required this.id,
+    required this.labelEn,
+    required this.labelAr,
+    required this.hintEn,
+    required this.hintAr,
+    required this.type,
+  });
+  final String id;
+  final String labelEn;
+  final String labelAr;
+  final String hintEn;
+  final String hintAr;
+  final String type;
+
+  String label(bool arabic) => arabic ? labelAr : labelEn;
+  String hint(bool arabic) => arabic ? hintAr : hintEn;
+  bool get isDate => type == 'date';
+  bool get isLong => type == 'long';
+
+  factory ProfileFieldSpec.fromJson(Map<String, dynamic> m) => ProfileFieldSpec(
+        id: _s(m, 'id'),
+        labelEn: _s(m, 'labelEn'),
+        labelAr: _s(m, 'labelAr'),
+        hintEn: _s(m, 'hintEn'),
+        hintAr: _s(m, 'hintAr'),
+        type: _s(m, 'type', 'text'),
+      );
+}
+
+class ProfileGroupSpec {
+  ProfileGroupSpec({
+    required this.id,
+    required this.titleEn,
+    required this.titleAr,
+    required this.fields,
+  });
+  final String id;
+  final String titleEn;
+  final String titleAr;
+  final List<ProfileFieldSpec> fields;
+
+  String title(bool arabic) => arabic ? titleAr : titleEn;
+
+  factory ProfileGroupSpec.fromJson(Map<String, dynamic> m) => ProfileGroupSpec(
+        id: _s(m, 'id'),
+        titleEn: _s(m, 'titleEn'),
+        titleAr: _s(m, 'titleAr'),
+        fields: _list(m, 'fields').map(ProfileFieldSpec.fromJson).toList(),
+      );
+}
+
+class ProfileSpec {
+  ProfileSpec({
+    required this.titleEn,
+    required this.titleAr,
+    required this.introEn,
+    required this.introAr,
+    required this.groups,
+  });
+  final String titleEn;
+  final String titleAr;
+  final String introEn;
+  final String introAr;
+  final List<ProfileGroupSpec> groups;
+
+  String title(bool arabic) => arabic ? titleAr : titleEn;
+  String intro(bool arabic) => arabic ? introAr : introEn;
+  List<ProfileFieldSpec> get fields => [for (final g in groups) ...g.fields];
+
+  factory ProfileSpec.fromJson(Map<String, dynamic> m) => ProfileSpec(
+        titleEn: _s(m, 'titleEn'),
+        titleAr: _s(m, 'titleAr'),
+        introEn: _s(m, 'introEn'),
+        introAr: _s(m, 'introAr'),
+        groups: _list(m, 'groups').map(ProfileGroupSpec.fromJson).toList(),
+      );
 }
