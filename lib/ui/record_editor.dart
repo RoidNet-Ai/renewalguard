@@ -86,14 +86,24 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
       return;
     }
     setState(() => _saving = true);
+    // Editing the worked example is not editing it in place: the example stays
+    // as it was, and what the person typed becomes their own record with its own
+    // id. Otherwise Clear would wipe their work, or the example would silently
+    // turn into a record they did not make.
+    final fromExample =
+        widget.record != null && AppController.isExampleRecord(widget.record!);
     final record = <String, dynamic>{
       ...?widget.record,
-      'id': widget.record?['id'] ??
-          DateTime.now().microsecondsSinceEpoch.toString(),
+      if (fromExample) ...{
+        'id': DateTime.now().microsecondsSinceEpoch.toString(),
+      } else
+        'id': widget.record?['id'] ??
+            DateTime.now().microsecondsSinceEpoch.toString(),
       'createdAt': widget.record?['createdAt'] ??
           DateTime.now().toIso8601String(),
       'updatedAt': DateTime.now().toIso8601String(),
     };
+    if (fromExample) record.remove('example');
     for (final field in c.spec.fields) {
       if (field.isNumber) {
         final raw = _text[field.id]?.text.trim() ?? '';
@@ -175,7 +185,12 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
             const SizedBox(height: 6),
             FilledButton(
               onPressed: _saving ? null : _save,
-              child: Text(s.t('save')),
+              child: Text(s.t(
+                widget.record != null &&
+                        AppController.isExampleRecord(widget.record!)
+                    ? 'startFromExample'
+                    : 'save',
+              )),
             ),
             if (!_isNew) ...[
               const SizedBox(height: 10),

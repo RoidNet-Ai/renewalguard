@@ -275,7 +275,7 @@
    "status": "active",
    "trial": false,
    "paid": false,
-   "note": "Cancel by 20 Nov to stop the renewal."
+   "note": "Last day to cancel goes here."
   },
   {
    "service": "Cloud storage",
@@ -337,5 +337,91 @@
    "No shared household account; each phone keeps its own list."
   ]
  },
- "descriptionAr": "كل اشتراك وتجربة مجانية مع تاريخ الخصم، والتكلفة السنوية الحقيقية، وتنبيه قبل أن يخرج المال. بلا ربط بنكي وبلا حساب."
+ "descriptionAr": "كل اشتراك وتجربة مجانية مع تاريخ الخصم، والتكلفة السنوية الحقيقية، وتنبيه قبل أن يخرج المال. بلا ربط بنكي وبلا حساب.",
+ "exampleI18n": {
+  "en": [
+   {
+    "service": "Home insurance",
+    "amount": 4200,
+    "renews": "2026-12-20",
+    "cycle": "yearly",
+    "status": "active",
+    "trial": false,
+    "paid": false,
+    "note": "Last day to cancel goes here."
+   },
+   {
+    "service": "Cloud storage",
+    "amount": 240,
+    "renews": "2026-12-28",
+    "cycle": "monthly",
+    "status": "active",
+    "trial": false,
+    "paid": true,
+    "note": "2 TB plan."
+   },
+   {
+    "service": "Gym",
+    "amount": 900,
+    "renews": "2027-01-05",
+    "cycle": "monthly",
+    "status": "active",
+    "trial": false,
+    "paid": true,
+    "note": ""
+   },
+   {
+    "service": "Domain",
+    "amount": 350,
+    "renews": "2027-02-01",
+    "cycle": "yearly",
+    "status": "active",
+    "trial": false,
+    "paid": true,
+    "note": "Renews with the registrar."
+   }
+  ],
+  "ar": [
+   {
+    "service": "تأمين المنزل",
+    "amount": 4200,
+    "renews": "2026-12-20",
+    "cycle": "yearly",
+    "status": "active",
+    "trial": false,
+    "paid": false,
+    "note": "اكتب آخر يوم للإلغاء هنا."
+   },
+   {
+    "service": "مساحة تخزين سحابية",
+    "amount": 240,
+    "renews": "2026-12-28",
+    "cycle": "monthly",
+    "status": "active",
+    "trial": false,
+    "paid": true,
+    "note": "خطة 2 تيرابايت."
+   },
+   {
+    "service": "نادٍ رياضي",
+    "amount": 900,
+    "renews": "2027-01-05",
+    "cycle": "monthly",
+    "status": "active",
+    "trial": false,
+    "paid": true,
+    "note": ""
+   },
+   {
+    "service": "اسم النطاق",
+    "amount": 350,
+    "renews": "2027-02-01",
+    "cycle": "yearly",
+    "status": "active",
+    "trial": false,
+    "paid": true,
+    "note": "يتجدد عند المسجّل."
+   }
+  ]
+ }
 }

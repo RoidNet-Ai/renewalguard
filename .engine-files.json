@@ -21,6 +21,7 @@
  "lib/core/iap_config.dart",
  "lib/core/l10n.dart",
  "lib/core/renewal_plan.dart",
+ "lib/core/seed_example.dart",
  "lib/core/theme.dart",
  "lib/core/year_summary.dart",
  "lib/data/spec.dart",
@@ -50,6 +51,11 @@
  "test/due_state_test.dart",
  "test/fab_inset_test.dart",
  "test/guest_summary_test.dart",
+ "test/neutral_term_test.dart",
  "test/renewal_plan_test.dart",
+ "test/seed_example_test.dart",
+ "test/seed_locale_test.dart",
+ "test/store_example_test.dart",
+ "test/string_keys_test.dart",
  "test/year_summary_test.dart"
 ]
