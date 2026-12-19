@@ -1,0 +1,13 @@
+# Play Data safety is uploaded, never hand-entered. The labels live in
+# roidnet-dashboard/apps/data-safety and the shared workflow posts them.
+name: Play Data safety
+on:
+  workflow_dispatch:
+  workflow_call:
+jobs:
+  upload:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/play-data-safety.yml@main
+    with:
+      package: com.roidnet.renewalguard
+      only_csv: renewalguard.csv
+    secrets: inherit

@@ -50,7 +50,16 @@ permissions:
   contents: write
 
 jobs:
+  data-safety:
+    name: Play Data safety upload
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/play-data-safety.yml@main
+    with:
+      package: com.roidnet.renewalguard
+      only_csv: renewalguard.csv
+    secrets: inherit
+
   build-android:
+    needs: data-safety
     name: Build Android (${{ github.event.inputs.build_type }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
