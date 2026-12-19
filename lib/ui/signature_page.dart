@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
+import '../core/renewal_plan.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
@@ -55,6 +57,32 @@ class SignaturePage extends StatelessWidget {
       });
     final upcoming = c.upcoming(days: 60);
 
+    // What a year of the same subscriptions costs. A monthly and a yearly
+    // charge are not comparable numbers until both are a year, and the line
+    // under the figure shows each one multiplied out, so it can be checked.
+    final plan = renewalPlan(
+      c.records,
+      now: now,
+      titleField: c.spec.record.titleField,
+      amountField: c.spec.record.amountField,
+      dateField: c.spec.record.dateField,
+      cycleField: 'cycle',
+      statusField: 'status',
+      trialField: 'trial',
+      parse: parseDate,
+    );
+    final yearParts = <String>[];
+    for (final r in c.records) {
+      final status = '${r['status'] ?? ''}';
+      if (status == 'cancelled' || status == 'paused') continue;
+      final amount = c.amountOf(r);
+      if (amount <= 0) continue;
+      final mult = cyclePerYear('${r['cycle'] ?? 'yearly'}');
+      yearParts.add(mult > 1
+          ? '${formatAmount(amount, c.currency)} × $mult'
+          : formatAmount(amount, c.currency));
+    }
+
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
@@ -96,14 +124,41 @@ class SignaturePage extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 s.t('next30Reconcile', {
-                  'parts': in30
-                      .map((r) => formatAmount(c.amountOf(r), c.currency))
-                      .join(' + '),
-                  'total': formatAmount(next30, c.currency),
+                  'formula': bidiIsolated(
+                    '${in30.map((r) => formatAmount(c.amountOf(r), c.currency)).join(' + ')}'
+                    ' = ${formatAmount(next30, c.currency)}',
+                  ),
                 }),
                 style: theme.textTheme.bodySmall,
               ),
             ),
+          const SizedBox(height: 16),
+          SectionCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Figure(
+                  value: formatAmount(plan.yearCents / 100, c.currency),
+                  label: s.t('yearOfThis'),
+                  size: 26,
+                ),
+                if (yearParts.length > 1) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    s.t('yearReconcile', {
+                      'formula': bidiIsolated(
+                        '${yearParts.join(' + ')} = '
+                        '${formatAmount(plan.yearCents / 100, c.currency)}',
+                      ),
+                    }),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+                const SizedBox(height: 6),
+                Text(s.t('yearNote'), style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
           SectionCard(
             title: s.t('eightWeeks'),

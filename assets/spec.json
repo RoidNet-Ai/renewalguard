@@ -223,14 +223,17 @@
    "leavingTitle": "Money leaving",
    "leavingBody": "The next eight weeks of charges as bars, and what the next thirty days take.",
    "next30": "Next 30 days",
-   "next30Reconcile": "{parts} = {total} in the next 30 days",
+   "next30Reconcile": "{formula} in the next 30 days",
    "activeCount": "Active",
    "eightWeeks": "Next eight weeks",
    "nextCharges": "Charges coming",
    "leavingHint": "A week with a tall bar is a week to cancel something before it lands.",
    "tabRecords": "Subscriptions",
    "tabLibrary": "Rules",
-   "tabSettings": "Setup"
+   "tabSettings": "Setup",
+   "yearOfThis": "A year of this",
+   "yearReconcile": "{formula} a year",
+   "yearNote": "Monthly, weekly and quarterly charges are multiplied out. Cancelled and paused ones are not counted, and a trial costs nothing until it ends."
   },
   "ar": {
    "intro1Title": "اعرف التجديد قبل حدوثه",
@@ -243,14 +246,17 @@
    "leavingTitle": "المال الخارج",
    "leavingBody": "الأسابيع الثمانية القادمة من الخصومات كأعمدة، وما تأخذه الثلاثون يوماً القادمة.",
    "next30": "ثلاثون يوماً",
-   "next30Reconcile": "{parts} = {total} خلال ثلاثين يوماً",
+   "next30Reconcile": "{formula} خلال ثلاثين يوماً",
    "activeCount": "نشط",
    "eightWeeks": "ثمانية أسابيع",
    "nextCharges": "خصومات قادمة",
    "leavingHint": "الأسبوع ذو العمود الطويل أسبوع تلغي فيه شيئاً قبل وصوله.",
    "tabRecords": "الاشتراكات",
    "tabLibrary": "القواعد",
-   "tabSettings": "الإعداد"
+   "tabSettings": "الإعداد",
+   "yearOfThis": "سنة من هذا",
+   "yearReconcile": "{formula} في السنة",
+   "yearNote": "تُضرب الاشتراكات الشهرية والأسبوعية والربع سنوية لتصبح سنوية. الملغاة والموقوفة لا تُحتسب، والتجربة لا تكلف شيئاً حتى تنتهي."
   }
  },
  "nav": [
