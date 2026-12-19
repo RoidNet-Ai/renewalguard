@@ -1,0 +1,243 @@
+name: Professional Flutter Android Release
+
+# This workflow is designed to be a generic, professional template for all Flutter projects.
+# To reuse this in other projects:
+# 1. Copy this file to .github/workflows/
+# 2. Add the required Secrets in GitHub Repo Settings:
+#    - KEYSTORE_BASE64, KEYSTORE_STORE_PASSWORD, KEYSTORE_KEY_PASSWORD, KEYSTORE_KEY_ALIAS
+# 3. Ensure your keystore is named 'upload-key.jks' or change 'storeFile' below.
+#
+# RevenueCat: the build fails instead of shipping a paywall that cannot price
+# anything. The key comes from the RC_ANDROID_KEY secret when it is set, and
+# otherwise from the public key built into lib/core/config/iap_config.dart
+# (_androidBuiltIn). The define is passed only when the secret is non-empty,
+# because an empty --dart-define overrides the code default and blanks the key.
+# The built-in key is the fix for an app whose secret is missing; this check is
+# only the guard. Do not "fix" a failing build by deleting the built-in key.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'Version code (e.g. 1)'
+        required: true
+        default: '1'
+      build_type:
+        description: 'Target Build Format'
+        required: true
+        default: 'apk'
+        type: choice
+        options:
+          - aab
+          - apk
+          - both
+      send_telegram:
+        description: '📱 Send apk to Telegram'
+        required: false
+        default: false
+        type: boolean
+
+# Prevent concurrent builds for the same workflow to save resources
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android (${{ github.event.inputs.build_type }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      APP_NAME: ${{ github.event.repository.name }}
+      GRADLE_OPTS: >-
+        -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+        -Dorg.gradle.daemon=false
+        -Dorg.gradle.vfs.watch=false
+        -Dorg.gradle.parallel=true
+        -Dorg.gradle.caching=true
+      JAVA_OPTS: "-Xmx3g"
+      FLUTTER_NO_INTERACTIVE: true
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Cache Build Artifacts (Gradle & Pub)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.pub-cache
+          key: ${{ runner.os }}-build-v3-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-v3-
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Accept Android Licenses
+        run: yes | flutter doctor --android-licenses || true
+
+      - name: Prepare Android Signing
+        run: |
+          # Create key.properties dynamically
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          
+          # Decode Keystore from Secrets
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+          
+          # Fix common environment issues (Windows Java paths)
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+
+      - name: Update Version Numbers
+        run: |
+          sed -i "s/^version: .*/version: ${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}/" pubspec.yaml
+          echo "✅ Build Version: ${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+
+      - name: Debug - Inspect build.gradle.kts
+        run: |
+          echo "📂 Inspecting: android/app/build.gradle.kts"
+          cat android/app/build.gradle.kts
+          echo "✅ Inspection Complete"
+
+      - name: Install Dependencies
+        run: |
+          flutter clean
+          flutter pub get
+
+      # --- RevenueCat key preflight ---
+      # Fails the release when the app sells something and no key can reach it.
+      - name: RevenueCat key check
+        id: rc
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+        run: |
+          set -eu
+          if [ ! -f lib/core/config/iap_config.dart ]; then
+            echo "No in-app purchases in this app (no lib/core/config/iap_config.dart); nothing to check."
+            echo "use_define=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "${RC_ANDROID_KEY:-}" ]; then
+            case "$RC_ANDROID_KEY" in
+              goog_*) ;;
+              *) echo "::error title=Wrong RevenueCat key::RC_ANDROID_KEY is set but is not a Play public key (expected goog_...)."; exit 1 ;;
+            esac
+            echo "RevenueCat key: from the repo secret, passed as a dart-define."
+            echo "use_define=true" >> "$GITHUB_OUTPUT"
+          elif grep -qE "_androidBuiltIn[[:space:]]*=[[:space:]]*'goog_" lib/core/config/iap_config.dart; then
+            echo "RevenueCat key: built into the app's source; no define is passed."
+            echo "use_define=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error title=No RevenueCat key::This app reads a RevenueCat key but RC_ANDROID_KEY is empty and no key is built into lib/core/config/iap_config.dart. A release built now would ship a paywall that cannot price anything. Put the app's public key in iap_config.dart as _androidBuiltIn, or set the secret."
+            exit 1
+          fi
+
+      # --- Build Bundle (AAB) ---
+      - name: Build Release AAB
+        if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          USE_DEFINE: ${{ steps.rc.outputs.use_define }}
+        run: |
+          set -eu
+          ARGS=()
+          if [ "$USE_DEFINE" = "true" ]; then ARGS+=(--dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"); fi
+          flutter build appbundle --release --no-pub "${ARGS[@]}"
+
+
+      # --- Build APKs ---
+      - name: Build Release APK
+        if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          USE_DEFINE: ${{ steps.rc.outputs.use_define }}
+        run: |
+          set -eu
+          ARGS=(--target-platform android-arm64)
+          if [ "$USE_DEFINE" = "true" ]; then ARGS+=(--dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"); fi
+          flutter build apk --release --no-pub "${ARGS[@]}"
+
+
+      # --- Create GitHub Release ---
+      - name: Publish GitHub Release
+        if: ${{ success() }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ github.event.inputs.version_name }}-${{ github.event.inputs.version_code }}"
+          name: "Release v${{ github.event.inputs.version_name }} (Build ${{ github.event.inputs.version_code }})"
+          files: |
+             build/app/outputs/bundle/release/*.aab
+             build/app/outputs/apk/release/*.apk
+          fail_on_unmatched_files: false
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # --- Send APK to Telegram (user account / MTProto, up to 2GB) ---
+      - name: Set up Python
+        if: ${{ success() && github.event.inputs.send_telegram == 'true' && (github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both') }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Send APK to Telegram
+        if: ${{ success() && github.event.inputs.send_telegram == 'true' && (github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both') }}
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet telethon
+          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "❌ APK not found: $APK_PATH"
+            exit 1
+          fi
+          python .github/scripts/send_to_telegram.py "$APK_PATH" \
+            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+
+      # --- Notify on build FAILURE (short message, no logs) ---
+      - name: Set up Python (on failure)
+        if: ${{ failure() }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Notify Telegram on failure
+        if: ${{ failure() }}
+        continue-on-error: true
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          pip install --quiet telethon
+          python .github/scripts/notify_telegram.py \
+            "❌ Build FAILED\n📦 ${{ github.event.repository.name }}\n🏷️  v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}\n⚙️  ${{ github.event.inputs.build_type }}\n🔗 ${RUN_URL}"
