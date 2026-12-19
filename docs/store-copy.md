@@ -22,25 +22,25 @@ English:
 
 Every subscription and free trial in one list, each with the date it charges, so the money leaves after you decided it should rather than before you noticed.
 
-Each entry carries the amount, the cycle, the next charge and whether a trial is running. The screen shows what the year costs rather than what the month costs, because that is the number people underestimate: a 9.99 monthly plan is 119.88 a year, and the app says so beside it.
+Each entry carries the amount, the cycle, the next charge and whether a trial is running. The screen shows what the year costs rather than what the month costs, because that is the number people underestimate: a monthly plan is twelve of them a year, and the app puts the yearly figure beside the monthly one so the difference is on the screen rather than in your head.
 
 A trial is flagged before it converts, with the date it turns into a charge and the day to cancel by if you want out.
 
 Three calculators cover the questions that come up: the yearly cost of a plan, the real increase after a price rise, and the date a trial ends.
 
-No bank login, no account, nothing read from your statements: you type what you pay, and it stays on the phone. English and Arabic, offline. Free holds eight subscriptions; Pro removes the ads and lifts the limit.
+No bank login, no account, nothing read from your statements: you type what you pay, and it stays on the phone. English and Arabic, offline. It holds eight subscriptions as it stands; the one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
 كل اشتراك وتجربة مجانية في قائمة واحدة، ولكل منها تاريخ الخصم، فيخرج المال بعد أن تقرر أنت لا قبل أن تنتبه.
 
-يحمل كل سجل المبلغ والدورة والخصم القادم وهل تجري تجربة مجانية. وتعرض الشاشة تكلفة السنة لا تكلفة الشهر، لأنها الرقم الذي يُقلَّل من شأنه: خطة بـ 9.99 شهرياً هي 119.88 في السنة، والتطبيق يقول ذلك بجانبها.
+يحمل كل سجل المبلغ والدورة والخصم القادم وهل تجري تجربة مجانية. وتعرض الشاشة تكلفة السنة لا تكلفة الشهر، لأنها الرقم الذي يُقلَّل من شأنه: الخطة الشهرية اثنتا عشرة مرة في العام، ويعرض التطبيق الرقم السنوي بجانب الشهري ليكون الفرق على الشاشة لا في ذهنك.
 
 تُعلَّم التجربة المجانية قبل تحولها، بتاريخ تحولها إلى خصم وباليوم الذي تُلغى فيه إن أردت الخروج.
 
 ثلاث حاسبات تغطي ما يطرأ: التكلفة السنوية لخطة، والزيادة الحقيقية بعد رفع السعر، وتاريخ انتهاء التجربة.
 
-بلا ربط بنكي وبلا حساب ولا قراءة لكشوفك: تكتب ما تدفعه، ويبقى على الهاتف. بالعربية والإنجليزية، دون إنترنت. المجاني يحفظ ثمانية اشتراكات، وPro يزيل الإعلانات ويرفع الحد.
+بلا ربط بنكي وبلا حساب ولا قراءة لكشوفك: تكتب ما تدفعه، ويبقى على الهاتف. بالعربية والإنجليزية، دون إنترنت. يحفظ ثمانية اشتراكات كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
 
 ## App Store
 
@@ -61,28 +61,27 @@ Arabic:
 
 ### Description
 
-The App Store description is the Google Play full description
-above, in the same two blocks. No separate text is kept, so the two stores
-cannot drift.
+The App Store description is the Google Play full description above, in the same
+two blocks. No separate text is kept, so the two stores cannot drift.
 
 ## Links both stores require on the listing
 
-Both pages answer 200 and are written in Arabic; the English listing links
-the same page.
+Both pages answer 200 and are written in Arabic; the English listing links the
+same page.
 
     EN  Privacy policy: https://roidnet.com/links/app-privacy.html
-Terms of use: https://roidnet.com/links/app-terms.html
+        Terms of use: https://roidnet.com/links/app-terms.html
 
     AR  سياسة الخصوصية: https://roidnet.com/links/app-privacy.html
-شروط الاستخدام: https://roidnet.com/links/app-terms.html
+        شروط الاستخدام: https://roidnet.com/links/app-terms.html
 
 ## Declarations on the store page
 
 - Contains ads: yes, one banner. It is non-personalised only: the request is
-  built from a single constant in the app and a check fails the build if it
-  ever asks for a personalised one. No tracking permission, no ATT prompt.
-- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It
-  removes the ads and lifts the free limit of 8 records.
+  built from a single constant in the app and a check fails the build if it ever
+  asks for a personalised one. No tracking permission, no ATT prompt.
+- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
+  the ads and lifts the free limit of 8 records.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
