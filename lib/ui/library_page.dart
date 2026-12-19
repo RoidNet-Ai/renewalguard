@@ -175,8 +175,8 @@ class ChapterPage extends StatelessWidget {
                   ],
                 ),
               ),
-                          ),
-),
+              ),
+            ),
           const SizedBox(height: 10),
           OutlinedButton(
             onPressed: () => c.markChapter(chapter, true),
