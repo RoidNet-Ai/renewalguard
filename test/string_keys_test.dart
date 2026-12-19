@@ -34,6 +34,29 @@ void main() {
     expect(missingInEn, isEmpty, reason: 'keys with no English: $missingInEn');
   });
 
+  test('every counted noun has the branches its language asks for', () {
+    // tn() picks the branch from the count: English asks for .one or .many,
+    // Arabic for .one, .two, .few or .many. A base missing one of its own
+    // branches prints the key, so each language must carry exactly the set it
+    // will ask for.
+    final needed = {'en': ['one', 'many'], 'ar': ['one', 'two', 'few', 'many']};
+    for (final entry in needed.entries) {
+      final code = entry.key;
+      final keys = tables[code]!;
+      final bases = {
+        for (final k in keys)
+          if (k.endsWith('.one')) k.substring(0, k.length - 4),
+      };
+      expect(bases, isNotEmpty, reason: 'no counted nouns found in $code');
+      for (final base in bases) {
+        for (final form in entry.value) {
+          expect(keys.contains('$base.$form'), isTrue,
+              reason: '$code has $base.one but no $base.$form, which tn() asks for');
+        }
+      }
+    }
+  });
+
   test('every key a screen asks for exists in both languages', () {
     final t = tables;
     final files = Directory('lib')

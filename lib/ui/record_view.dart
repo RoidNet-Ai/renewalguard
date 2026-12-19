@@ -30,8 +30,16 @@ String recordSubtitle(AppController c, Map<String, dynamic> record) {
   if (date != null) parts.add(formatDate(date, c.arabic));
   final groupField = c.spec.record.groupField;
   if (groupField.isNotEmpty) {
-    final group = '${record[groupField] ?? ''}'.trim();
-    if (group.isNotEmpty) parts.add(group);
+    final raw = '${record[groupField] ?? ''}'.trim();
+    if (raw.isNotEmpty) {
+      // A group that is a choice holds an option id ("me", "kitchen", "venue"),
+      // and an id printed on a row is the same defect as a missing string: the
+      // reader gets the database, not the app. Show the option's own label.
+      final fields = c.spec.fields.where((f) => f.id == groupField).toList();
+      final options = fields.isEmpty ? null : fields.first.options;
+      final match = options?.where((o) => o.id == raw).toList() ?? const [];
+      parts.add(match.isEmpty ? raw : match.first.label(c.arabic));
+    }
   }
   return parts.join(' · ');
 }

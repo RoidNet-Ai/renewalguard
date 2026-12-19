@@ -52,6 +52,7 @@
  "test/fab_inset_test.dart",
  "test/guest_summary_test.dart",
  "test/neutral_term_test.dart",
+ "test/raw_key_test.dart",
  "test/renewal_plan_test.dart",
  "test/seed_example_test.dart",
  "test/seed_locale_test.dart",
