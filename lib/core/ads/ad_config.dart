@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
 
 /// The AdMob identifiers this app is wired to.
 ///
@@ -55,6 +57,13 @@ class AdConfig {
   /// is an explicit proof build.
   static bool isUsable(String id) =>
       _shape.hasMatch(id) && (proofMode || !id.startsWith(testPublisher));
+
+  /// Every ad request this app makes is non-personalized.
+  ///
+  /// The stores declare no tracking and the app shows no ATT prompt, so a
+  /// request that asked for personalized ads would contradict the listing.
+  /// One getter, so a new banner cannot forget the flag.
+  static AdRequest get request => const AdRequest(nonPersonalizedAds: true);
 
   static bool get isConfigured =>
       !captureMode && isUsable(appId) && isUsable(bannerUnitId);
