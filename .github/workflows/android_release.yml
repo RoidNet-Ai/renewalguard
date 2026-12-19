@@ -175,7 +175,7 @@ jobs:
           USE_DEFINE: ${{ steps.rc.outputs.use_define }}
         run: |
           set -eu
-          ARGS=(--target-platform android-arm64)
+          ARGS=(--target-platform android-arm64,android-arm)
           if [ "$USE_DEFINE" = "true" ]; then ARGS+=(--dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY"); fi
           flutter build apk --release --no-pub "${ARGS[@]}"
 
