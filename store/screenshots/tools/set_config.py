@@ -47,7 +47,7 @@ APPLE = [
     # be sliced by the tab bar.
     ("tab_settings",  (0, 0), "Take the list out of the app whenever you want",
                               "أخرج قائمتك من التطبيق وقتما تريد",
-                              {"apple": (2010, 2033), "play": (1640, 1590)}),
+                              {"apple": (1946, 1770), "play": (1520, 1530)}),
 ]
 
 PLAY = APPLE[:5]
