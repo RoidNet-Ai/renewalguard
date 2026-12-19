@@ -92,8 +92,8 @@ class SignaturePage extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+      body: fabSafeBody(ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
         children: [
           PageHeader(kicker: c.spec.name(arabic), title: s.t('leavingTitle')),
           const SizedBox(height: 6),
@@ -244,6 +244,6 @@ class SignaturePage extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

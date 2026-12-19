@@ -80,11 +80,11 @@ class _RecordsPageState extends State<RecordsPage> {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      body: Column(
+      body: fabSafeBody(Column(
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
               children: [
                 PageHeader(
                   kicker: s.t('yourRecords'),
@@ -224,7 +224,7 @@ class _RecordsPageState extends State<RecordsPage> {
           const BannerAdBar(),
         ],
       ),
-    );
+    ));
   }
 }
 

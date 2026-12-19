@@ -327,3 +327,17 @@ class ExampleNotice extends StatelessWidget {
     );
   }
 }
+
+/// The space a floating action button takes at the bottom of a scrolling body:
+/// the extended button's height plus its margin, twice over.
+const double kFabInset = 88;
+
+/// Wraps a scrolling body so its content stops above the floating action
+/// button instead of running underneath it. A button drawn over a chart or over
+/// the last line of a card hides the thing the card exists to show, and the
+/// reader cannot tell whether the text ended or was cut. Reserving the band is
+/// one change in the kit rather than a judgement per screen.
+Widget fabSafeBody(Widget child) => Padding(
+      padding: const EdgeInsets.only(bottom: kFabInset),
+      child: child,
+    );

@@ -48,6 +48,7 @@
  "test/cost_reconcile_test.dart",
  "test/cost_split_test.dart",
  "test/due_state_test.dart",
+ "test/fab_inset_test.dart",
  "test/guest_summary_test.dart",
  "test/renewal_plan_test.dart",
  "test/year_summary_test.dart"

@@ -220,8 +220,8 @@
    "intro3Title": "You keep the data, not a bank",
    "intro3Body": "No bank login, no email access, no card. You type it in, and it stays on this phone.",
    "tabSignature": "Money leaving",
-   "leavingTitle": "Money leaving",
-   "leavingBody": "The next eight weeks of charges as bars, and what the next thirty days take.",
+   "leavingTitle": "Money going out",
+   "leavingBody": "The next eight weeks of charges as bars, and what the next thirty days will cost.",
    "next30": "Next 30 days",
    "next30Reconcile": "{formula} in the next 30 days",
    "activeCount": "Active",
@@ -246,7 +246,7 @@
    "leavingTitle": "المال الخارج",
    "leavingBody": "الأسابيع الثمانية القادمة من الخصومات كأعمدة، وما تأخذه الثلاثون يوماً القادمة.",
    "next30": "ثلاثون يوماً",
-   "next30Reconcile": "{formula} خلال ثلاثين يوماً",
+   "next30Reconcile": "خلال ثلاثين يوماً: {formula}",
    "activeCount": "نشط",
    "eightWeeks": "ثمانية أسابيع",
    "nextCharges": "خصومات قادمة",
@@ -255,7 +255,7 @@
    "tabLibrary": "القواعد",
    "tabSettings": "الإعداد",
    "yearOfThis": "سنة من هذا",
-   "yearReconcile": "{formula} في السنة",
+   "yearReconcile": "في السنة: {formula}",
    "yearNote": "تُضرب الاشتراكات الشهرية والأسبوعية والربع سنوية لتصبح سنوية. الملغاة والموقوفة لا تُحتسب، والتجربة لا تكلف شيئاً حتى تنتهي."
   }
  },

@@ -47,11 +47,11 @@ class HomePage extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      body: Column(
+      body: fabSafeBody(Column(
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
               children: [
                 PageHeader(
                   kicker: c.spec.tagline(arabic),
@@ -237,6 +237,6 @@ class HomePage extends StatelessWidget {
           const BannerAdBar(),
         ],
       ),
-    );
+    ));
   }
 }
