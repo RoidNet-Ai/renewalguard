@@ -21,7 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:renewalguard/app.dart';
 import 'package:renewalguard/core/theme.dart';
 import 'package:renewalguard/data/store.dart';
-import 'package:renewalguard/ui/home_page.dart';
+import 'package:renewalguard/ui/signature_page.dart';
 
 /// Seven subscriptions, one of each shape the app has to handle: a monthly
 /// charge, a quarterly one, a yearly one that lands today, a trial that is
@@ -197,7 +197,7 @@ void main() {
                 locale: arabic ? const Locale('ar') : const Locale('en'),
                 supportedLocales: const [Locale('en'), Locale('ar')],
                 localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                home: const HomePage(),
+                home: const SignaturePage(),
               ),
             ),
           ),

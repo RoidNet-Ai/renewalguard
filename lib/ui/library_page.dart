@@ -79,10 +79,17 @@ class LibraryPage extends StatelessWidget {
                               // they are.
                               Expanded(
                                 child: Text(
-                                  s.t('stepsDone', {
-                                    'done': '${c.chapterDone(chapter)}',
-                                    'total': '${chapter.taskCount}',
-                                  }),
+                                  // The noun follows the number: three to ten
+                                  // takes the plural, eleven and up the
+                                  // singular. tn picks the form from the total.
+                                  s.tn(
+                                    'stepsDone',
+                                    chapter.taskCount,
+                                    {
+                                      'done': '${c.chapterDone(chapter)}',
+                                      'total': '${chapter.taskCount}',
+                                    },
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.end,
@@ -132,11 +139,13 @@ class ChapterPage extends StatelessWidget {
           for (final item in chapter.items)
             Container(
               margin: const EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(
+              child: Material(
                 color: p.card,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: p.line),
-              ),
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  side: BorderSide(color: p.line),
+                ),
               child: Theme(
                 data: theme.copyWith(dividerColor: Colors.transparent),
                 child: ExpansionTile(
@@ -166,7 +175,8 @@ class ChapterPage extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
+                          ),
+),
           const SizedBox(height: 10),
           OutlinedButton(
             onPressed: () => c.markChapter(chapter, true),

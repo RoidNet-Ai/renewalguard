@@ -6,7 +6,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
-import 'ui/home_page.dart';
 import 'ui/intro.dart';
 import 'ui/library_page.dart';
 import 'ui/records_page.dart';
@@ -130,7 +129,6 @@ class _RootShellState extends State<RootShell> {
   int _index = 0;
 
   static const Map<String, Widget> _pages = {
-    'home': HomePage(),
     'records': RecordsPage(),
     'library': LibraryPage(),
     'tools': ToolsPage(),
@@ -203,7 +201,7 @@ class _RootShellState extends State<RootShell> {
     final c = AppScope.of(context);
     final s = c.strings;
     final nav = c.spec.nav.isEmpty
-        ? const ['home', 'records', 'library', 'tools', 'settings']
+        ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
     return Scaffold(
@@ -215,7 +213,7 @@ class _RootShellState extends State<RootShell> {
               child: IndexedStack(
                 index: _index,
                 children: [
-                  for (final id in nav) _pages[id] ?? const HomePage(),
+                  for (final id in nav) _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
                 ],
               ),
             ),

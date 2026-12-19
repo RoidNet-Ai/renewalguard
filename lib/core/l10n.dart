@@ -24,14 +24,18 @@ class L {
   /// two, three to ten, and eleven and up. A sentence written for one number is
   /// wrong for the next. The table carries the four forms as key.one, key.two,
   /// key.few, key.many; English uses one and many.
-  String tn(String key, int n) {
+  String tn(String key, int n, [Map<String, String>? args]) {
     final v = n.abs();
     final form = !isArabic
         ? (v == 1 ? 'one' : 'many')
         : (v == 1 ? 'one' : (v == 2 ? 'two' : (v <= 10 ? 'few' : 'many')));
     final table = _map['$key.$form'] ?? baseStrings[code]?['$key.$form'];
     final fallback = _map[key] ?? baseStrings[code]?[key] ?? key;
-    return d((table ?? fallback).replaceAll('{n}', '$v'));
+    var text = (table ?? fallback).replaceAll('{n}', '$v');
+    if (args != null) {
+      args.forEach((k, value) => text = text.replaceAll('{$k}', value));
+    }
+    return d(text);
   }
 
   /// Latin digits in every language, and a number run kept in written order
@@ -167,6 +171,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.many': '{n} items',
     'tasksDone': '{done} of {total}',
     'stepsDone': '{done} of {total} steps',
+    'stepsDone.one': '{done} of {total} step',
+    'stepsDone.two': '{done} of {total} steps',
+    'stepsDone.few': '{done} of {total} steps',
+    'stepsDone.many': '{done} of {total} steps',
     'copyAsText': 'Copy as text',
     'pendingMoney': '{amount} is pending approval, not in the total.',
     'copied': 'Copied. Paste it into a message.',
@@ -324,6 +332,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.many': '{n} عنصراً',
     'tasksDone': '{done} من {total}',
     'stepsDone': '{done} من {total} خطوة',
+    'stepsDone.one': '{done} من {total} خطوة',
+    'stepsDone.two': '{done} من {total} خطوتين',
+    'stepsDone.few': '{done} من {total} خطوات',
+    'stepsDone.many': '{done} من {total} خطوةً',
     'copyAsText': 'انسخ كنص',
     'pendingMoney': '{amount} بانتظار الموافقة، وليست في الإجمالي.',
     'copied': 'تم النسخ. الصقه في رسالة.',
