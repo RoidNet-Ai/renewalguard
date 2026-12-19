@@ -14,10 +14,12 @@ class PageHeader extends StatelessWidget {
     super.key,
     required this.kicker,
     required this.title,
+    this.subtitle,
     this.trailing,
   });
   final String kicker;
   final String title;
+  final String? subtitle;
   final Widget? trailing;
 
   @override
@@ -31,19 +33,39 @@ class PageHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // One line, always: the kicker names the screen, and a screen
+              // name that wraps to two lines pushes the title down and makes
+              // the page look like it started in the wrong place.
               Text(
                 kicker.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: p.primary,
-                  letterSpacing: 1.1,
+                  fontSize: 11.5,
+                  letterSpacing: 1.0,
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 5),
               Text(title, style: theme.textTheme.headlineMedium),
+              if (subtitle != null && subtitle!.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(subtitle!, style: theme.textTheme.bodyMedium),
+              ],
             ],
           ),
         ),
-        ?trailing,
+        // A trailing action can be a word as long as the title, and at 320 dp
+        // in a translated language it was pushing the header 18 px past the
+        // screen. It shrinks to fit instead of the row growing.
+        if (trailing != null)
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerEnd,
+              child: trailing,
+            ),
+          ),
       ],
     );
   }
@@ -236,17 +258,30 @@ class EmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     final p = Palette.of(_specOf(context), theme.brightness);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 12),
+      padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 12),
       child: Column(
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 38, color: p.inkSoft),
-            const SizedBox(height: 12),
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: p.primarySoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 30, color: p.primary),
+            ),
+            const SizedBox(height: 16),
           ],
           Text(title,
               style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
-          const SizedBox(height: 8),
-          Text(body, style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
+          const SizedBox(height: 6),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 290),
+            child: Text(body,
+                style: theme.textTheme.bodyMedium,
+                textAlign: TextAlign.center),
+          ),
           if (action != null) ...[
             const SizedBox(height: 18),
             action!,

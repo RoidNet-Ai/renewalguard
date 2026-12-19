@@ -50,6 +50,10 @@ class SettingsPage extends StatelessWidget {
           title: s.t('currency'),
           child: DropdownButtonFormField<String>(
             initialValue: c.currency,
+            // A currency code is short, but the field has to hold the widest
+            // one at a raised text scale without pushing the chevron off the
+            // row, so it expands instead of sizing to its longest item.
+            isExpanded: true,
             items: [
               for (final code in currencyList)
                 DropdownMenuItem(value: code, child: Text(code)),

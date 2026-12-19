@@ -27,15 +27,11 @@ class LibraryPage extends StatelessWidget {
                 PageHeader(
                   kicker: s.t('reference'),
                   title: s.t('tabLibrary'),
+                  subtitle: s.t('libraryIntro'),
                   trailing: Pill(
                     text: s.tn('itemsCount', c.content.itemCount),
                     tone: PillTone.quiet,
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  s.t('libraryIntro'),
-                  style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
                 for (final chapter in c.content.chapters) ...[
@@ -76,17 +72,31 @@ class LibraryPage extends StatelessWidget {
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              Text(
-                                s.tn('itemsCount', chapter.items.length),
-                                style: theme.textTheme.bodySmall,
+                              // Both sides are one unit each and both give way:
+                              // the bar counts steps, so the right-hand side
+                              // says steps, and at 320 dp in Arabic the two
+                              // lines together are wider than the card, so
+                              // each shrinks instead of running off it.
+                              Flexible(
+                                child: Text(
+                                  s.tn('itemsCount', chapter.items.length),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.bodySmall,
+                                ),
                               ),
                               const Spacer(),
-                              Text(
-                                s.t('tasksDone', {
-                                  'done': '${c.chapterDone(chapter)}',
-                                  'total': '${chapter.taskCount}',
-                                }),
-                                style: theme.textTheme.bodySmall,
+                              Flexible(
+                                child: Text(
+                                  s.t('stepsDone', {
+                                    'done': '${c.chapterDone(chapter)}',
+                                    'total': '${chapter.taskCount}',
+                                  }),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.end,
+                                  style: theme.textTheme.bodySmall,
+                                ),
                               ),
                             ],
                           ),

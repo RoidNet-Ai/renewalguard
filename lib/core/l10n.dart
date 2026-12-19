@@ -62,6 +62,11 @@ String dueStateLabel(L s, DateTime due, DateTime now) {
 
 /// Wraps a value in Unicode isolates so a run in the other direction keeps its
 /// own order inside a sentence of the opposite direction.
+/// Wraps one run in FSI…PDI so its direction comes from the run itself, not
+/// from the paragraph around it. Any signed number, currency figure or percent
+/// built into a translated string goes through this: in an Arabic paragraph a
+/// leading "+" is a neutral character and lands at the right end, which is how
+/// petrecords' weight change came to read "10.3%+" on screen.
 String bidiIsolated(String text) {
   if (text.isEmpty) return text;
   return '\u2068$text\u2069';
@@ -161,6 +166,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.few': '{n} items',
     'itemsCount.many': '{n} items',
     'tasksDone': '{done} of {total}',
+    'stepsDone': '{done} of {total} steps',
     'markAll': 'Mark all done',
     'resetProgress': 'Clear progress',
     'calculate': 'Calculate',
@@ -233,6 +239,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'allTime': 'All time',
     'last30': 'Last 30 days',
     'searchEmpty': 'Nothing matches that search',
+    'searchEmptyBody': 'Try a shorter word, or clear the filters above.',
     'addFirst': 'Add the first one',
     'open': 'Open',
     'more': 'More',
@@ -311,6 +318,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'itemsCount.few': '{n} عناصر',
     'itemsCount.many': '{n} عنصراً',
     'tasksDone': '{done} من {total}',
+    'stepsDone': '{done} من {total} خطوة',
     'markAll': 'تحديد الكل',
     'resetProgress': 'مسح التقدم',
     'calculate': 'احسب',
@@ -383,6 +391,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'allTime': 'كل الوقت',
     'last30': 'آخر 30 يوم',
     'searchEmpty': 'لا شيء يطابق هذا البحث',
+    'searchEmptyBody': 'جرّب كلمة أقصر، أو امسح المرشحات أعلاه.',
     'addFirst': 'أضف الأول',
     'open': 'فتح',
     'more': 'المزيد',

@@ -20,9 +20,11 @@ class ToolsPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
       children: [
-        PageHeader(kicker: s.t('tabTools'), title: s.t('toolsTitle')),
-        const SizedBox(height: 6),
-        Text(s.t('toolsIntro'), style: theme.textTheme.bodyMedium),
+        PageHeader(
+          kicker: s.t('toolsTitle'),
+          title: s.t('tabTools'),
+          subtitle: s.t('toolsIntro'),
+        ),
         const SizedBox(height: 16),
         if (c.spec.tools.isEmpty)
           SectionCard(
@@ -57,11 +59,12 @@ class ToolsPage extends StatelessWidget {
                         children: [
                           Text(tool.title(arabic), style: theme.textTheme.titleMedium),
                           if (tool.body(arabic).isNotEmpty) ...[
-                            const SizedBox(height: 2),
+                            const SizedBox(height: 3),
+                            // The whole sentence: a calculator that explains
+                            // itself in a line the reader cannot finish is a
+                            // calculator they have to guess at.
                             Text(
                               tool.body(arabic),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.bodySmall,
                             ),
                           ],

@@ -52,7 +52,7 @@ class Palette {
         card: _mix(base, Colors.white, 0.72),
         cardDeep: _mix(base, inkBase, 0.07),
         ink: inkBase,
-        inkSoft: _mix(inkBase, base, 0.42),
+        inkSoft: _mix(inkBase, base, 0.30),
         primary: primary,
         primarySoft: _mix(primary, base, 0.84),
         accent: accent,
@@ -147,6 +147,15 @@ class AppTheme {
       colorScheme: scheme,
       fontFamily: family,
       scaffoldBackgroundColor: p.paper,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: _FadeSlideTransitions(),
+          TargetPlatform.iOS: _FadeSlideTransitions(),
+          TargetPlatform.macOS: _FadeSlideTransitions(),
+          TargetPlatform.windows: _FadeSlideTransitions(),
+          TargetPlatform.linux: _FadeSlideTransitions(),
+        },
+      ),
       cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
@@ -191,10 +200,11 @@ class AppTheme {
         titleLarge: t(19, weight: FontWeight.w700, height: 1.25),
         titleMedium: t(16.5, weight: FontWeight.w700, height: 1.3),
         bodyLarge: t(16, height: 1.55),
-        bodyMedium: t(14.5, height: 1.5, color: p.inkSoft),
-        bodySmall: t(12.8, height: 1.45, color: p.inkSoft),
+        bodyMedium: t(15, height: 1.55, color: p.inkSoft),
+        bodySmall: t(13.2, height: 1.5, color: p.inkSoft),
+        titleSmall: t(14.5, weight: FontWeight.w700, height: 1.35),
         labelLarge: t(15, weight: FontWeight.w700, height: 1.2),
-        labelMedium: t(12.5, weight: FontWeight.w700, spacing: 0.3),
+        labelMedium: t(12.5, weight: FontWeight.w700, spacing: 0.5),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -254,6 +264,41 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: p.primary, width: 1.6),
         ),
+      ),
+    );
+  }
+}
+
+/// A pushed screen fades up a few pixels as it arrives. The default platform
+/// transition zooms the whole page, which on a list of records reads as a
+/// jump; this one keeps the eye on the row that was tapped and settles in
+/// 220ms, so opening a record and coming back feels like one movement.
+class _FadeSlideTransitions extends PageTransitionsBuilder {
+  const _FadeSlideTransitions();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: Tween<double>(begin: 0, end: 1).animate(
+        CurvedAnimation(parent: curved, curve: const Interval(0.1, 1)),
+      ),
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, 0.03),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
       ),
     );
   }

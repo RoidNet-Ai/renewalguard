@@ -24,10 +24,18 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
   bool _saving = false;
 
   bool get _isNew => widget.record == null;
+  bool _initialised = false;
 
+  // The fields are built from the app's spec, which lives above this page in an
+  // InheritedNotifier. Reading it in initState is forbidden - the element is
+  // not mounted yet, so in debug the page throws before its first frame and in
+  // release it never subscribes, leaving a language change invisible here.
+  // didChangeDependencies runs once before build and may depend on it.
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialised) return;
+    _initialised = true;
     final record = widget.record;
     final spec = AppScope.of(context).spec;
     for (final field in spec.fields) {
