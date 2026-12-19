@@ -88,6 +88,9 @@ async def send_to_telegram(
             return 1
 
         target = await resolve_chat(client, chat_id)
+        # Name the destination in the log so each run says where the file went.
+        chat_title = getattr(target, "title", None) or getattr(target, "first_name", None) or "unknown"
+        print(f"\U0001F4E8 Destination chat: {chat_title} (id {getattr(target, 'id', chat_id)})")
 
         progress_last = {"p": -1}
 
