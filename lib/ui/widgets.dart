@@ -121,6 +121,9 @@ class Figure extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final p = Palette.of(_specOf(context), theme.brightness);
+    // A figure can carry a unit in either language, so the display face has to
+    // follow the language and keep a fallback, or an Arabic unit draws as boxes.
+    final arabic = AppScope.of(context).arabic;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -129,9 +132,10 @@ class Figure extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontFamily: AppType.displayFamily(false),
+            fontFamily: AppType.displayFamily(arabic),
+            fontFamilyFallback: AppType.fallbackFor(arabic),
             fontSize: size,
-            fontWeight: AppType.displayWeight(false),
+            fontWeight: AppType.displayWeight(arabic),
             height: 1.1,
             color: color ?? p.ink,
           ),

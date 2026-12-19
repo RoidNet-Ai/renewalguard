@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/theme.dart';
 import 'data/store.dart';
+import 'ui/extra_page.dart';
 import 'ui/home_page.dart';
 import 'ui/intro.dart';
 import 'ui/library_page.dart';
@@ -135,6 +136,7 @@ class _RootShellState extends State<RootShell> {
     'tools': ToolsPage(),
     'settings': SettingsPage(),
     'signature': SignaturePage(),
+    'extra': ExtraPage(),
   };
 
   static IconData _icon(String id, String signatureIcon, bool selected) {
@@ -149,6 +151,8 @@ class _RootShellState extends State<RootShell> {
         return selected ? Icons.calculate : Icons.calculate_outlined;
       case 'settings':
         return selected ? Icons.tune : Icons.tune_outlined;
+      case 'extra':
+        return selected ? Icons.insights : Icons.insights_outlined;
       default:
         switch (signatureIcon) {
           case 'grid':
@@ -187,6 +191,8 @@ class _RootShellState extends State<RootShell> {
         return s.t('tabTools');
       case 'settings':
         return s.t('tabSettings');
+      case 'extra':
+        return s.t('tabExtra');
       default:
         return s.t('tabSignature');
     }
