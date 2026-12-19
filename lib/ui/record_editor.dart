@@ -22,14 +22,24 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
   final Map<String, TextEditingController> _text = {};
   final Map<String, dynamic> _values = {};
   bool _saving = false;
+  int _step = 0;
 
   bool get _isNew => widget.record == null;
 
+  bool _seeded = false;
+
+  // The spec comes from the scope above this page, and a scope read inside
+  // initState is not allowed: it throws when the editor is opened directly.
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_seeded) return;
+    _seeded = true;
+    _seed(AppScope.of(context).spec);
+  }
+
+  void _seed(AppSpec spec) {
     final record = widget.record;
-    final spec = AppScope.of(context).spec;
     for (final field in spec.fields) {
       final initial = record?[field.id];
       if (field.isNumber) {
@@ -168,15 +178,42 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
           children: [
-            for (final field in c.spec.fields) ...[
+            // One long form is a wall. Step one holds the four fields that say
+            // what the entry is; step two holds the rest, with Save at the end.
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                arabic ? 'الخطوة ${_step + 1} من ٢' : 'Step ${_step + 1} of 2',
+                style: theme.textTheme.labelMedium?.copyWith(color: p.inkSoft),
+              ),
+            ),
+            for (final field in c.spec.fields.where((f) => _stepOf(c.spec, f.id) == _step)) ...[
               _buildField(context, c, field),
-              const SizedBox(height: 14),
+              // A dropdown draws its label on the border above the box, so it
+              // needs more room than a plain field.
+              SizedBox(height: field.isChoice ? 24 : 14),
             ],
             const SizedBox(height: 6),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: Text(s.t('save')),
-            ),
+            if (_step == 0)
+              FilledButton(
+                onPressed: () {
+                  if (!(_formKey.currentState?.validate() ?? false)) return;
+                  setState(() => _step = 1);
+                },
+                // The step counter above already says what this is; the button only has
+              // to be the obvious next action in every app's own words.
+              child: Text(arabic ? 'التالي' : 'Next'),
+              )
+            else ...[
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: Text(s.t('save')),
+              ),
+              TextButton(
+                onPressed: () => setState(() => _step = 0),
+                child: Text(arabic ? 'رجوع' : 'Back'),
+              ),
+            ],
             if (!_isNew) ...[
               const SizedBox(height: 10),
               OutlinedButton(
@@ -194,6 +231,13 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
         ),
       ),
     );
+  }
+
+  /// Step one holds the first four fields, the ones that identify the entry.
+  /// Step two holds everything else: the numbers, the dates and the extras.
+  int _stepOf(AppSpec spec, String id) {
+    final index = spec.fields.indexWhere((f) => f.id == id);
+    return index >= 0 && index < 4 ? 0 : 1;
   }
 
   Widget _buildField(BuildContext context, AppController c, FieldSpec field) {
