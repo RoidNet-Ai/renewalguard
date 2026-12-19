@@ -15,7 +15,7 @@ val admobAppId: String =
         ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
         ?.takeIf { it.startsWith("ca-app-pub-") }
-        ?: "ca-app-pub-3940256099942544~3347511713"
+        ?: ""
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
