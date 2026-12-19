@@ -11,6 +11,20 @@ class L {
     return d(value);
   }
 
+  /// A counted noun, in the form its count asks for. Arabic has four: one,
+  /// two, three to ten, and eleven and up. A sentence written for one number is
+  /// wrong for the next. The table carries the four forms as key.one, key.two,
+  /// key.few, key.many; English uses one and many.
+  String tn(String key, int n) {
+    final v = n.abs();
+    final form = !isArabic
+        ? (v == 1 ? 'one' : 'many')
+        : (v == 1 ? 'one' : (v == 2 ? 'two' : (v <= 10 ? 'few' : 'many')));
+    final table = _map['$key.$form'] ?? baseStrings[code]?['$key.$form'];
+    final fallback = _map[key] ?? baseStrings[code]?[key] ?? key;
+    return d((table ?? fallback).replaceAll('{n}', '$v'));
+  }
+
   /// Latin digits in every language, and a number run kept in written order
   /// inside an Arabic sentence.
   String d(String value) {
@@ -19,6 +33,22 @@ class L {
   }
 
   bool get isArabic => code == 'ar';
+}
+
+/// A due date on its own makes the reader work out whether anything is late,
+/// which is the one question the row exists to answer. Today reads as today, a
+/// future date as "in N days", a past one as "N days overdue", each in the form
+/// its count asks for.
+///
+/// The difference is taken in UTC on date-only values: local time would make a
+/// day 23 or 25 hours long across a daylight-saving change, and truncating that
+/// is how a month boundary comes out one day short.
+String dueStateLabel(L s, DateTime due, DateTime now) {
+  final d = DateTime.utc(due.year, due.month, due.day);
+  final t = DateTime.utc(now.year, now.month, now.day);
+  final days = d.difference(t).inDays;
+  if (days == 0) return s.t('dueToday');
+  return days > 0 ? s.tn('dueInDays', days) : s.tn('dueOverdue', -days);
 }
 
 /// Wraps a value in Unicode isolates so a run in the other direction keeps its
@@ -97,7 +127,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'filterAll': 'All',
     'noRecordsTitle': 'No records',
     'noRecordsBody': 'Records you add are kept on this phone and work offline.',
-    'recordsCount': '{n} records',
+    'recordsCount.one': '{n} record',
+    'recordsCount.two': '{n} records',
+    'recordsCount.few': '{n} records',
+    'recordsCount.many': '{n} records',
     'addRecord': 'Add',
     'editRecord': 'Edit',
     'save': 'Save',
@@ -113,7 +146,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'exported': 'Saved',
     'exportFailed': 'Could not save the file',
     'chapters': 'Chapters',
-    'itemsCount': '{n} items',
+    'itemsCount.one': '{n} item',
+    'itemsCount.two': '{n} items',
+    'itemsCount.few': '{n} items',
+    'itemsCount.many': '{n} items',
     'tasksDone': '{done} of {total}',
     'markAll': 'Mark all done',
     'resetProgress': 'Clear progress',
@@ -231,7 +267,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'filterAll': 'الكل',
     'noRecordsTitle': 'لا توجد سجلات',
     'noRecordsBody': 'السجلات التي تضيفها تبقى على هذا الهاتف وتعمل دون إنترنت.',
-    'recordsCount': '{n} سجل',
+    'recordsCount.one': 'سجل واحد',
+    'recordsCount.two': 'سجلان',
+    'recordsCount.few': '{n} سجلات',
+    'recordsCount.many': '{n} سجلاً',
     'addRecord': 'إضافة',
     'editRecord': 'تعديل',
     'save': 'حفظ',
@@ -247,7 +286,10 @@ const Map<String, Map<String, String>> baseStrings = {
     'exported': 'تم الحفظ',
     'exportFailed': 'تعذر حفظ الملف',
     'chapters': 'الفصول',
-    'itemsCount': '{n} عنصر',
+    'itemsCount.one': 'عنصر واحد',
+    'itemsCount.two': 'عنصران',
+    'itemsCount.few': '{n} عناصر',
+    'itemsCount.many': '{n} عنصراً',
     'tasksDone': '{done} من {total}',
     'markAll': 'تحديد الكل',
     'resetProgress': 'مسح التقدم',

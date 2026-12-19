@@ -28,7 +28,7 @@ class LibraryPage extends StatelessWidget {
                   kicker: s.t('reference'),
                   title: s.t('tabLibrary'),
                   trailing: Pill(
-                    text: s.t('itemsCount', {'n': '${c.content.itemCount}'}),
+                    text: s.tn('itemsCount', c.content.itemCount),
                     tone: PillTone.quiet,
                   ),
                 ),
@@ -77,7 +77,7 @@ class LibraryPage extends StatelessWidget {
                           Row(
                             children: [
                               Text(
-                                s.t('itemsCount', {'n': '${chapter.items.length}'}),
+                                s.tn('itemsCount', chapter.items.length),
                                 style: theme.textTheme.bodySmall,
                               ),
                               const Spacer(),

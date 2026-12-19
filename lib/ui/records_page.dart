@@ -90,7 +90,7 @@ class _RecordsPageState extends State<RecordsPage> {
                   kicker: s.t('yourRecords'),
                   title: c.spec.record.many(c.arabic),
                   trailing: Pill(
-                    text: s.t('recordsCount', {'n': '${all.length}'}),
+                    text: s.tn('recordsCount', all.length),
                     tone: PillTone.quiet,
                   ),
                 ),

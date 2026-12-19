@@ -45,7 +45,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
     final ad = BannerAd(
       size: AdSize.banner,
       adUnitId: AdConfig.bannerUnitId,
-      request: AdConfig.nonPersonalizedRequest,
+      request: AdConfig.nonPersonalized,
       listener: BannerAdListener(
         onAdLoaded: (_) {
           debugPrint('Ads: banner loaded');

@@ -22,9 +22,17 @@ void main() {
     expect(latinDigits('\u0661\u0662\u0663'), '123');
   });
 
-  test('strings interpolate arguments', () {
-    final l = L('en', baseStrings['en']!);
-    expect(l.t('recordsCount', {'n': '7'}), contains('7'));
+  test('strings interpolate arguments, and counts take the right form', () {
+    final en = L('en', baseStrings['en']!);
+    final ar = L('ar', baseStrings['ar']!);
+    expect(en.t('recordsCount.many', {'n': '7'}), contains('7'));
+    expect(en.tn('recordsCount', 7), contains('7'));
+    expect(ar.tn('itemsCount', 1), 'عنصر واحد');
+    expect(ar.tn('itemsCount', 2), 'عنصران');
+    expect(ar.tn('itemsCount', 5), '5 عناصر');
+    expect(ar.tn('itemsCount', 46), '46 عنصراً');
+    expect(ar.tn('recordsCount', 4), '4 سجلات');
+    expect(ar.tn('recordsCount', 12), '12 سجلاً');
   });
 
   testWidgets('the app opens with its own spec and content', (tester) async {
