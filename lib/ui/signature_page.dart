@@ -40,6 +40,19 @@ class SignaturePage extends StatelessWidget {
     }
     final maxWeek = weeks.fold<num>(0, (a, b) => b > a ? b : a);
     final next30 = weeks.take(5).fold<num>(0, (a, b) => a + b);
+    // The renewals inside the window, in date order, so the total can be
+    // checked against the list underneath it.
+    final in30 = active.where((r) {
+      final d = parseDate(r[c.spec.record.dateField]);
+      if (d == null) return false;
+      final diff = DateTime(d.year, d.month, d.day).difference(today).inDays;
+      return diff >= 0 && diff <= 30;
+    }).toList()
+      ..sort((a, b) {
+        final da = parseDate(a[c.spec.record.dateField])!;
+        final db = parseDate(b[c.spec.record.dateField])!;
+        return da.compareTo(db);
+      });
     final upcoming = c.upcoming(days: 60);
 
     return Scaffold(
@@ -78,6 +91,19 @@ class SignaturePage extends StatelessWidget {
               ],
             ),
           ),
+          if (in30.length > 1)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                s.t('next30Reconcile', {
+                  'parts': in30
+                      .map((r) => formatAmount(c.amountOf(r), c.currency))
+                      .join(' + '),
+                  'total': formatAmount(next30, c.currency),
+                }),
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
           const SizedBox(height: 16),
           SectionCard(
             title: s.t('eightWeeks'),
