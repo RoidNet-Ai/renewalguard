@@ -32,22 +32,23 @@ APPLE = [
     # Cut above the tab bar: the screen's own nav bar is not part of this frame.
     ("tab_signature", (400, 400), "Charges as bars, so a renewal shows up before it lands",
                                  "الخصومات أعمدة، فيظهر التجديد قبل أن يصل",
-                                 (2355, 2355)),
-    # Cut in the gap after the fifth row: the sixth row would be sliced by the
-    # floating button, and a sliced row reads as breakage.
+                                 {"apple": (2100, 2100), "play": (1500, 1505)}),
+    # Cut in the gap above the Add button: the rows end there, and a row sliced
+    # by the floating button reads as breakage.
     ("tab_records",   (0, 0), "Filter by cycle and the total follows",
                               "رشّح حسب الدورة فيتبعها الإجمالي",
-                              (2044, 2044)),
-    # Cut in the gap after the fifth chapter card, for the same reason.
+                              {"apple": (2010, 2010), "play": (1620, 1620)}),
+    # Cut in the gap after the fourth chapter card in English and the fifth in
+    # Arabic, for the same reason: the next card would be sliced by the tab bar.
     ("tab_library",   (0, 0), "What to check before a trial turns into a charge",
                               "ما يجب فحصه قبل أن تتحول التجربة إلى خصم",
-                              (1990, 2010)),
+                              {"apple": (1911, 1718), "play": (1640, 1650)}),
     # Not a filler tab: this is the export and backup card, the reason the list
     # can leave the app. Cut above the unlock card, whose button would otherwise
     # be sliced by the tab bar.
     ("tab_settings",  (0, 0), "Take the list out of the app whenever you want",
                               "أخرج قائمتك من التطبيق وقتما تريد",
-                              {"apple": (1946, 1770), "play": (1520, 1530)}),
+                              {"apple": (1940, 1760), "play": (1590, 1590)}),
 ]
 
 PLAY = APPLE[:5]

@@ -111,3 +111,11 @@ Records are seeded through the same prefs keys the app reads (`records`,
 `tasks`, `example_active`, `example_seeded`, `intro_seen`, `language`), so every
 screen opens on filled data. Seven subscriptions, one under the app's eight-record
 free limit, so no upsell banner sits on the list screen in a store frame.
+
+## Before you report a defect from reading a file
+
+Check the file is reachable from the app's navigation. A defect in dead code is
+not a defect, and a frame of a dead screen is worse than no frame: it ships a
+picture of a product that does not exist. Grep the router and the shell for the
+page's widget, not only the page's own imports. In this batch that rule caught a
+home screen with three real defects that no user can reach.
