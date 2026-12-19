@@ -201,7 +201,7 @@ class _RecordsPageState extends State<RecordsPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    entry.key,
+                                    _groupLabel(c, entry.key),
                                     style: theme.textTheme.bodyLarge,
                                   ),
                                 ),
@@ -226,6 +226,16 @@ class _RecordsPageState extends State<RecordsPage> {
       ),
     ));
   }
+}
+
+/// The words for a group total's key. The totals are keyed by what is stored -
+/// an option id when the group is a choice - so this is the one place a key
+/// becomes something to read, and an id with no option falls back to "None"
+/// rather than printing itself.
+String _groupLabel(AppController c, String key) {
+  if (key.isEmpty) return c.strings.t('none');
+  final label = c.spec.choiceText(c.spec.record.groupField, key, c.arabic);
+  return label.isEmpty ? c.strings.t('none') : label;
 }
 
 class _FilterChip extends StatelessWidget {

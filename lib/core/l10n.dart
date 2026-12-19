@@ -11,6 +11,15 @@ class L {
     return d(value);
   }
 
+  /// The words for a key, or null when the table has no line for it. t()
+  /// answers with the key itself so a missing line is loud in a test; a caller
+  /// that built the key out of a stored value needs the quiet form, because
+  /// what it built from is an id and an id must never reach the screen.
+  String? find(String key) {
+    final value = _map[key] ?? baseStrings['en']![key];
+    return value == null ? null : d(value);
+  }
+
   /// A counted noun, in the form its count asks for. Arabic has four: one,
   /// two, three to ten, and eleven and up. A sentence written for one number is
   /// wrong for the next. The table carries the four forms as key.one, key.two,

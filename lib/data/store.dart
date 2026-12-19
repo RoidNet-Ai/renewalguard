@@ -308,9 +308,10 @@ class AppController extends ChangeNotifier {
     final map = <String, num>{};
     final groupField = spec.record.groupField;
     for (final record in records) {
+      // Keyed by what is stored, so two records that belong together always
+      // land in one row; the screen turns the key into words.
       final key = '${record[groupField] ?? ''}'.trim();
-      final label = key.isEmpty ? strings.t('none') : key;
-      map[label] = (map[label] ?? 0) + amountOf(record);
+      map[key] = (map[key] ?? 0) + amountOf(record);
     }
     final entries = map.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));

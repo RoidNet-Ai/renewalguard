@@ -13,9 +13,9 @@ String recordTitle(AppController c, Map<String, dynamic> record) {
       final candidate = '${record[f.id] ?? ''}'.trim();
       if (candidate.isNotEmpty) {
         if (f.isChoice) {
-          for (final option in f.options) {
-            if (option.id == candidate) return option.label(c.arabic);
-          }
+          final label = c.spec.choiceText(f.id, candidate, c.arabic);
+          if (label.isNotEmpty) return label;
+          continue;
         }
         return candidate;
       }
@@ -35,10 +35,8 @@ String recordSubtitle(AppController c, Map<String, dynamic> record) {
       // A group that is a choice holds an option id ("me", "kitchen", "venue"),
       // and an id printed on a row is the same defect as a missing string: the
       // reader gets the database, not the app. Show the option's own label.
-      final fields = c.spec.fields.where((f) => f.id == groupField).toList();
-      final options = fields.isEmpty ? null : fields.first.options;
-      final match = options?.where((o) => o.id == raw).toList() ?? const [];
-      parts.add(match.isEmpty ? raw : match.first.label(c.arabic));
+      final label = c.spec.choiceText(groupField, raw, c.arabic);
+      if (label.isNotEmpty) parts.add(label);
     }
   }
   return parts.join(' · ');

@@ -102,7 +102,11 @@ Future<File?> buildPdfReport(
               for (final record in records)
                 [
                   '${record[c.spec.record.titleField] ?? ''}',
-                  for (final field in fields) '${record[field.id] ?? ''}',
+                  for (final field in fields)
+                    field.isChoice
+                        ? c.spec.choiceText(
+                            field.id, '${record[field.id] ?? ''}', arabic)
+                        : '${record[field.id] ?? ''}',
                   if (c.spec.record.amountField.isNotEmpty)
                     formatAmount(c.amountOf(record), c.currency),
                 ],

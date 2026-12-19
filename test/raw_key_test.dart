@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:renewalguard/app.dart';
@@ -14,10 +15,15 @@ import 'package:renewalguard/data/store.dart';
 /// due-date strings at all, and three seeds carried choice values that were not
 /// options.
 ///
-/// This walks every tab in both languages and fails on any visible text that is
+/// This opens the app in both languages and fails on any visible text that is
 /// still a key: a name from either table, an identifier shape (camelCase or
 /// dotted), or a raw choice option id. It is one test for all ten apps because
 /// the screen tree is the engine's.
+///
+/// Every piece of text is remembered with the screen it was found on. The tabs
+/// all build at once inside an IndexedStack, so "which tab was active" says
+/// nothing about where a stray key came from; the page widget a Text sits in
+/// does, and that is what a failure names.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -56,6 +62,20 @@ void main() {
   final camel = RegExp(r'^[a-z]+([A-Z][a-zA-Z0-9]*)+$');
   final dotted = RegExp(r'^[a-zA-Z][a-zA-Z0-9]*(\.[a-zA-Z0-9]+)+$');
 
+  /// The screen a piece of text belongs to: the nearest page widget above it.
+  String screenOf(Element element) {
+    var screen = 'app frame';
+    element.visitAncestorElements((a) {
+      final name = a.widget.runtimeType.toString();
+      if (name.endsWith('Page')) {
+        screen = name;
+        return false;
+      }
+      return true;
+    });
+    return screen;
+  }
+
   for (final language in ['en', 'ar']) {
     testWidgets('no screen prints a key instead of a sentence ($language)',
         (tester) async {
@@ -64,25 +84,15 @@ void main() {
       await tester.pumpWidget(RoidApp(controller: controller));
       await tester.pump(const Duration(milliseconds: 600));
 
-      final seen = <String>{};
-      void collect() {
-        for (final w in tester.allWidgets) {
-          if (w.runtimeType.toString() != 'Text') continue;
-          final data = (w as dynamic).data as String?;
-          if (data == null) continue;
-          final text = data.trim();
-          if (text.isNotEmpty) seen.add(text);
-        }
-      }
-
-      collect();
-      for (final key in controller.spec.nav) {
-        final label = controller.strings.t(key);
-        final finder = find.text(label);
-        if (finder.evaluate().isEmpty) continue;
-        await tester.tap(finder.first);
-        await tester.pump(const Duration(milliseconds: 400));
-        collect();
+      // Text -> the screens it was seen on. Offstage widgets count: every tab
+      // is built at once, and a key on a tab nobody tapped is still shipped.
+      final seen = <String, Set<String>>{};
+      for (final element in find.byType(Text, skipOffstage: false).evaluate()) {
+        final data = (element.widget as Text).data;
+        if (data == null) continue;
+        final text = data.trim();
+        if (text.isEmpty) continue;
+        (seen[text] ??= <String>{}).add(screenOf(element));
       }
 
       expect(seen, isNotEmpty, reason: 'no text was found on any screen');
@@ -94,10 +104,13 @@ void main() {
           (options.contains(t) && !values.contains(t)) ||
           camel.hasMatch(t) ||
           dotted.hasMatch(t);
-      // Which widget rendered it, and what it sits in: a bare key on screen is
-      // only half the report, the other half is the widget to fix.
+      String whereSeen(String t) => (seen[t]!.toList()..sort()).join(', ');
+
+      // Which widget rendered it, which screen it was on, and what it sits in:
+      // a bare key on screen is only half the report, the other half is the
+      // screen and the widget to fix.
       final where = <String>[];
-      for (final t in seen.where(isKey)) {
+      for (final t in seen.keys.where(isKey)) {
         for (final element in find.text(t, skipOffstage: false).evaluate()) {
           final chain = <String>[];
           element.visitAncestorElements((a) {
@@ -110,16 +123,24 @@ void main() {
             // Where the widget was written, when the debug build kept it.
             origin = element.renderObject?.debugCreator?.toString() ?? '';
           } catch (_) {}
-          where.add('"$t" inside ${chain.join(' < ')} '
+          where.add('"$t" on ${screenOf(element)} inside ${chain.join(' < ')} '
               '(${element.widget.runtimeType})${origin.isEmpty ? '' : '\n      origin: $origin'}');
         }
       }
-      final raw = seen.where(isKey).toList()..sort();
+      final raw = (seen.keys.where(isKey).toList()..sort())
+          .map((t) => '$t (on ${whereSeen(t)})')
+          .toList();
       expect(raw, isEmpty,
           reason: '$language shows the key itself on screen: $raw\n'
               'rendered by:\n  ${where.join('\n  ')}\n'
-              'all visible text: ${(seen.toList()..sort())}');
+              'all visible text: ${(seen.keys.toList()..sort())}');
       expect(tester.takeException(), isNull);
+
+      // Take the tree down before the test ends, so the ad and store futures the
+      // first frame started are not left holding the isolate open. No timed
+      // pump here: a timer that reschedules itself would spin forever.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
     });
   }
 }

@@ -365,6 +365,20 @@ class AppSpec {
     return null;
   }
 
+  /// The words for a value stored in a choice field: storage keeps the option
+  /// id, the screen gets the label. A value the field has no option for comes
+  /// back empty rather than as itself, so no renderer can print an id; a field
+  /// that is not a choice keeps whatever the person typed.
+  String choiceText(String fieldId, String value, bool arabic) {
+    final raw = value.trim();
+    final field = this.field(fieldId);
+    if (field == null || !field.isChoice) return raw;
+    for (final option in field.options) {
+      if (option.id == raw) return option.label(arabic);
+    }
+    return '';
+  }
+
   factory AppSpec.fromJson(Map<String, dynamic> m) {
     final palette = (m['palette'] is Map)
         ? (m['palette'] as Map).cast<String, dynamic>()
