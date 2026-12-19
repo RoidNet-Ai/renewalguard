@@ -55,7 +55,7 @@ String groupDigits(String digits) {
   return buffer.toString();
 }
 
-String formatAmount(num value, String currency) {
+String formatAmount(num value, String currency, {bool arabic = false}) {
   final negative = value < 0;
   final abs = value.abs().toDouble();
   final fixed = abs == abs.roundToDouble()
@@ -65,8 +65,15 @@ String formatAmount(num value, String currency) {
   final body = parts.length > 1
       ? '${groupDigits(parts[0])}.${parts[1]}'
       : groupDigits(parts[0]);
+  // The symbol keeps whatever spacing the table gives it: "$5,950" has none,
+  // "SAR 400" has one, and trimming it would run the code into the digits.
   final symbol = currencySymbols[currency] ?? '$currency ';
-  return '${negative ? '-' : ''}$symbol$body';
+  final amount = '${negative ? '-' : ''}$symbol$body';
+  // The amount is one left-to-right unit and is authored symbol-first. In an
+  // Arabic paragraph the neutral symbol and the digits are reordered around
+  // each other, so "$5,950" renders as "5,950$"; the isolate keeps the whole
+  // amount in the order it was written, wherever it is placed.
+  return arabic ? bidiIsolated(amount) : amount;
 }
 
 const List<String> _monthsEn = [
@@ -93,6 +100,21 @@ String isoDate(DateTime date) {
 DateTime? parseDate(Object? value) {
   if (value is String && value.isNotEmpty) return DateTime.tryParse(value);
   return null;
+}
+
+/// Reads an asset as text without going through loadString.
+///
+/// loadString hands anything over 50 KB to compute(), which starts an isolate
+/// that never answers under flutter_test: the app is fine on a device, and
+/// every widget test that boots the app hangs at that await with nothing
+/// printed. Reading the bytes here and decoding them keeps the work in this
+/// isolate, so an asset crossing 50 KB cannot silently hang the suite - which
+/// is exactly what a content pack does as it grows.
+Future<String> _assetText(String key) async {
+  final data = await rootBundle.load(key);
+  return utf8.decode(
+    data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+  );
 }
 
 class AppController extends ChangeNotifier {
@@ -134,10 +156,21 @@ class AppController extends ChangeNotifier {
   }
   Map<String, bool> taskState = {};
 
+  /// The facts that belong to the child rather than to one entry: school,
+  /// doctor, insurance, emergency contacts. Kept as id -> text so a field the
+  /// spec adds later needs no migration.
+  Map<String, String> profile = {};
+
+  /// Called once, from main(), before the first frame.
+  ///
+  /// A second call in the same isolate does not return: the first one leaves
+  /// the binding's load path busy, so a refresh or retry path must rebuild the
+  /// state it needs instead of calling this again. Nothing in the app calls it
+  /// twice today; a widget test file with two tests that each call it hangs on
+  /// the second, which is why every screen check shares one controller.
   static Future<AppController> load() async {
-    final specJson = jsonDecode(await rootBundle.loadString('assets/spec.json'));
-    final contentJson =
-        jsonDecode(await rootBundle.loadString('assets/content.json'));
+    final specJson = jsonDecode(await _assetText('assets/spec.json'));
+    final contentJson = jsonDecode(await _assetText('assets/content.json'));
     final prefs = await SharedPreferences.getInstance();
     final controller = AppController._(
       AppSpec.fromJson((specJson as Map).cast<String, dynamic>()),
@@ -175,6 +208,7 @@ class AppController extends ChangeNotifier {
     controller.exampleActive =
         prefs.getBool('example_active') ?? false;
     controller.taskState = controller._decodeTasks(prefs.getString('tasks'));
+    controller.profile = controller._decodeProfile(prefs.getString('profile'));
     return controller;
   }
 
@@ -192,6 +226,38 @@ class AppController extends ChangeNotifier {
       // A corrupt store must not stop the app from opening.
     }
     return [];
+  }
+
+  Map<String, String> _decodeProfile(String? raw) {
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      final data = jsonDecode(raw);
+      if (data is Map) {
+        return {
+          for (final e in data.entries)
+            if (e.value is String && (e.value as String).trim().isNotEmpty)
+              e.key.toString(): (e.value as String).trim(),
+        };
+      }
+    } catch (_) {
+      // A corrupt profile is an empty one; the app still opens.
+    }
+    return {};
+  }
+
+  String profileValue(String fieldId) => profile[fieldId] ?? '';
+
+  /// An empty answer removes the field rather than storing a blank, so the
+  /// page can say "not filled in" without a second notion of empty.
+  Future<void> saveProfileValue(String fieldId, String value) async {
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) {
+      profile.remove(fieldId);
+    } else {
+      profile[fieldId] = trimmed;
+    }
+    await _prefs.setString('profile', jsonEncode(profile));
+    notifyListeners();
   }
 
   Map<String, bool> _decodeTasks(String? raw) {

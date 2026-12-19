@@ -59,7 +59,11 @@ class PageHeader extends StatelessWidget {
         // in a translated language it was pushing the header 18 px past the
         // screen. It shrinks to fit instead of the row growing.
         if (trailing != null)
-          Flexible(
+          // A trailing action takes its own width, capped: without the cap a
+          // long one pushes the header past a 320 dp screen, and with a flex
+          // it steals half the row and leaves the title in a two-word column.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 148),
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerEnd,
