@@ -218,5 +218,9 @@ jobs:
             echo "❌ APK not found: $APK_PATH"
             exit 1
           fi
-          python .github/scripts/send_to_telegram.py "$APK_PATH" \
+          # The file name is what he sees in his downloads folder: it has to
+          # carry the version, or three builds of the same app look identical.
+          SEND_PATH="/tmp/${APP_NAME}-${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}.apk"
+          cp "$APK_PATH" "$SEND_PATH"
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" \
             "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
