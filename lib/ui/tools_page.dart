@@ -4,6 +4,7 @@ import '../app.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
+import 'statement_page.dart';
 import 'widgets.dart';
 
 class ToolsPage extends StatelessWidget {
@@ -24,6 +25,18 @@ class ToolsPage extends StatelessWidget {
           kicker: s.t('toolsTitle'),
           title: s.t('tabTools'),
           subtitle: s.t('toolsIntro'),
+        ),
+        const SizedBox(height: 16),
+        SectionCard(
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.receipt_long),
+            title: Text(s.t('stmtTitle')),
+            subtitle: Text(s.t('stmtIntro')),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const StatementPage()),
+            ),
+          ),
         ),
         const SizedBox(height: 16),
         if (c.spec.tools.isEmpty)
