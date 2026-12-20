@@ -99,8 +99,13 @@ class _RecordsPageState extends State<RecordsPage> {
                 PageHeader(
                   kicker: s.t('yourRecords'),
                   title: s.t('tabRecords'),
+                  // The count is the list's count, so it counts what the
+                  // list shows. It used to count every record and then sit
+                  // beside a filter that showed fewer, and the total card
+                  // carried a second pill with the filtered number: two
+                  // counts on one screen, one of them wrong.
                   trailing: Pill(
-                    text: s.tn('recordsCount', all.length),
+                    text: s.tn('recordsCount', filtered.length),
                     tone: PillTone.quiet,
                   ),
                 ),
@@ -137,21 +142,15 @@ class _RecordsPageState extends State<RecordsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              child: Figure(
-                                value: formatAmount(committed, c.currency,
-                                    arabic: c.arabic),
-                                label: s.t('total'),
-                              ),
-                            ),
-                            Pill(
-                              text: s.tn('recordsCount', filtered.length),
-                              tone: PillTone.quiet,
-                            ),
-                          ],
+                        // No count pill here. The header already carries the
+                        // number of records on the screen, and this card is
+                        // the money: the same count twice, one screen apart,
+                        // read as two different figures because they sat in
+                        // two different shapes.
+                        Figure(
+                          value: formatAmount(committed, c.currency,
+                              arabic: c.arabic),
+                          label: s.t('total'),
                         ),
                         if (pending != 0) ...[
                           const SizedBox(height: 8),
@@ -166,14 +165,10 @@ class _RecordsPageState extends State<RecordsPage> {
                         ],
                       ],
                     ),
-                  )
-                else
-                  SectionCard(
-                    child: Figure(
-                      value: '${filtered.length}',
-                      label: s.t('yourRecords'),
-                    ),
                   ),
+                // No summary card when the app keeps no money: the header
+                // pill is already the count, and a card whose whole content is
+                // that count printed it a second time.
                 const SizedBox(height: 14),
                 if (filtered.isEmpty)
                   SectionCard(
