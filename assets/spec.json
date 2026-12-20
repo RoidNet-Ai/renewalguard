@@ -6,7 +6,7 @@
  "taglineEn": "Every renewal and free trial, before it charges you",
  "taglineAr": "كل تجديد وتجربة مجانية قبل أن تُخصم منك",
  "descriptionEn": "Track subscriptions and free trials with the date each one charges, the real yearly cost and a reminder before the money leaves. No bank login, no account, Arabic and English.",
- "readmeEn": "A renewal calendar you fill in yourself: what you pay, when it renews, and what it costs over a year. Free trials get their own end date so the first charge never arrives as a surprise. Nothing is linked to a bank, nothing is read from your email, and the app never asks for a card.",
+ "readmeEn": "A renewal calendar you fill in yourself: what you pay, when it renews, and what it costs over a year. Free trials get their own end date so the first charge never arrives as a surprise. Nothing is linked to a bank, nothing is read from your email, and the app never asks for a card. A statement you choose to import is read on this phone and never uploaded.",
  "motif": "repeat",
  "homeVariant": "timeline",
  "defaultCurrency": "USD",
@@ -218,7 +218,7 @@
    "intro2Title": "The yearly number, not the monthly one",
    "intro2Body": "Monthly prices hide the real cost. This app shows what each one takes from you over a year.",
    "intro3Title": "You keep the data, not a bank",
-   "intro3Body": "No bank login, no email access, no card. You type it in, and it stays on this phone.",
+   "intro3Body": "No bank login, no email access, no card. You type it in, or import a statement you already have, and it stays on this phone.",
    "tabSignature": "Money going out",
    "leavingTitle": "Money going out",
    "leavingBody": "The next eight weeks of charges as bars, and what the next thirty days will cost.",
@@ -241,7 +241,7 @@
    "intro2Title": "الرقم السنوي لا الشهري",
    "intro2Body": "الأسعار الشهرية تخفي التكلفة الحقيقية. هذا التطبيق يظهر ما يأخذه كل اشتراك منك في السنة.",
    "intro3Title": "بياناتك عندك لا عند البنك",
-   "intro3Body": "بلا تسجيل دخول بنكي، وبلا وصول لبريدك، وبلا بطاقة. تكتبها بنفسك وتبقى على هذا الهاتف.",
+   "intro3Body": "بلا تسجيل دخول بنكي، وبلا وصول لبريدك، وبلا بطاقة. تكتبها بنفسك، أو تستورد كشفاً لديك، وتبقى على هذا الهاتف.",
    "tabSignature": "المال الخارج",
    "leavingTitle": "المال الخارج",
    "leavingBody": "الأسابيع الثمانية القادمة من الخصومات كأعمدة، وما تأخذه الثلاثون يوماً القادمة.",
@@ -322,14 +322,14 @@
    "Each entry carries the amount, the cycle, the next charge and whether a trial is running. The screen shows what the year costs rather than what the month costs, because that is the number people underestimate: a monthly plan is twelve of them a year, and the app puts the yearly figure beside the monthly one so the difference is on the screen rather than in your head.",
    "A trial is flagged before it converts, with the date it turns into a charge and the day to cancel by if you want out.",
    "Three calculators cover the questions that come up: the yearly cost of a plan, the real increase after a price rise, and the date a trial ends.",
-   "No bank login, no account, nothing read from your statements: you type what you pay, and it stays on the phone. English and Arabic, offline. It holds eight subscriptions as it stands; the one-time Pro unlock removes the ads and lifts that limit."
+   "No bank login and no account: you type what you pay, or import a statement you already have, which is read on this phone and never uploaded. English and Arabic, offline. It holds eight subscriptions as it stands; the one-time Pro unlock removes the ads and lifts that limit."
   ],
   "bodyAr": [
    "كل اشتراك وتجربة مجانية في قائمة واحدة، ولكل منها تاريخ الخصم، فيخرج المال بعد أن تقرر أنت لا قبل أن تنتبه.",
    "يحمل كل سجل المبلغ والدورة والخصم القادم وهل تجري تجربة مجانية. وتعرض الشاشة تكلفة السنة لا تكلفة الشهر، لأنها الرقم الذي يُقلَّل من شأنه: الخطة الشهرية اثنتا عشرة مرة في العام، ويعرض التطبيق الرقم السنوي بجانب الشهري ليكون الفرق على الشاشة لا في ذهنك.",
    "تُعلَّم التجربة المجانية قبل تحولها، بتاريخ تحولها إلى خصم وباليوم الذي تُلغى فيه إن أردت الخروج.",
    "ثلاث حاسبات تغطي ما يطرأ: التكلفة السنوية لخطة، والزيادة الحقيقية بعد رفع السعر، وتاريخ انتهاء التجربة.",
-   "بلا ربط بنكي وبلا حساب ولا قراءة لكشوفك: تكتب ما تدفعه، ويبقى على الهاتف. بالعربية والإنجليزية، دون إنترنت. يحفظ ثمانية اشتراكات كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
+   "بلا ربط بنكي وبلا حساب: تكتب ما تدفعه، أو تستورد كشفاً لديك يُقرأ على هذا الهاتف ولا يُرسل إلى أي مكان. بالعربية والإنجليزية، دون إنترنت. يحفظ ثمانية اشتراكات كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
   ],
   "notClaim": [
    "No bank or card connection, so nothing is detected automatically.",

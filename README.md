@@ -6,7 +6,7 @@ Track subscriptions and free trials with the date each one charges, the real yea
 
 ## What it is
 
-A renewal calendar you fill in yourself: what you pay, when it renews, and what it costs over a year. Free trials get their own end date so the first charge never arrives as a surprise. Nothing is linked to a bank, nothing is read from your email, and the app never asks for a card.
+A renewal calendar you fill in yourself: what you pay, when it renews, and what it costs over a year. Free trials get their own end date so the first charge never arrives as a surprise. Nothing is linked to a bank, nothing is read from your email, and the app never asks for a card. A statement you choose to import is read on this phone and never uploaded.
 
 ## Build
 

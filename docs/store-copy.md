@@ -28,7 +28,7 @@ A trial is flagged before it converts, with the date it turns into a charge and 
 
 Three calculators cover the questions that come up: the yearly cost of a plan, the real increase after a price rise, and the date a trial ends.
 
-No bank login, no account, nothing read from your statements: you type what you pay, and it stays on the phone. English and Arabic, offline. It holds eight subscriptions as it stands; the one-time Pro unlock removes the ads and lifts that limit.
+No bank login and no account: you type what you pay, or import a statement you already have, which is read on this phone and never uploaded. English and Arabic, offline. It holds eight subscriptions as it stands; the one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -40,7 +40,7 @@ Arabic:
 
 ثلاث حاسبات تغطي ما يطرأ: التكلفة السنوية لخطة، والزيادة الحقيقية بعد رفع السعر، وتاريخ انتهاء التجربة.
 
-بلا ربط بنكي وبلا حساب ولا قراءة لكشوفك: تكتب ما تدفعه، ويبقى على الهاتف. بالعربية والإنجليزية، دون إنترنت. يحفظ ثمانية اشتراكات كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
+بلا ربط بنكي وبلا حساب: تكتب ما تدفعه، أو تستورد كشفاً لديك يُقرأ على هذا الهاتف ولا يُرسل إلى أي مكان. بالعربية والإنجليزية، دون إنترنت. يحفظ ثمانية اشتراكات كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
 
 ## App Store
 
