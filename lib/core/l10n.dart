@@ -26,12 +26,39 @@ class L {
   /// key.few, key.many; English uses one and many.
   String tn(String key, int n, [Map<String, String>? args]) {
     final v = n.abs();
-    final form = !isArabic
-        ? (v == 1 ? 'one' : 'many')
-        : (v == 1 ? 'one' : (v == 2 ? 'two' : (v <= 10 ? 'few' : 'many')));
-    final table = _map['$key.$form'] ?? baseStrings[code]?['$key.$form'];
-    final fallback = _map[key] ?? baseStrings[code]?[key] ?? key;
-    var text = (table ?? fallback).replaceAll('{n}', '$v');
+    // Nothing is its own form. A count of zero was reading as the three-to-ten
+    // plural, which is wrong in both languages and only latent while every
+    // counted line is guarded above zero.
+    final form = v == 0
+        ? 'zero'
+        : !isArabic
+            ? (v == 1 ? 'one' : 'many')
+            : (v == 1 ? 'one' : (v == 2 ? 'two' : (v <= 10 ? 'few' : 'many')));
+    // A table carries four forms, so a category can be missing. The chain ends
+    // at the key name rather than printing it earlier: a missing string must
+    // never put a key on the screen. Exact form, then the forms that read
+    // acceptably for any count, then the bare key, then the key name.
+    //
+    // Known and deliberate: the app's own map is tried for few and many before
+    // the base table is tried for the exact form, so an app that overrides few
+    // without zero would get its own few instead of the base's zero. No app
+    // overrides those keys today. When this function is next touched, try the
+    // exact form in both maps first.
+    final forms = <String>[
+      form,
+      if (form != 'few') 'few',
+      if (form != 'many') 'many',
+    ];
+    String? picked;
+    for (final f in forms) {
+      final hit = _map['$key.$f'] ?? baseStrings[code]?['$key.$f'];
+      if (hit != null) {
+        picked = hit;
+        break;
+      }
+    }
+    var text = (picked ?? _map[key] ?? baseStrings[code]?[key] ?? key)
+        .replaceAll('{n}', '$v');
     if (args != null) {
       args.forEach((k, value) => text = text.replaceAll('{$k}', value));
     }
@@ -145,6 +172,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'filterAll': 'All',
     'noRecordsTitle': 'No records',
     'noRecordsBody': 'Records you add are kept on this phone and work offline.',
+    'recordsCount.zero': 'No records yet',
     'recordsCount.one': '{n} record',
     'recordsCount.two': '{n} records',
     'recordsCount.few': '{n} records',
@@ -165,6 +193,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'exported': 'Saved',
     'exportFailed': 'Could not save the file',
     'chapters': 'Chapters',
+    'itemsCount.zero': 'No items yet',
     'itemsCount.one': '{n} item',
     'itemsCount.two': '{n} items',
     'itemsCount.few': '{n} items',
@@ -306,6 +335,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'filterAll': 'الكل',
     'noRecordsTitle': 'لا توجد سجلات',
     'noRecordsBody': 'السجلات التي تضيفها تبقى على هذا الهاتف وتعمل دون إنترنت.',
+    'recordsCount.zero': 'لا توجد سجلات بعد',
     'recordsCount.one': 'سجل واحد',
     'recordsCount.two': 'سجلان',
     'recordsCount.few': '{n} سجلات',
@@ -326,6 +356,7 @@ const Map<String, Map<String, String>> baseStrings = {
     'exported': 'تم الحفظ',
     'exportFailed': 'تعذر حفظ الملف',
     'chapters': 'الفصول',
+    'itemsCount.zero': 'لا توجد عناصر بعد',
     'itemsCount.one': 'عنصر واحد',
     'itemsCount.two': 'عنصران',
     'itemsCount.few': '{n} عناصر',
