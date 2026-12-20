@@ -208,5 +208,12 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
     }
+    // _shoot runs inside runAsync, which lets real platform messages through: a
+    // system-font notification can land after the last capture and schedule a
+    // frame callback. Pump once more so it runs here, while the binding is still
+    // up, instead of being reported as an animation left running after the tree
+    // was disposed. Let any message already in flight arrive, then pump it.
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
   }, timeout: const Timeout(Duration(seconds: 45)));
 }
