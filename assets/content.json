@@ -270,7 +270,7 @@
      "titleEn": "Log the new price when it changes",
      "titleAr": "سجّل السعر الجديد عند تغيره",
      "bodyEn": "Update the amount, not the record. Then the yearly total stays true and the increase is visible in the history rather than felt as a vague annoyance.",
-     "bodyAr": "حدّث المبلغ لا السجل. فيبقى الإجمالي السنوي صحيحاً وتظهر الزيادة في التاريخ بدل أن تُشعر كضيق غامض.",
+     "bodyAr": "حدّث المبلغ لا السجل. فيبقى الإجمالي السنوي صحيحاً وتظهر الزيادة في التاريخ بدل أن تُحسّ كضيق غامض.",
      "tasks": [
       {
        "id": "e1t1",
@@ -359,7 +359,7 @@
      "titleEn": "Write down who pays for what",
      "titleAr": "اكتب من يدفع ماذا",
      "bodyEn": "Shared plans turn into unpaid favours. One note in the app saying who pays and how it is split prevents the awkward conversation later.",
-     "bodyAr": "الخطط المشتركة تتحول إلى خدمات غير مدفوعة. ملاحظة في التطبيق تقول من يدفع وكيف يُقسّم تمنع الحديث المحرج لاحقاً.",
+     "bodyAr": "الخطط المشتركة تتحول إلى مجاملات غير مسددة. ملاحظة في التطبيق تقول من يدفع وكيف يُقسّم تمنع الحديث المحرج لاحقاً.",
      "tasks": [
       {
        "id": "f2t1",
@@ -420,7 +420,7 @@
       {
        "id": "h2t1",
        "en": "Keep card details out",
-       "ar": "أبقِ بيانات البطاقة خارجاً"
+       "ar": "أبقِ بيانات البطاقة خارج التطبيق"
       }
      ]
     },
@@ -621,7 +621,7 @@
      "titleEn": "Fitness and health apps",
      "titleAr": "تطبيقات اللياقة والصحة",
      "bodyEn": "The category with the highest churn and the most aggressive annual plans. If you have not opened it in a month, the annual price is the one to check.",
-     "bodyAr": "الفئة الأعلى في التخلي والأكثر خططاً سنوية عدوانية. إن لم تفتحه شهراً، فالسعر السنوي هو ما تتحقق منه.",
+     "bodyAr": "الفئة الأعلى في التخلي، والأكثر اعتماداً على الخطط السنوية العدوانية. إن لم تفتحه شهراً، فالسعر السنوي هو ما تتحقق منه.",
      "tasks": [
       {
        "id": "n5-1",
@@ -649,7 +649,7 @@
      "titleEn": "Hosting and domains",
      "titleAr": "الاستضافة والنطاقات",
      "bodyEn": "Renewals are annual and the first-year price is not the renewal price. A lapsed domain is a business problem, so this one is worth an early reminder.",
-     "bodyAr": "التجديد سنوي وسعر السنة الأولى ليس سعر التجديد. النطاق المنتهي مشكلة عمل، فهذا يستحق تذكيراً مبكراً.",
+     "bodyAr": "التجديد سنوي وسعر السنة الأولى ليس سعر التجديد. النطاق المنتهي مشكلة تجارية، فهذا يستحق تذكيراً مبكراً.",
      "tasks": [
       {
        "id": "n7-1",

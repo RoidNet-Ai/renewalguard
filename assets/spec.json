@@ -316,7 +316,7 @@
   "shortEn": "Every subscription and free trial, with the date it charges.",
   "shortAr": "كل اشتراك وتجربة مجانية، مع تاريخ الخصم.",
   "keywordsEn": "subscription,tracker,renewal,free trial,cancel,bills,annual cost,reminder,offline",
-  "keywordsAr": "اشتراكات,تجديد,تجربة مجانية,إلغاء,فواتير,تكلفة سنوية,تذكير,دون,إنترنت",
+  "keywordsAr": "اشتراكات,تجديد,تجربة مجانية,إلغاء,فواتير,تكلفة سنوية,تذكير,بدون إنترنت",
   "bodyEn": [
    "Every subscription and free trial in one list, each with the date it charges, so the money leaves after you decided it should rather than before you noticed.",
    "Each entry carries the amount, the cycle, the next charge and whether a trial is running. The screen shows what the year costs rather than what the month costs, because that is the number people underestimate: a monthly plan is twelve of them a year, and the app puts the yearly figure beside the monthly one so the difference is on the screen rather than in your head.",
