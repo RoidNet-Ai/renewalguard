@@ -132,7 +132,7 @@ class _RecordsPageState extends State<RecordsPage> {
                     ],
                   ),
                 const SizedBox(height: 14),
-                if (hasMoney)
+                if (hasMoney && filtered.isNotEmpty)
                   SectionCard(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
