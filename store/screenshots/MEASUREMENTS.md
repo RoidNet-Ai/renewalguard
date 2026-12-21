@@ -22,13 +22,21 @@ placed in the card; nothing is drawn into the screen area.
 | tab_library | 1911 / 1710 | — | gap 1893-1928 en, 1683-1718 ar |
 | tab_settings | 1870 / 1700 | — | gap 1845-1880 en, 1677-1712 ar |
 
-No Play frame is in this set. The two screens that do have a gap inside the
-1640-row Play window (signature at 1416-1463, library at 1389-1424 en and
-1248-1283 ar) both end with the card short of the 980px floor, so they render a
-paper strip under the app's content, and a Play set needs two screens. The
-honest route is a Play capture shot at a shorter viewport (1170x1940 renders to
-1632 rows, inside the window with no crop and no page clip): a capture change,
-not a cut.
+No Play frame is in this set, and PLAY in set_config.py is an empty list so the
+config, the files and these notes say the same thing. The two screens that do
+have a gap inside the 1640-row Play window (signature at 1416-1463, library at
+1389-1424 en and 1248-1283 ar) both end with the card short of the 980px floor,
+so they render a paper strip under the app's content, and a Play set needs two
+screens.
+
+The way out was a Play capture at a shorter viewport, so a whole screen fits the
+page: 1170x1640 renders to 1379px of card, inside the 1405px the page has under
+the card top. (1170x1940 does not work either: 1940 rows render 1632px of card,
+which is past the page and still clipped.) The 1640 capture does not exist. At
+that viewport the app's own capture test throws "an animation is still running
+even after the widget tree was disposed" and writes nothing, with the viewport
+set through a dart-define and a pump added to let the animation finish. So the
+honest state is no Play set.
 
 Page background is (244,246,248); the card paper is the same colour, so content
 detection counts any pixel differing from it by more than 10 on one channel.
