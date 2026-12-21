@@ -55,8 +55,8 @@ PLAY = APPLE[:5]
 
 SEARCH = {
     "capture": "home",
-    "claim_en": "Every subscription and free trial, with the date it charges",
-    "claim_ar": "كل اشتراك وتجربة مجانية، مع تاريخ الخصم",
+    "claim_en": "Every subscription and every renewal, with the date it charges",
+    "claim_ar": "كل اشتراك وكل تجديد، مع تاريخ الخصم",
     "phone_top": 1080,
     "headline_size": 124,
 }
