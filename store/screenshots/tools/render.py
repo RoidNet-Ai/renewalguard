@@ -34,6 +34,12 @@ def shot(html, path, size):
     hp = path.replace(".png", ".html")
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
+    # Chrome does not always replace an existing screenshot: on the renewalguard
+    # pass it left six frames and both graphics from a previous run in place and
+    # still exited 0, so the "built N files" line counted files that were never
+    # written. Remove the target first, and fail if it is not there afterwards.
+    if os.path.exists(path):
+        os.remove(path)
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                     "--hide-scrollbars", "--force-device-scale-factor=1",
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",

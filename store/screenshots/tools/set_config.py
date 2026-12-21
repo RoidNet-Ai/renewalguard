@@ -21,7 +21,7 @@ APP = {
     # Captures live here, not in test/goldens: they are store art, not
     # regression goldens.
     "captures_dir": "store/captures",
-    "captures_commit": None,
+    "captures_commit": "53cd59afc3063c4c4e82bf8b9f58f2731404c80e",
 }
 
 # capture, offset, caption en, caption ar, optional bottom cut
@@ -32,31 +32,37 @@ APPLE = [
     # Cut above the tab bar: the screen's own nav bar is not part of this frame.
     ("tab_signature", (400, 400), "Charges as bars, so a renewal shows up before it lands",
                                  "الخصومات أعمدة، فيظهر التجديد قبل أن يصل",
-                                 {"apple": (2100, 2100), "play": (1500, 1505)}),
-    # Cut in the gap above the Add button: the rows end there, and a row sliced
-    # by the floating button reads as breakage.
-    ("tab_records",   (0, 0), "Filter by cycle and the total follows",
-                              "رشّح حسب الدورة فيتبعها الإجمالي",
-                              {"apple": (2010, 2010), "play": (1620, 1620)}),
+                                 {"apple": (2100, 2100), "play": (2065, 2065)}),
     # Cut in the gap after the fourth chapter card in English and the fifth in
-    # Arabic, for the same reason: the next card would be sliced by the tab bar.
+    # Arabic: the next card would be sliced by the tab bar.
     ("tab_library",   (0, 0), "What to check before a trial turns into a charge",
                               "ما يجب فحصه قبل أن تتحول التجربة إلى خصم",
-                              {"apple": (1911, 1718), "play": (1640, 1650)}),
+                              {"apple": (1911, 1710), "play": (1420, 1280)}),
     # Not a filler tab: this is the export and backup card, the reason the list
     # can leave the app. Cut above the unlock card, whose button would otherwise
     # be sliced by the tab bar.
     ("tab_settings",  (0, 0), "Take the list out of the app whenever you want",
                               "أخرج قائمتك من التطبيق وقتما تريد",
-                              {"apple": (1940, 1760), "play": (1590, 1590)}),
+                              {"apple": (1870, 1700), "play": (1140, 960)}),
 ]
 
-PLAY = APPLE[:5]
+# No Play frame belongs in this set, and this is the only assignment of PLAY in
+# this file. The Play page shows the top 1640 rows of a 1170x2532 screen, and no
+# screen of this app ends in a card gap inside that window that leaves the card
+# at or above the 980px floor: signature's only gap there is 1416-1463 (card
+# 891px), library's is 1389-1424 en and 1248-1283 ar (card 1194 and 1076px), and
+# records has none at all. The way out was a Play capture at a shorter viewport
+# so a whole screen fits: 1170x1640 renders to 1379px of card, inside the 1405px
+# the page has under the card top. That capture does not exist - at that viewport
+# the app's own capture test throws "an animation is still running even after the
+# widget tree was disposed" and writes nothing - so there is no Play frame to
+# render and the list is empty on purpose.
+PLAY = []
 
 SEARCH = {
     "capture": "home",
-    "claim_en": "Every subscription and free trial, with the date it charges",
-    "claim_ar": "كل اشتراك وتجربة مجانية، مع تاريخ الخصم",
+    "claim_en": "Every subscription and every renewal, with the date it charges",
+    "claim_ar": "كل اشتراك وكل تجديد، مع تاريخ الخصم",
     "phone_top": 1080,
     "headline_size": 124,
 }
