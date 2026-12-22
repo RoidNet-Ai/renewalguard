@@ -194,9 +194,11 @@ void main() {
         await _shoot(tester, key, 'tab_${nav[i]}$suffix');
       }
 
-      // The home page on its own, so the frame carries no navigation bar.
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pump();
+      // The home page on its own, so the frame carries no navigation bar. Pumped
+      // straight over the nav tree rather than through an empty SizedBox: an
+      // empty tree has nowhere for the framework's queued system-fonts relayout
+      // to run, and the run then dies at "an animation is still running even
+      // after the widget tree was disposed" before it writes the home frame.
       final homeKey = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
@@ -223,5 +225,11 @@ void main() {
       // a short viewport the test then fails before writing anything.
       await tester.pump();
     }
+    // Run out the framework's queued system-fonts relayout before the test ends.
+    // A transient callback still pending when the tree is torn down fails the run
+    // with "an animation is still running even after the widget tree was
+    // disposed", which is a race between the engine's font message and the end
+    // of the test, not a defect in a frame.
+    await tester.pumpAndSettle();
   }), timeout: const Timeout(Duration(seconds: 45)));
 }
