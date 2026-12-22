@@ -22,7 +22,7 @@ APP = {
     # regression goldens.
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "75ed7c7",
+    "captures_commit": "e656da7",
 }
 
 # capture, offset, caption en, caption ar, optional bottom cut
