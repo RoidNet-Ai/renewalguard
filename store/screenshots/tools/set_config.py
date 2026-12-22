@@ -22,7 +22,7 @@ APP = {
     # regression goldens.
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "53cd59afc3063c4c4e82bf8b9f58f2731404c80e",
+    "captures_commit": "75ed7c7",
 }
 
 # capture, offset, caption en, caption ar, optional bottom cut
@@ -66,16 +66,10 @@ PLAY = [
                               {"play": (1561, 1561)}),
 ]
 
-SEARCH = {
-    "capture": "home",
-    "claim_en": "Every subscription and every renewal, with the date it charges",
-    "claim_ar": "كل اشتراك وكل تجديد، مع تاريخ الخصم",
-    "phone_top": 1080,
-    "headline_size": 124,
-}
-
 FEATURE = {
     "capture": "home",
-    "promise_en": "Subscriptions and trials, and what the year actually costs",
+    # The break is deliberate: on one line the block wraps where the browser
+    # decides, and the second line ends up as one orphaned word.
+    "promise_en": "Subscriptions and trials,\nand what the year actually costs",
     "promise_ar": "الاشتراكات والتجارب، وتكلفة السنة فعلاً",
 }

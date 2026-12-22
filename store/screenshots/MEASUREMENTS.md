@@ -1,9 +1,8 @@
 # Renewal Guard store set: the numbers, and the head they were measured on
 
 All rows are rows of the capture itself, 1170x2532, shot from head
-53cd59afc3063c4c4e82bf8b9f58f2731404c80e. A frame is a crop of that capture
-placed in the card; nothing is drawn into the screen area.
-
+75ed7c7. A frame is a crop of that capture placed in the card; nothing is drawn
+into the screen area. 
 ## Canvas geometry (measured, not assumed)
 
 - App Store canvas 1290x2796, card top y=660, card scale 1158/1170 = 0.9897,
@@ -53,3 +52,29 @@ artefact.
 The first Play pass used bottoms measured in real gaps (2065, 2100) and the
 frames still came out cut: the page edge, not the crop, decided where the card
 stopped. Measure the window first (1640 rows), then pick a gap inside it.
+
+## The clock is pinned
+
+The captures print renewal dates and countdowns, so a run on the wall clock
+asserts the day it ran: the four captures shot at 03:51 differed from the
+committed ones in 281 rows out of 2532, every one of them in the countdown band,
+with no commit to blame. `store_shots_test.dart` now freezes the instant at
+`kShotAt = 2026-12-22T09:30Z` with `withClock`, and `lib/` reads time through
+`clock.now()`. `test/clock_seam_test.dart` holds both halves: no `lib/` file may
+call `DateTime.now()`, and the capture test must still pin.
+
+Proven, not asserted: two runs at the pin are byte-identical across all ten
+captures, and moving the pin eight days changes 1295 rows of the signature
+capture and 1462 of the home capture while leaving the library screen - which
+carries no dates - byte-identical.
+
+`_shoot` skips a frame whose file already exists, so a re-shoot into a populated
+capture directory writes nothing at all. Delete `store/captures` and
+`store/captures_play` before every shoot; that is not tidiness, it is the
+difference between shooting and not shooting.
+
+## The graphics slot
+
+`graphics/<locale>/feature.png` is the 1024x500 feature graphic, built from the
+home capture, and the slot holds nothing else. The set ships no search graphic:
+the frames are what a search result shows.

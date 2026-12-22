@@ -21,7 +21,7 @@ PROFILES = {
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None):
+                phone_h=None, sub_lines=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
@@ -42,20 +42,33 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     else:
         size = steps[0]
     sub_size = pr["sub"] if len(sub or "") < 78 else pr["sub_small"]
+    # A caption may carry its own line break: the count here keeps the card where
+    # the words need it, and the <br> in the markup is what draws it.
     nlines = headline.count("\n") + 1
-    sub_top = pr["head_top"] + int(size * 1.09) * nlines + int(pr["inset"] * 0.42)
+    # The line box the CSS draws is exactly size*1.09. Multiplying a rounded
+    # per-line height by the count drifts from the block the browser draws by up
+    # to a pixel a line, so the product stays whole and is rounded once, where it
+    # places something.
+    lh = size * 1.09
+    sub_top = int(pr["head_top"] + lh * nlines + pr["inset"] * 0.42)
     text_w = pr["sub_w"]
     sub_html = ""
-    lines = 0
     if sub:
-        per_line = max(16, int(text_w / (sub_size * 0.52)))
-        lines = max(1, -(-len(sub) // per_line))
+        # How many lines the browser wraps a caption into is a measurement of the
+        # drawn block, not a number this file can work out: the face is resolved by
+        # the browser and the wrap is greedy at the drawn width. An average
+        # character width (0.52em) guessed it wrong in both languages, so the count
+        # comes in from whoever measured the render instead of being estimated here.
+        if sub_lines is None:
+            raise ValueError(
+                "canvas_html: a caption needs sub_lines, the number of lines the "
+                "browser draws it in at sub_w and sub_size. Measure it from a render "
+                "and pass it; do not estimate it from len(sub).")
         sub_html = (f"<div class='sub' style='top:{sub_top}px;font-size:{sub_size}px;"
                     f"max-width:{text_w}px;color:rgba(255,255,255,.88)'>{sub}</div>")
-    if sub:
-        auto_top = sub_top + int(lines * sub_size * 1.38) + pr["sub_gap"]
+        auto_top = sub_top + int(sub_lines * sub_size * 1.36) + pr["sub_gap"]
     else:
-        auto_top = pr["head_top"] + int(size * 1.09) * nlines + pr["head_gap"]
+        auto_top = int(pr["head_top"] + lh * nlines + pr["head_gap"])
     if phone_top == "auto":
         phone_top = min(pr["cap_hi"], max(pr["cap_lo"], auto_top))
     cap = H - phone_top + int(30 * W / 1290)
@@ -93,7 +106,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   <span class="dot" style="background:rgba(255,255,255,.16)">{icon(MOTIFS.get(motif,'list'),pr['icon'],'#fff')}</span>
   <span>{app_name}</span>
 </div>
-<div class="headline" style="font-size:{size}px">{headline}</div>
+<div class="headline" style="font-size:{size}px">{headline.replace(chr(10), '<br>')}</div>
 {sub_html}
 <div class="phone"><div class="scaler">
 <div class="screen" style="background:{p.paper}">{phone_inner}</div>
