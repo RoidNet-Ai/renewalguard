@@ -1,8 +1,6 @@
-# The records list card clips its own last row, and the capture test refuses a short viewport
+# The records list card clips its own last row
 
 Found while shooting the store set on 2026-12-21/22, at head 53cd59a.
-
-## The clip
 
 `tab_records` draws its records inside one card that runs from capture row 1049 to
 row 2075 in a 1170x2532 capture, with no band between the rows. The card ends
@@ -11,20 +9,27 @@ edge, so a user scrolling to the end of that list sees half a word.
 
 The art pass found it because every frame of that screen shipped a sliced word,
 whichever band the crop ended in, so the screen is named missing in
-`store/screenshots/MEASUREMENTS.md`.
+`store/screenshots/MEASUREMENTS.md` and is in neither the App Store nor the Play
+set.
 
-## Second symptom: the capture test refuses a shorter viewport
+What to fix: the list card should either size itself to its rows or scroll with a
+fade or a scrollbar, rather than cutting a row at a fixed height.
 
-Play needs a capture at 1170x1640, the viewport that fits the Play page whole.
-This app's capture test fails at that size before it writes a single file:
+## Not a second symptom: the capture test at a short viewport
 
-    An animation is still running even after the widget tree was disposed.
+An earlier version of this note blamed the same card for the capture test failing
+at 1170x1640 with "An animation is still running even after the widget tree was
+disposed". That was wrong, and it is corrected here so nobody chases the card for
+it.
 
-It passes at 1170x2532. A two second pump added at the end of the test to let the
-animation finish does not change it. Both symptoms are the same list card: a card
-whose height does not come from its content is also the card that leaves an
-animation running past the end of the test.
+The leftover callback is the framework's own system-fonts relayout
+(PaintingBinding.handleSystemMessage -> RelayoutWhenSystemFontsChangeMixin
+._scheduleSystemFontsUpdate), queued when the test loads Almarai at runtime. The
+test disposed the widget tree before that callback ran, so the binding found a
+transient callback with no tree. The app has no animation defect in that path:
+`HeroArt`'s repeating controller is disposed in `_HeroArtState.dispose`, and the
+tree that leaked the callback was the harness's own.
 
-What to fix: the list card should size itself to its rows, or scroll with its own
-controller that the page disposes, so that neither the clip nor the leftover
-animation exists.
+The harness now keeps the tree mounted until the test ends instead of pumping
+`SizedBox.shrink()` after the last capture, and the 1170x1640 pass writes all ten
+captures. No app code changed.

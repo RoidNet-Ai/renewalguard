@@ -66,13 +66,15 @@ const _tasks = <String, bool>{
 
 /// Where the frames go, found from wherever the test runner starts: the first
 /// ancestor that holds a store/ directory. Keeps the captures out of test/.
+const String _captureSubdir = String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
+
 String captureDir() {
   var d = Directory.current;
   for (var i = 0; i < 4; i++) {
-    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/captures';
+    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/$_captureSubdir';
     d = d.parent;
   }
-  return 'store/captures';
+  return 'store/$_captureSubdir';
 }
 
 /// Fonts are read from disk, the way the app's own harness in tool/ does it:
@@ -155,7 +157,8 @@ void main() {
     // the frame's card is exactly that screen. 740 cut the tab bar's own labels
     // in half on this app ("Money going out" is a long tab name), and 966 left
     // blank paper above the tab bar on the sibling apps.
-    tester.view.physicalSize = const Size(1170, 2532);
+    final parts = const String.fromEnvironment('SHOT_SIZE', defaultValue: '1170x2532').split('x');
+    tester.view.physicalSize = Size(double.parse(parts[0]), double.parse(parts[1]));
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -205,7 +208,9 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 600));
       await _shoot(tester, homeKey, 'home$suffix');
-      await tester.pumpWidget(const SizedBox.shrink());
+      // The tree stays mounted until the test ends. Disposing it here leaves the
+      // framework's queued system-fonts relayout without a tree to run on, and at
+      // a short viewport the test then fails before writing anything.
       await tester.pump();
     }
   }, timeout: const Timeout(Duration(seconds: 45)));

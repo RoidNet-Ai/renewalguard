@@ -21,6 +21,7 @@ APP = {
     # Captures live here, not in test/goldens: they are store art, not
     # regression goldens.
     "captures_dir": "store/captures",
+    "captures_dir_play": "store/captures_play",
     "captures_commit": "53cd59afc3063c4c4e82bf8b9f58f2731404c80e",
 }
 
@@ -46,18 +47,24 @@ APPLE = [
                               {"apple": (1870, 1700), "play": (1140, 960)}),
 ]
 
-# No Play frame belongs in this set, and this is the only assignment of PLAY in
-# this file. The Play page shows the top 1640 rows of a 1170x2532 screen, and no
-# screen of this app ends in a card gap inside that window that leaves the card
-# at or above the 980px floor: signature's only gap there is 1416-1463 (card
-# 891px), library's is 1389-1424 en and 1248-1283 ar (card 1194 and 1076px), and
-# records has none at all. The way out was a Play capture at a shorter viewport
-# so a whole screen fits: 1170x1640 renders to 1379px of card, inside the 1405px
-# the page has under the card top. That capture does not exist - at that viewport
-# the app's own capture test throws "an animation is still running even after the
-# widget tree was disposed" and writes nothing - so there is no Play frame to
-# render and the list is empty on purpose.
-PLAY = []
+# Play frames come from their own capture pass at 1170x1640, the viewport that
+# fits the Play page whole: 1640 rows render to 1379px of card, inside the 1405px
+# the page has under the card top, so no frame is cropped by the page edge. Each
+# frame starts at row 0, the app's own top bar, and ends in a band with no card.
+PLAY = [
+    # signature: rows 0-1425 in both languages (card 1199px).
+    ("tab_signature", (0, 0), "Charges as bars, so a renewal shows up before it lands",
+                             "الخصومات أعمدة، فيظهر التجديد قبل أن يصل",
+                             {"play": (1425, 1425)}),
+    # library: en rows 0-1389 (1168px), ar 0-1248 (1050px).
+    ("tab_library",   (0, 0), "What to check before a trial turns into a charge",
+                              "ما يجب فحصه قبل أن تتحول التجربة إلى خصم",
+                              {"play": (1389, 1248)}),
+    # settings: rows 0-1561 in both languages (card 1313px).
+    ("tab_settings",  (0, 0), "Take the list out of the app whenever you want",
+                              "أخرج قائمتك من التطبيق وقتما تريد",
+                              {"play": (1561, 1561)}),
+]
 
 SEARCH = {
     "capture": "home",

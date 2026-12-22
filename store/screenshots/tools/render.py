@@ -74,6 +74,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
     if isinstance(bottom, (tuple, list)):
         bottom = bottom[0] if lang == "en" else bottom[1]
     src = capture_path(capture, lang)
+    if profile == "play" and cfg.APP.get("captures_dir_play"):
+        # Play is shot at its own viewport, so its frames read a separate
+        # capture set: a 1170x2532 screen does not fit the Play page.
+        src = os.path.join(ROOT, cfg.APP["captures_dir_play"],
+                           capture + ("_ar" if lang == "ar" else "") + ".png")
     if not os.path.exists(src):
         raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is

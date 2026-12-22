@@ -22,40 +22,31 @@ placed in the card; nothing is drawn into the screen area.
 | tab_library | 1911 / 1710 | — | gap 1893-1928 en, 1683-1718 ar |
 | tab_settings | 1870 / 1700 | — | gap 1845-1880 en, 1677-1712 ar |
 
-No Play frame is in this set, and PLAY in set_config.py is an empty list so the
-config, the files and these notes say the same thing. The two screens that do
-have a gap inside the 1640-row Play window (signature at 1416-1463, library at
-1389-1424 en and 1248-1283 ar) both end with the card short of the 980px floor,
-so they render a paper strip under the app's content, and a Play set needs two
-screens.
+## The Play set: its own capture pass
 
-The way out was a Play capture at a shorter viewport, so a whole screen fits the
-page: 1170x1640 renders to 1379px of card, inside the 1405px the page has under
-the card top. (1170x1940 does not work either: 1940 rows render 1632px of card,
-which is past the page and still clipped.) The 1640 capture does not exist. At
-that viewport the app's own capture test throws "an animation is still running
-even after the widget tree was disposed" and writes nothing, with the viewport
-set through a dart-define and a pump added to let the animation finish. So the
-honest state is no Play set.
+Play frames come from a second capture pass at 1170x1640, the viewport that fits
+the Play page whole: 1640 rows render to 1379px of card, inside the 1405px the
+page has under the card top, so no frame is cropped by the page edge. The pass
+runs through the same widget test with --dart-define=SHOT_SIZE=1170x1640
+--dart-define=CAPTURE_SUBDIR=captures_play, and set_config points Play at
+store/captures_play through captures_dir_play.
 
-Page background is (244,246,248); the card paper is the same colour, so content
-detection counts any pixel differing from it by more than 10 on one channel.
+Each frame starts at row 0, the app's own top bar, and ends in a band with no
+card:
 
-## Screens named missing, and why
+| frame | en rows / card | ar rows / card | caption |
+| --- | --- | --- | --- |
+| tab_signature | 0-1425 / 1199px | 0-1425 / 1199px | charges as bars, so a renewal shows up before it lands |
+| tab_library | 0-1389 / 1168px | 0-1248 / 1050px | what to check before a trial turns into a charge |
+| tab_settings | 0-1561 / 1313px | 0-1561 / 1313px | take the list out of the app whenever you want |
 
-- **tab_records, both stores.** Its list card runs from row 1049 to 2075 with no
-  gap between rows, and the card clips the last row (Netflix) mid-glyph at its
-  own bottom edge. Any frame of it ships a sliced word, so it is not in the set.
-  That clip is the app's, not the crop's: it is in the capture.
-- **tab_settings on Play.** English has a gap at 1110-1145 (crop 1140, card
-  959px, just under the 980px floor, so a 21px paper strip). Arabic's first gap
-  is at 942-977 (crop 960, card 807px, a 173px paper strip) and its next gap
-  starts at 1677, past the 1640-row Play window. Neither language gives a
-  clean Arabic frame, so the screen is left out of Play rather than shipped with
-  a strip or a sliced card.
-- **tab_signature on Play.** Its only gap inside the Play window is 1416-1463
-  (crop 1460, card 891px, an 89px paper strip). The next gap, 2061-2123, is
-  past the window.
+tab_records is not in either set: its list card clips its own last row mid-glyph
+at the card's bottom edge, so any frame of it ships a sliced word. That is an app
+bug, recorded in docs/issues/2026-12-22-list-card-clips-last-row.md.
+
+The settings frames carry the app's own tab bar at the bottom of the card, because
+the band this screen ends in sits below it. That is the app's screen, not a crop
+artefact.
 
 ## The Play lesson this app gave
 
