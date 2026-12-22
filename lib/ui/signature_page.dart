@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -21,7 +22,7 @@ class SignaturePage extends StatelessWidget {
     final theme = Theme.of(context);
     final p = Palette.of(c.spec, theme.brightness);
     final arabic = c.arabic;
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
 
     final active = c.records.where((r) {

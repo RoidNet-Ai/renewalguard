@@ -12,6 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,14 @@ import 'package:renewalguard/app.dart';
 import 'package:renewalguard/core/theme.dart';
 import 'package:renewalguard/data/store.dart';
 import 'package:renewalguard/ui/signature_page.dart';
+
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print renewal dates and countdowns, so a capture taken on the wall clock
+/// asserts that day - a countdown moves a day per day and the frame changes with
+/// no commit to blame. The harness pins the clock here; lib/ reads it through
+/// clock.now(), and test/clock_seam_test.dart fails if a direct DateTime.now()
+/// comes back.
+final DateTime kShotAt = DateTime.utc(2026, 12, 22, 9, 30);
 
 /// Seven subscriptions, one of each shape the app has to handle: a monthly
 /// charge, a quarterly one, a yearly one that lands today, a trial that is
@@ -150,7 +159,8 @@ void main() {
   // Both languages in one test. A second test in the same file hangs: the prefs
   // instance the first test completed never resolves again, so the run sits
   // until its timeout with nothing captured for the second language.
-  testWidgets('capture en and ar frames', (tester) async {
+  testWidgets('capture en and ar frames',
+      (tester) => withClock(Clock.fixed(kShotAt), () async {
     debugDisableShadows = false; // real soft shadows, not solid shapes
     addTearDown(() => debugDisableShadows = true);
     // 390x844 logical: a real phone screen, so a capture is one screenful and
@@ -213,5 +223,5 @@ void main() {
       // a short viewport the test then fails before writing anything.
       await tester.pump();
     }
-  }, timeout: const Timeout(Duration(seconds: 45)));
+  }), timeout: const Timeout(Duration(seconds: 45)));
 }
