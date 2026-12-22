@@ -13,11 +13,35 @@ wide column and a card border is horizontal or vertical, so neither trips it.
 Usage: check_frames.py <dir> [<dir> ...]
 Exit code 1 if any PNG in the given directories carries the banner.
 """
+import hashlib
 import os
+import re
 import sys
 
 import numpy as np
 from PIL import Image
+
+# This file is a copy. The canonical one lives in RoidNet-Ai/roidnet-workflows at
+# checks/check_frames.py, and every copy must be byte-identical to it: a drifted
+# check is worse than no check, because it passes. CANON_SHA256 is the hash of
+# this file with this line blanked, so editing a copy makes it refuse to run
+# instead of quietly checking something else.
+CANON_SHA256 = "2e52211f38fdba474e712e2b204f3bd06a6266dbb5d444e9cb2089f165b04025"
+
+
+def _self_check():
+    with open(os.path.abspath(__file__), encoding="utf-8") as f:
+        body = f.read()
+    blanked = re.sub(r'^CANON_SHA256 = ".*"$', 'CANON_SHA256 = ""', body, count=1, flags=re.M)
+    digest = hashlib.sha256(blanked.encode("utf-8")).hexdigest()
+    if digest != CANON_SHA256:
+        sys.stderr.write(
+            "check_frames.py has drifted from the canonical copy in roidnet-workflows "
+            "(checks/check_frames.py).\nlocal %s\nexpected %s\nRe-copy the canonical "
+            "file; do not edit a copy.\n" % (digest, CANON_SHA256))
+        raise SystemExit(2)
+
+
 
 MIN_RUN = 140
 MAX_THICK = 12
@@ -89,4 +113,5 @@ def main(argv):
 
 
 if __name__ == '__main__':
+    _self_check()
     sys.exit(main(sys.argv[1:]))
