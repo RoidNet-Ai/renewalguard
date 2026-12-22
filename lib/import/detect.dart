@@ -20,6 +20,7 @@ library;
 
 import 'merchant.dart';
 import 'statement.dart';
+import 'package:clock/clock.dart';
 
 /// How much a charge may drift and still be the same amount.
 const double kAmountTolerancePercent = 2;
@@ -144,7 +145,7 @@ List<DetectedSeries> detectSeries(
   String titleField = 'title',
   DateTime? today,
 }) {
-  final now = today ?? DateTime.now();
+  final now = today ?? clock.now();
   final byMerchant = <String, List<StatementCharge>>{};
   for (final charge in charges) {
     final key = merchantKey(charge.description);

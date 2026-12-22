@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -191,7 +192,7 @@ class _ImportPageState extends State<ImportPage> {
       return;
     }
     setState(() => _busy = true);
-    final now = DateTime.now();
+    final now = clock.now();
     var added = 0;
     for (var i = 0; i < chosen.length; i++) {
       final series = chosen[i];
