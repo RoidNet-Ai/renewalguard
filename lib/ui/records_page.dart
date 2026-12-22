@@ -7,6 +7,7 @@ import '../data/store.dart';
 import '../report/export.dart';
 import 'paywall.dart';
 import 'record_editor.dart';
+import 'import_page.dart';
 import 'record_view.dart';
 import 'widgets.dart';
 
@@ -136,6 +137,8 @@ class _RecordsPageState extends State<RecordsPage> {
                         ),
                     ],
                   ),
+                const SizedBox(height: 14),
+                const _ImportCard(),
                 const SizedBox(height: 14),
                 if (hasMoney && filtered.isNotEmpty)
                   SectionCard(
@@ -299,6 +302,53 @@ class _FilterChip extends StatelessWidget {
               color: selected ? Colors.white : p.ink,
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The way in to reading a statement.
+///
+/// A list someone types themselves only holds the subscriptions they remember,
+/// and the ones they forgot are the reason the list is worth having. This sits
+/// on the screen where they look at that list, because a feature nobody finds
+/// finds nothing.
+class _ImportCard extends StatelessWidget {
+  const _ImportCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final s = c.strings;
+    final theme = Theme.of(context);
+    final p = Palette.of(c.spec, theme.brightness);
+    return SectionCard(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      child: InkWell(
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const ImportPage()),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.receipt_long_outlined, size: 22, color: p.primary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.t('importEntryTitle'), style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 2),
+                  Text(
+                    s.t('importEntryBody'),
+                    style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(Icons.chevron_right, size: 20, color: p.inkSoft),
+          ],
         ),
       ),
     );
