@@ -15,3 +15,4 @@ ios/Flutter/flutter_export_environment.sh
 .idea/
 .DS_Store
 tool/shots/
+store/screenshots/tools/out/
