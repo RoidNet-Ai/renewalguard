@@ -53,14 +53,79 @@ number the app's `set_config` declares for that store and language.
 A renderer must also refuse rather than skip: an optional block that is empty is optional, and a
 block that is missing from the config is a configuration error, not an empty set.
 
+## 4. A pinned day is only pinned if the capture runs the pin
+
+seatingplan had a date seam before 22 December and it was inert. The seam took the real day unless
+`CAPTURE_MODE` was defined, and nothing in the repo documented that define, so every plain capture
+run drew the real day and nothing said so. Three of its goldens moved the moment the day was pinned,
+which is how long they had been pictures of the day the test ran rather than of the app.
+
+A seam that only fires under an undocumented define is not a seam, it is a switch nobody knew to
+flip. Two things follow, and both are cheap:
+
+- the pin must be settable from a test with no define and no environment variable, and the shot test
+  must set it. seatingplan's is `Clock.debugPinNow`, set in the shot test; lessonplanner's is
+  `package:clock` with `withClock`, which never needs an exemption because the direct read is gone.
+- the day a shot is pinned to is a human choice, written next to the capture pass where the
+  documented size already lives. It is not a value the test computes, because a value the test
+  computes moves with the day it runs.
+
+The screen most exposed to a drifting date is usually the one nothing photographs. examcountdown's
+dial printed a countdown from the real day and had no capture at all, so no per-frame check could
+have seen it. That is why the fleet gate for this class - `clock_seam.py` in roidnet-workflows, wired
+into flutter-check - reads `lib/` for a direct `DateTime.now` instead of comparing goldens: a screen
+with no picture has nothing to compare and everything to drift.
+
+## 5. A frame is only as current as the capture it was cut from
+
+Re-render before signing a set off, and compare at the canvas the set already ships at. A capture
+that comes back byte-identical does not mean the frames do: ibsdiary's seam pinned the clock and the
+captures reproduced exactly, and four frames still read 21 Dec, 20 Dec, 19 Dec while the capture
+behind them read 22 Dec, 21 Dec, 20 Dec. They had been cut from an earlier day's capture and never
+re-rendered, so the store art carried a date the app no longer produces, in both languages.
+
+A set may ship at an older canvas the store still accepts - 1290x2796 and 1080x1920 here - and the
+renderer's default moving to a newer size is not a reason to re-render. When the canvas is older
+than the renderer's default, render at the shipping canvas for the comparison: the layout is
+proportional, so the profile for that size is the same composition scaled. A comparison against a
+frame at the wrong size says nothing about the frame that ships.
+
+## 6. No dimension pinned to a device that can differ
+
+The canvas numbers were the first case: a frame layout keyed to one phone's pixel size draws the
+wrong composition on another, so every offset is measured on this app's own capture and written down
+with the head it was solved on. The capture pass is the same rule and it bites harder, because a
+capture that photographs the wrong screen still produces real pixels.
+
+movingday and emergencybinder both placed their navigation taps at a hardcoded 390x844 - the size of
+the Apple pass. The Play pass shoots at 360x640, so the tap landed below the app, hit nothing, and
+five of the nine Play captures came back byte-identical to the home screen. Nothing failed: the
+captures were real, the frames were real, and two of the five carried captions describing a screen
+the picture did not show. The defect was found by reading a caption against its frame.
+
+So: every coordinate a harness uses to reach a screen is read from the view it is shooting, never
+from the device the file was first written for. `tester.view.physicalSize / devicePixelRatio` is the
+size that pass actually has.
+
+The general form, which is the whole lesson of this pass: a capture pipeline that silently
+photographs the wrong screen passes every check that only asks whether the pixels are real. A set of
+screenshots is a set of different screens, so two frames that show the same screen are a caption
+with a lie on it - `check_frames.py` reports them as pairs (audit, not yet failing). It compares the
+screen box rather than the file, because the captions differ while the screen underneath does not;
+a byte hash of the whole frame does not catch this case at all.
+
 ## What is checked by a script and what is not
 
-Scriptable: rule 2 (the documented size is a number in the config), rule 3 (declared count vs files
-present), the banner and misfiled-graphic checks in `check_frames.py`, and the card-edge strip in
-`card_fill.py`.
+Scriptable: rule 6's duplicate-screen audit (`near_duplicates` in `check_frames.py`), rule 2 (the documented size is a number in the config), rule 3 (declared count vs files
+present), the banner and misfiled-graphic checks in `check_frames.py`, the card-edge strip in
+`card_fill.py`, and the source half of rule 4: a repo with a golden at all and a direct
+`DateTime.now` under `lib/` (`clock_seam.py` in roidnet-workflows, which fails the migrated repos and
+warns on the rest until they are migrated).
 
-Not scriptable: rule 1. It is the reason every set is looked at frame by frame, in both languages,
-before it is called done.
+Not scriptable: rule 1, and the other half of rule 4 - whether a seam that exists is a seam that
+fires. Nothing in the source tells a live seam from an inert one; the repo's own shot test is what
+proves it. Rule 1 is the reason every set is looked at frame by frame, in both languages, before it
+is called done.
 
 ## Open question, not a fact: does a large-display upload fill the medium slot?
 
