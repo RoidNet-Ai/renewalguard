@@ -61,6 +61,40 @@ def capture_path(name, lang):
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
+def _ink_rows(im):
+    """Per-row ink: pixels that are not the app's own surface colour."""
+    g = im.convert("L")
+    w, h = g.size
+    px = g.load()
+    out = []
+    for y in range(h):
+        n = 0
+        for x in range(0, w, 4):
+            if px[x, y] < 200:
+                n += 1
+        out.append(n)
+    return out
+
+
+def _require_gap(im, top, bottom):
+    """Refuse a crop whose cut falls inside a line of text.
+
+    Exact, not a threshold: the row just outside the cut and the row at the cut
+    must not both carry ink. The capture's own edge is not a cut, so only an
+    interior cut is tested.
+    """
+    ink = _ink_rows(im)
+    h = len(ink)
+    for cut, outside, inside, name in ((top, top - 1, top, "top"),
+                                       (bottom, bottom, bottom - 1, "bottom")):
+        if cut <= 0 or cut >= h:
+            continue
+        if ink[outside] > 0 and ink[inside] > 0:
+            raise SystemExit(
+                "crop %s at row %d cuts through a line: rows %d and %d both carry ink"
+                % (name, cut, outside, inside))
+
+
 def frame(shot_cfg, lang, out, profile="apple"):
     capture, offset, cap_en, cap_ar = shot_cfg[:4]
     bottom = shot_cfg[4] if len(shot_cfg) > 4 else None
@@ -94,6 +128,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
         cropped = os.path.join(tempfile.gettempdir(),
                                "crop_%s_%s_%d_%s.png" % (capture, lang, offset or 0, bottom))
         im = Image.open(src)
+        # The cut has to land in a gap, and this is the only place where both the
+        # capture and the cut are in hand. A row of ink just above the cut and a
+        # row of ink at the cut is a line cut in half, and no pixel check on the
+        # finished frame can see it.
+        _require_gap(im, offset or 0, bottom or im.height)
         im.crop((0, offset or 0, im.width, bottom or im.height)).save(cropped)
         src = cropped
     # The card is exactly as tall as the screen it shows. Left to the canvas

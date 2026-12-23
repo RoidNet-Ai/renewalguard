@@ -74,7 +74,23 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     cap = H - phone_top + int(30 * W / 1290)
     # Card height: the build fills this in from a measurement pass. Left as the
     # frame-bottom cap here so the HTML renders sensibly on its own.
-    phone_h = cap if phone_h is None else min(max(int(phone_h), pr["floor"]), cap)
+    # A requested height is the height of the crop the card holds, so it is used
+    # as given. The floor and the cap are what this canvas has room for, and
+    # neither may override the crop: the floor left blank paper under the Apple
+    # cards, and the cap clipped the bottom fifth off every Play frame in the
+    # fleet - real pixels of a screen nobody could see all of. A card that does
+    # not fit is a composition error, so it is refused here and the profile's
+    # phone width is what has to change.
+    if phone_h is None:
+        phone_h = cap
+    else:
+        phone_h = int(phone_h)
+        if phone_h > cap:
+            raise SystemExit(
+                "card height: the crop needs %d px, this canvas has %d at this "
+                "caption - narrow the profile's phone_w to %d px"
+                % (phone_h, cap, int(pr["phone_w"] * cap / phone_h)))
+
     k = W / 1290.0
     return f"""<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head>
 <meta charset="utf-8"><style>{fonts_css(rtl)}
