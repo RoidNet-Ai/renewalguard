@@ -2,7 +2,7 @@
     <!-- No location permission is requested in this version: every trip is
          logged by hand, so the app never asks for background location. -->
     <application
-        android:label="Renewal Guard: Subscriptions"
+        android:label="@string/app_name"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
