@@ -1,3 +1,8 @@
+# Copied from RoidNet-Ai/coparenting, store/screenshots/tools/check_frames.py,
+# on 2026-12-24. That copy carries the exact-ribbon banner rule (rgb(244,67,54),
+# not a red-on-white ratio, which read a brand's own red as the store's ribbon)
+# and the STALLED/SUSPECT split. Change it there first, then copy it again -
+# this header is here so the next drift is visible rather than silent.
 #!/usr/bin/env python3
 """Refuse a rendered set that carries the framework's debug banner, and refuse a
 feature-graphic folder that holds anything but the 1024x500 feature graphic.
@@ -254,8 +259,32 @@ def _signature(path):
     return np.asarray(small).astype(int), (w, h)
 
 
+def _md5(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def near_duplicates(files):
-    """Pairs of frames in one directory that are the same picture twice."""
+    """Pairs of frames in one directory that are the same picture twice.
+
+    Two grades, because they mean different things and only one of them can be
+    argued away:
+
+      STALLED  the files are byte-identical. The harness did not move between
+               the two shots - a drag that hit nothing, a tap placed off-screen,
+               a scroll that was already at the end. Five Play captures in this
+               fleet came back as the home screen exactly this way, and the
+               captions made them look like five screens. There is no reading
+               under which the same bytes are two screens, so STALLED always
+               fails and cannot be exempted.
+      SUSPECT  same size, at most NEAR_DUP_SHARE of the screen differs. That can
+               be two screens that really are alike, so it is reported and it
+               fails the run unless the set is exempted by name.
+    """
     by_dir = {}
     for f in files:
         by_dir.setdefault(os.path.dirname(os.path.abspath(f)), []).append(f)
@@ -264,18 +293,22 @@ def near_duplicates(files):
         if len(names) < 2:
             continue
         sigs = {}
+        md5s = {}
         for n in sorted(names):
             sig = _signature(n)
             if sig is not None:
                 sigs[n] = sig
+                md5s[n] = _md5(n)
         for i, a in enumerate(sorted(sigs)):
             for b in sorted(sigs)[i + 1:]:
                 (A, sa), (B, sb) = sigs[a], sigs[b]
                 if sa != sb or A.shape != B.shape:
                     continue  # a different size is a different capture
                 share = float((np.abs(A - B).sum(axis=2) > SIG_PIXEL).mean() * 100)
-                if share <= NEAR_DUP_SHARE:
-                    out.append((a, b, share))
+                if md5s.get(a) == md5s.get(b):
+                    out.append((a, b, share, 'STALLED'))
+                elif share <= NEAR_DUP_SHARE:
+                    out.append((a, b, share, 'SUSPECT'))
     return out
 
 
@@ -310,15 +343,25 @@ def main(argv):
         print('BANNER %s (%s)' % (f, why))
     for f, why in misfits:
         print('SIZE %s (%s)' % (f, why))
-    for a, b, share in dups:
-        print('DUP %s and %s are the same picture twice (%.2f%% of the screen area differs)'
-              % (a, b, share))
+    stalled = [d for d in dups if d[3] == 'STALLED']
+    for a, b, share, grade in dups:
+        if grade == 'STALLED':
+            print('STALLED %s and %s are the same bytes: the harness did not move between '
+                  'the two shots, so one of them is not the screen its caption names'
+                  % (a, b))
+        else:
+            print('SUSPECT %s and %s are the same picture twice (%.2f%% of the screen area '
+                  'differs)' % (a, b, share))
     print('store-frame check: %d files, %d carrying the banner, %d misfiled in graphics/, '
           '%d set(s) not matching the frame count their config declares, '
-          '%d pair(s) showing one screen twice%s'
+          '%d pair(s) showing one screen twice (%d stalled, %d suspect)%s'
           % (len(files), len(bad), len(misfits), len(counts), len(dups),
-             '' if NEAR_DUP_BLOCKING else ' (audit: reported, not failing the run)'))
-    return 1 if (bad or misfits or counts or (dups and NEAR_DUP_BLOCKING)) else 0
+             len(stalled), len(dups) - len(stalled),
+             '' if NEAR_DUP_BLOCKING else ' (audit: suspect pairs reported, not failing the run)'))
+    # A stalled pair is a harness that did not move: it fails whatever the
+    # audit flag says, because the same bytes cannot be two screens.
+    return 1 if (bad or misfits or counts or stalled
+                 or (dups and NEAR_DUP_BLOCKING)) else 0
 
 
 if __name__ == '__main__':
