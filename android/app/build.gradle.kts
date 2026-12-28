@@ -114,6 +114,12 @@ android {
             } else {
                 signingConfigs.getByName("debug")
             }
+            // R8 runs on release builds and keeps a class without keeping its
+            // constructor. WorkManager, which google_mobile_ads pulls in, builds its
+            // Room database by reflection on WorkDatabase_Impl's no-arg constructor,
+            // so without this file the app dies during provider startup before any
+            // Dart code runs. The rule itself is in proguard-rules.pro.
+            proguardFile("proguard-rules.pro")
         }
     }
 }

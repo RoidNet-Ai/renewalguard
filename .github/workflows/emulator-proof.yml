@@ -1,0 +1,24 @@
+# Build a release APK and prove on an emulator that it opens and stays up.
+#
+# The launch crash this exists for happens inside androidx.startup, before any
+# Dart runs, so the app cannot report it and a green test suite says nothing
+# about it. The check itself lives in the shared workflow, not here: a copy in an
+# app is as old as the app the day after it was written.
+name: emulator proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_level:
+        description: 'Android API level for the emulator'
+        required: true
+        default: '33'
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-emulator-proof.yml@main
+    with:
+      api_level: ${{ inputs.api_level }}
