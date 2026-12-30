@@ -17,6 +17,13 @@ class IapConfig {
   static const String entitlementId = 'pro';
   static const String defaultOfferingId = 'default';
 
+  /// The offering behind the one-time discount the paywall shows after it is
+  /// closed the first time. It holds the same product at a lower price; when
+  /// the store has no such offering the paywall closes instead of inventing
+  /// one, because a discount that is not in the store is a lie with a price on
+  /// it.
+  static const String discountOfferingId = 'discount';
+
   /// Fleet naming: `pro_<period>` on Google Play, and the same id behind the
   /// bundle prefix on the App Store. Billing matches either shape.
   static const String lifetime = 'pro_lifetime';
@@ -28,7 +35,8 @@ class IapConfig {
   static String get revenueCatApiKeyAndroid => _androidDefine.trim();
   static String get revenueCatApiKeyIos => _iosDefine.trim();
 
-  static String get revenueCatApiKey => defaultTargetPlatform == TargetPlatform.iOS
+  static String get revenueCatApiKey =>
+      defaultTargetPlatform == TargetPlatform.iOS
       ? revenueCatApiKeyIos
       : revenueCatApiKeyAndroid;
 }

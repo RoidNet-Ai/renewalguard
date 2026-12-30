@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/ads/ad_slots.dart';
 import '../core/ads/banner_ad_bar.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
@@ -53,23 +56,26 @@ class _RecordsPageState extends State<RecordsPage> {
     final committed = commitField.isEmpty
         ? total
         : filtered
-            .where((r) => r[commitField] == true)
-            .fold<num>(0, (sum, r) => sum + c.amountOf(r));
+              .where((r) => r[commitField] == true)
+              .fold<num>(0, (sum, r) => sum + c.amountOf(r));
     final pending = total - committed;
     final hasMoney = c.spec.record.amountField.isNotEmpty;
 
     Future<void> export({required bool pdf}) async {
       setState(() => _busy = true);
       try {
-        final file = pdf ? await buildPdfReport(c, filtered) : await buildCsvReport(c, filtered);
+        final file = pdf
+            ? await buildPdfReport(c, filtered)
+            : await buildCsvReport(c, filtered);
         if (file == null) {
           if (!context.mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(s.t('exportFailed'))),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(s.t('exportFailed'))));
           return;
         }
         await shareFile(file, subject: c.spec.name(c.arabic));
+        // An export is a finished piece of work: the natural break for an ad.
+        unawaited(Ads.atBreak());
       } finally {
         if (mounted) setState(() => _busy = false);
       }
@@ -81,7 +87,7 @@ class _RecordsPageState extends State<RecordsPage> {
         onPressed: () async {
           final navigator = Navigator.of(context);
           if (c.atFreeLimit) {
-            await showPaywall(context);
+            await showPaywall(context, atLimit: true);
             return;
           }
           await navigator.push(
@@ -91,172 +97,201 @@ class _RecordsPageState extends State<RecordsPage> {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      body: fabSafeBody(Column(
-        children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-              children: [
-                PageHeader(
-                  kicker: s.t('yourRecords'),
-                  title: s.t('tabRecords'),
-                  // The count is the list's count, so it counts what the
-                  // list shows. It used to count every record and then sit
-                  // beside a filter that showed fewer, and the total card
-                  // carried a second pill with the filtered number: two
-                  // counts on one screen, one of them wrong.
-                  trailing: Pill(
-                    text: s.tn('recordsCount', filtered.length),
-                    tone: PillTone.quiet,
+      body: fabSafeBody(
+        Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+                children: [
+                  PageHeader(
+                    kicker: s.t('yourRecords'),
+                    title: s.t('tabRecords'),
+                    // The count is the list's count, so it counts what the
+                    // list shows. It used to count every record and then sit
+                    // beside a filter that showed fewer, and the total card
+                    // carried a second pill with the filtered number: two
+                    // counts on one screen, one of them wrong.
+                    trailing: Pill(
+                      text: s.tn('recordsCount', filtered.length),
+                      tone: PillTone.quiet,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                TextField(
-                  onChanged: (value) => setState(() => _query = value),
-                  decoration: InputDecoration(
-                    hintText: s.t('searchHint'),
-                    prefixIcon: const Icon(Icons.search),
+                  const SizedBox(height: 14),
+                  TextField(
+                    onChanged: (value) => setState(() => _query = value),
+                    decoration: InputDecoration(
+                      hintText: s.t('searchHint'),
+                      prefixIcon: const Icon(Icons.search),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                if (choiceField != null)
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      _FilterChip(
-                        label: s.t('filterAll'),
-                        selected: _filter == 'all',
-                        onTap: () => setState(() => _filter = 'all'),
-                      ),
-                      for (final option in choiceField.options)
-                        _FilterChip(
-                          label: option.label(c.arabic),
-                          selected: _filter == option.id,
-                          onTap: () => setState(() => _filter = option.id),
-                        ),
-                    ],
-                  ),
-                const SizedBox(height: 14),
-                const _ImportCard(),
-                const SizedBox(height: 14),
-                if (hasMoney && filtered.isNotEmpty)
-                  SectionCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  const SizedBox(height: 12),
+                  if (choiceField != null)
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
-                        // No count pill here. The header already carries the
-                        // number of records on the screen, and this card is
-                        // the money: the same count twice, one screen apart,
-                        // read as two different figures because they sat in
-                        // two different shapes.
-                        Figure(
-                          value: formatAmount(committed, c.currency,
-                              arabic: c.arabic),
-                          label: s.t('total'),
+                        _FilterChip(
+                          label: s.t('filterAll'),
+                          selected: _filter == 'all',
+                          onTap: () => setState(() => _filter = 'all'),
                         ),
-                        if (pending != 0) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            s.t('pendingMoney', {
-                              'amount': formatAmount(pending, c.currency,
-                                  arabic: c.arabic),
-                            }),
-                            style: theme.textTheme.bodySmall
-                                ?.copyWith(color: p.accent),
+                        for (final option in choiceField.options)
+                          _FilterChip(
+                            label: option.label(c.arabic),
+                            selected: _filter == option.id,
+                            onTap: () => setState(() => _filter = option.id),
                           ),
-                        ],
                       ],
                     ),
-                  ),
-                // No summary card when the app keeps no money: the header
-                // pill is already the count, and a card whose whole content is
-                // that count printed it a second time.
-                const SizedBox(height: 14),
-                if (filtered.isEmpty)
-                  SectionCard(
-                    child: EmptyState(
-                      title: all.isEmpty ? s.t('noRecordsTitle') : s.t('searchEmpty'),
-                      body: all.isEmpty
-                          ? s.t('noRecordsBody')
-                          : s.t('searchEmptyBody'),
-                      icon: all.isEmpty ? Icons.inbox_outlined : Icons.search_off,
-                    ),
-                  )
-                else
-                  SectionCard(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    child: Column(
-                      children: [
-                        for (final record in filtered)
-                          RecordTile(
-                            record: record,
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => RecordEditorPage(record: record),
+                  const SizedBox(height: 14),
+                  const _ImportCard(),
+                  const SizedBox(height: 14),
+                  if (hasMoney && filtered.isNotEmpty)
+                    SectionCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // No count pill here. The header already carries the
+                          // number of records on the screen, and this card is
+                          // the money: the same count twice, one screen apart,
+                          // read as two different figures because they sat in
+                          // two different shapes.
+                          Figure(
+                            value: formatAmount(
+                              committed,
+                              c.currency,
+                              arabic: c.arabic,
+                            ),
+                            label: s.t('total'),
+                          ),
+                          if (pending != 0) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              s.t('pendingMoney', {
+                                'amount': formatAmount(
+                                  pending,
+                                  c.currency,
+                                  arabic: c.arabic,
+                                ),
+                              }),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: p.accent,
                               ),
                             ),
-                          ),
-                      ],
-                    ),
-                  ),
-                const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: false),
-                        icon: const Icon(Icons.table_chart_outlined, size: 20),
-                        label: Text(s.t('exportCsv')),
+                          ],
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _busy ? null : () => export(pdf: true),
-                        icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
-                        label: Text(s.t('exportPdf')),
+                  // No summary card when the app keeps no money: the header
+                  // pill is already the count, and a card whose whole content is
+                  // that count printed it a second time.
+                  const SizedBox(height: 14),
+                  if (filtered.isEmpty)
+                    SectionCard(
+                      child: EmptyState(
+                        title: all.isEmpty
+                            ? s.t('noRecordsTitle')
+                            : s.t('searchEmpty'),
+                        body: all.isEmpty
+                            ? s.t('noRecordsBody')
+                            : s.t('searchEmptyBody'),
+                        icon: all.isEmpty
+                            ? Icons.inbox_outlined
+                            : Icons.search_off,
+                      ),
+                    )
+                  else
+                    SectionCard(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 4,
+                      ),
+                      child: Column(
+                        children: [
+                          for (final record in filtered)
+                            RecordTile(
+                              record: record,
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) =>
+                                      RecordEditorPage(record: record),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  // A native ad sits in the list where a record would, labelled as an ad
+                  // in the app's own words: Pro removes it with the rest.
+                  NativeAdCard(label: s.t('adLabel')),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _busy ? null : () => export(pdf: false),
+                          icon: const Icon(
+                            Icons.table_chart_outlined,
+                            size: 20,
+                          ),
+                          label: Text(s.t('exportCsv')),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _busy ? null : () => export(pdf: true),
+                          icon: const Icon(
+                            Icons.picture_as_pdf_outlined,
+                            size: 20,
+                          ),
+                          label: Text(s.t('exportPdf')),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (hasMoney && c.records.isNotEmpty) ...[
+                    const SizedBox(height: 18),
+                    SectionCard(
+                      title: s.t('byGroup'),
+                      child: Column(
+                        children: [
+                          for (final entry in c.groupTotals().entries)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      _groupLabel(c, entry.key),
+                                      style: theme.textTheme.bodyLarge,
+                                    ),
+                                  ),
+                                  Text(
+                                    formatAmount(
+                                      entry.value,
+                                      c.currency,
+                                      arabic: c.arabic,
+                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(color: p.primary),
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                   ],
-                ),
-                if (hasMoney && c.records.isNotEmpty) ...[
-                  const SizedBox(height: 18),
-                  SectionCard(
-                    title: s.t('byGroup'),
-                    child: Column(
-                      children: [
-                        for (final entry in c.groupTotals().entries)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 6),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    _groupLabel(c, entry.key),
-                                    style: theme.textTheme.bodyLarge,
-                                  ),
-                                ),
-                                Text(
-                                  formatAmount(entry.value, c.currency, arabic: c.arabic),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: p.primary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
                 ],
-              ],
+              ),
             ),
-          ),
-          const BannerAdBar(),
-        ],
+            const BannerAdBar(),
+          ],
+        ),
       ),
-    ));
+    );
   }
 }
 
@@ -326,9 +361,8 @@ class _ImportCard extends StatelessWidget {
     return SectionCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: InkWell(
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const ImportPage()),
-        ),
+        onTap: () => Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => const ImportPage())),
         child: Row(
           children: [
             Icon(Icons.receipt_long_outlined, size: 22, color: p.primary),
@@ -337,11 +371,16 @@ class _ImportCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.t('importEntryTitle'), style: theme.textTheme.titleMedium),
+                  Text(
+                    s.t('importEntryTitle'),
+                    style: theme.textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     s.t('importEntryBody'),
-                    style: theme.textTheme.bodySmall?.copyWith(color: p.inkSoft),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: p.inkSoft,
+                    ),
                   ),
                 ],
               ),

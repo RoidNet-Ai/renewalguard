@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/ads/ad_slots.dart';
+import 'core/back_guard.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
 import 'ui/extra_page.dart';
@@ -59,6 +61,9 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final resumed = state == AppLifecycleState.resumed;
     if (resumed != _resumed) setState(() => _resumed = resumed);
+    // Coming back from the background is the one moment the app open ad is
+    // allowed: the first frame of a cold start is the person's own screen.
+    if (resumed) unawaited(Ads.onResume());
   }
 
   @override
@@ -77,8 +82,16 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
             child: MaterialApp(
               title: controller.spec.nameEn,
               debugShowCheckedModeBanner: false,
-              theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
-              darkTheme: AppTheme.build(controller.spec, Brightness.dark, arabic: arabic),
+              theme: AppTheme.build(
+                controller.spec,
+                Brightness.light,
+                arabic: arabic,
+              ),
+              darkTheme: AppTheme.build(
+                controller.spec,
+                Brightness.dark,
+                arabic: arabic,
+              ),
               locale: chosen,
               supportedLocales: const [Locale('en'), Locale('ar')],
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -140,7 +153,9 @@ class _RootShellState extends State<RootShell> {
   static IconData _icon(String id, String signatureIcon, bool selected) {
     switch (id) {
       case 'home':
-        return selected ? Icons.space_dashboard : Icons.space_dashboard_outlined;
+        return selected
+            ? Icons.space_dashboard
+            : Icons.space_dashboard_outlined;
       case 'records':
         return selected ? Icons.list_alt : Icons.list_alt_outlined;
       case 'library':
@@ -160,13 +175,17 @@ class _RootShellState extends State<RootShell> {
           case 'chart':
             return selected ? Icons.show_chart : Icons.show_chart_outlined;
           case 'calendar':
-            return selected ? Icons.calendar_month : Icons.calendar_month_outlined;
+            return selected
+                ? Icons.calendar_month
+                : Icons.calendar_month_outlined;
           case 'map':
             return selected ? Icons.map : Icons.map_outlined;
           case 'sheet':
             return selected ? Icons.description : Icons.description_outlined;
           case 'envelope':
-            return selected ? Icons.account_balance_wallet : Icons.account_balance_wallet_outlined;
+            return selected
+                ? Icons.account_balance_wallet
+                : Icons.account_balance_wallet_outlined;
           case 'wall':
             return selected ? Icons.view_module : Icons.view_module_outlined;
           case 'pipeline':
@@ -204,33 +223,41 @@ class _RootShellState extends State<RootShell> {
         ? const ['signature', 'records', 'library', 'tools', 'settings']
         : c.spec.nav;
     if (_index >= nav.length) _index = 0;
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            Expanded(
-              child: IndexedStack(
-                index: _index,
-                children: [
-                  for (final id in nav) _pages[id] ?? _pages[nav.first] ?? const SizedBox.shrink(),
-                ],
+    return BackGuard(
+      atHome: _index == 0,
+      onLeaveTab: () => setState(() => _index = 0),
+      hint: s.t('backExitHint'),
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: [
+                    for (final id in nav)
+                      _pages[id] ??
+                          _pages[nav.first] ??
+                          const SizedBox.shrink(),
+                  ],
+                ),
               ),
-            ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: (i) => setState(() => _index = i),
+          destinations: [
+            for (final id in nav)
+              NavigationDestination(
+                icon: Icon(_icon(id, c.spec.signatureIcon, false)),
+                selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
+                label: _label(id, s),
+              ),
           ],
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: [
-          for (final id in nav)
-            NavigationDestination(
-              icon: Icon(_icon(id, c.spec.signatureIcon, false)),
-              selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
-              label: _label(id, s),
-            ),
-        ],
       ),
     );
   }

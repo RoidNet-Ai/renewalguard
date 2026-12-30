@@ -32,7 +32,9 @@ class Billing {
       return;
     }
     try {
-      await Purchases.configure(PurchasesConfiguration(IapConfig.revenueCatApiKey));
+      await Purchases.configure(
+        PurchasesConfiguration(IapConfig.revenueCatApiKey),
+      );
       final info = await Purchases.getCustomerInfo();
       await _apply(info, prefs);
       debugPrint('Billing: ready pro=${isPro.value}');
@@ -43,7 +45,8 @@ class Billing {
   }
 
   static Future<void> _apply(CustomerInfo info, SharedPreferences prefs) async {
-    final active = info.entitlements.all[IapConfig.entitlementId]?.isActive ?? false;
+    final active =
+        info.entitlements.all[IapConfig.entitlementId]?.isActive ?? false;
     isPro.value = active;
     await prefs.setBool(_cacheKey, active);
   }
@@ -60,7 +63,8 @@ class Billing {
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
-      final offering = offerings.getOffering(IapConfig.defaultOfferingId) ??
+      final offering =
+          offerings.getOffering(IapConfig.defaultOfferingId) ??
           offerings.current;
       final available = offering?.availablePackages ?? const <Package>[];
       Package? match(String id) {
@@ -79,6 +83,24 @@ class Billing {
         for (final id in IapConfig.productIds)
           if (match(id) != null) match(id)!,
       ];
+    } catch (e) {
+      lastError = '$e';
+      return const [];
+    }
+  }
+
+  /// The discount packages the first close of the paywall shows. Empty when
+  /// billing is unconfigured or the store has no discount offering.
+  @visibleForTesting
+  static List<Package>? debugDiscountPackages;
+
+  static Future<List<Package>> discountPackages() async {
+    if (debugDiscountPackages != null) return debugDiscountPackages!;
+    if (!configured) return const [];
+    try {
+      final offerings = await Purchases.getOfferings();
+      final offering = offerings.getOffering(IapConfig.discountOfferingId);
+      return offering?.availablePackages ?? const <Package>[];
     } catch (e) {
       lastError = '$e';
       return const [];
