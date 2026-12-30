@@ -94,13 +94,28 @@ class Billing {
   @visibleForTesting
   static List<Package>? debugDiscountPackages;
 
+  /// A package whose store product is [id], in either of the two shapes the
+  /// stores use: the bare id, or the id behind a bundle prefix.
+  static bool _matches(Package p, String id) {
+    final storeId = p.storeProduct.identifier;
+    return storeId == id || storeId.startsWith('$id:') || storeId.endsWith('.$id');
+  }
+
   static Future<List<Package>> discountPackages() async {
     if (debugDiscountPackages != null) return debugDiscountPackages!;
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
       final offering = offerings.getOffering(IapConfig.discountOfferingId);
-      return offering?.availablePackages ?? const <Package>[];
+      final available = offering?.availablePackages ?? const <Package>[];
+      // The welcome offering holds the discount product and nothing else, but
+      // the app asks for the discount by id anyway: an offering edited in the
+      // dashboard must not be able to put the base price on a sheet that says
+      // "one-time offer".
+      return [
+        for (final p in available)
+          if (_matches(p, IapConfig.lifetimeDiscount)) p,
+      ];
     } catch (e) {
       lastError = '$e';
       return const [];
