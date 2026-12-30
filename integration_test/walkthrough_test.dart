@@ -16,12 +16,23 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:renewalguard/main.dart' as app;
 
+
+/// Pump a fixed number of frames instead of waiting for every animation to
+/// stop. A screen that shows a spinner while it waits for the store never
+/// settles, and pumpAndSettle would hang the whole walk on it; a walkthrough
+/// must record what is on screen, not wait for a store that is not there.
+Future<void> settle(WidgetTester tester, [int frames = 6]) async {
+  for (var i = 0; i < frames; i++) {
+    await tester.pump(const Duration(milliseconds: 200));
+  }
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final log = <String>[];
 
   Future<void> shot(WidgetTester tester, String name) async {
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    await settle(tester);
     await binding.takeScreenshot(name);
     log.add('shot $name');
   }
@@ -33,10 +44,10 @@ void main() {
 
   testWidgets('walkthrough', (tester) async {
     await app.main();
-    await tester.pumpAndSettle(const Duration(seconds: 3));
+    await settle(tester, 15);
     // Android needs the surface as an image before a screenshot can be taken.
     await binding.convertFlutterSurfaceToImage();
-    await tester.pumpAndSettle();
+    await settle(tester);
 
     await shot(tester, '01_launch');
 
@@ -46,7 +57,7 @@ void main() {
       final next = find.byType(FilledButton);
       if (next.evaluate().isEmpty) break;
       await tester.tap(next.last);
-      await tester.pumpAndSettle(const Duration(milliseconds: 600));
+      await settle(tester);
       await shot(tester, '02_onboarding_${i + 1}');
     }
     await shot(tester, '03_home');
@@ -59,11 +70,11 @@ void main() {
       await note('nav has $count destinations');
       for (var i = 1; i < count; i++) {
         bar.onDestinationSelected!(i);
-        await tester.pumpAndSettle(const Duration(milliseconds: 600));
+        await settle(tester);
         await shot(tester, '04_tab_$i');
       }
       bar.onDestinationSelected!(0);
-      await tester.pumpAndSettle(const Duration(milliseconds: 600));
+      await settle(tester);
     } else {
       await note('no bottom navigation found');
     }
@@ -72,21 +83,21 @@ void main() {
     final fab = find.byType(FloatingActionButton);
     if (fab.evaluate().isNotEmpty) {
       await tester.tap(fab.first);
-      await tester.pumpAndSettle(const Duration(seconds: 1));
+      await settle(tester, 8);
       await shot(tester, '05_editor');
 
       final fields = find.byType(TextField);
       await note('editor has ${fields.evaluate().length} text fields');
       if (fields.evaluate().isNotEmpty) {
         await tester.enterText(fields.first, 'Test entry');
-        await tester.pumpAndSettle();
+        await settle(tester);
         await shot(tester, '06_editor_filled');
       }
 
       final save = find.text('Save');
       if (save.evaluate().isNotEmpty) {
         await tester.tap(save.last);
-        await tester.pumpAndSettle(const Duration(seconds: 1));
+        await settle(tester, 8);
         await shot(tester, '07_after_save');
       } else {
         await note('no Save button on the editor');
@@ -97,25 +108,25 @@ void main() {
 
     // Back on the main screen: the first press must warn and stay.
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+    await settle(tester);
     await shot(tester, '08_first_back');
 
     // Settings, and the paywall from it.
     if (barFinder.evaluate().isNotEmpty) {
       final bar = tester.widget<NavigationBar>(barFinder);
       bar.onDestinationSelected!(bar.destinations.length - 1);
-      await tester.pumpAndSettle(const Duration(milliseconds: 600));
+      await settle(tester);
       await shot(tester, '09_settings');
 
       final unlock = find.textContaining('Unlock');
       if (unlock.evaluate().isNotEmpty) {
         await tester.tap(unlock.first);
-        await tester.pumpAndSettle(const Duration(seconds: 1));
+        await settle(tester, 8);
         await shot(tester, '10_paywall');
         final notNow = find.text('Not now');
         if (notNow.evaluate().isNotEmpty) {
           await tester.tap(notNow.last);
-          await tester.pumpAndSettle(const Duration(seconds: 1));
+          await settle(tester, 8);
           await shot(tester, '11_after_paywall');
         }
       } else {
