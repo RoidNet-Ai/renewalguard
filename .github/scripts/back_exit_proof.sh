@@ -29,6 +29,30 @@ adb install -r -g apk/app-release.apk || fail "the release APK did not install"
 echo "== launch"
 adb shell am start -W -n "$PKG/$ACT" >/dev/null || fail "the app did not start"
 sleep 6
+
+# A fresh install opens on the first-run steps, and back there is a step back
+# that never exits by design - which is why the first attempt at this proof
+# failed with the app still in front after two presses. The steps are walked to
+# the end first: three taps on the primary button at the bottom centre (Next,
+# Next, Start), sized from the device's own screen so the tap lands on the
+# button rather than at a guessed pixel.
+SIZE="$(adb shell wm size | tr -d '\r' | awk -F'[: x]+' '{print $(NF-1)" "$NF}')"
+W="$(echo "$SIZE" | cut -d' ' -f1)"
+H="$(echo "$SIZE" | cut -d' ' -f2)"
+X=$((W / 2))
+Y=$((H - 120))
+echo "walking the first-run steps: taps at $X,$Y on ${W}x${H}"
+for i in 1 2 3; do
+  adb shell input tap "$X" "$Y"
+  sleep 2
+done
+sleep 2
+f="$(focus)"
+echo "focus after the first-run steps: $f"
+case "$f" in
+  *"$PKG"*) ;;
+  *) fail "the app is not in front after the first-run steps" ;;
+esac
 f="$(focus)"
 echo "focus after launch: $f"
 case "$f" in
