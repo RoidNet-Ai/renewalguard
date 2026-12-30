@@ -39,8 +39,15 @@ sleep 6
 SIZE="$(adb shell wm size | tr -d '\r' | awk -F'[: x]+' '{print $(NF-1)" "$NF}')"
 W="$(echo "$SIZE" | cut -d' ' -f1)"
 H="$(echo "$SIZE" | cut -d' ' -f2)"
+DENSITY="$(adb shell wm density | tr -d '\r' | awk -F': *' '{print $NF}' | tr -dc '0-9')"
+[ -n "$DENSITY" ] || DENSITY=160
+# The primary button sits about 44dp above the bottom edge (20dp padding plus
+# half a 48dp button). On a 320x640 mdpi emulator a fixed pixel offset landed
+# in the page body instead of on the button, the steps never advanced, and the
+# next back press left the app - so the offset is computed in dp, not pixels.
+OFFSET=$((44 * DENSITY / 160))
 X=$((W / 2))
-Y=$((H - 120))
+Y=$((H - OFFSET))
 echo "walking the first-run steps: taps at $X,$Y on ${W}x${H}"
 for i in 1 2 3; do
   adb shell input tap "$X" "$Y"
