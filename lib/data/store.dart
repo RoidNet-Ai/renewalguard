@@ -42,9 +42,33 @@ const Map<String, String> currencySymbols = {
 };
 
 const List<String> currencyList = [
-  'USD', 'EUR', 'GBP', 'TRY', 'SAR', 'AED', 'QAR', 'KWD', 'BHD', 'OMR',
-  'JOD', 'EGP', 'IQD', 'SYP', 'LBP', 'LYD', 'TND', 'DZD', 'MAD', 'CAD',
-  'AUD', 'INR', 'PKR', 'MYR', 'IDR', 'NGN', 'ZAR',
+  'USD',
+  'EUR',
+  'GBP',
+  'TRY',
+  'SAR',
+  'AED',
+  'QAR',
+  'KWD',
+  'BHD',
+  'OMR',
+  'JOD',
+  'EGP',
+  'IQD',
+  'SYP',
+  'LBP',
+  'LYD',
+  'TND',
+  'DZD',
+  'MAD',
+  'CAD',
+  'AUD',
+  'INR',
+  'PKR',
+  'MYR',
+  'IDR',
+  'NGN',
+  'ZAR',
 ];
 
 String groupDigits(String digits) {
@@ -78,13 +102,33 @@ String formatAmount(num value, String currency, {bool arabic = false}) {
 }
 
 const List<String> _monthsEn = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 
 const List<String> _monthsAr = [
-  'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
+  'يناير',
+  'فبراير',
+  'مارس',
+  'أبريل',
+  'مايو',
+  'يونيو',
+  'يوليو',
+  'أغسطس',
+  'سبتمبر',
+  'أكتوبر',
+  'نوفمبر',
+  'ديسمبر',
 ];
 
 String formatDate(DateTime date, bool arabic) {
@@ -127,14 +171,17 @@ class AppController extends ChangeNotifier {
   final AppSpec spec;
   final ContentPack content;
   final SharedPreferences _prefs;
+
   /// Test-only: a controller built from a spec, a content pack and a prefs
   /// stub, without reading the app's assets. The app itself is always built by
   /// load(), which owns the first-run seeding; this exists so the store's rules
   /// can be tested against a state the test sets up itself rather than
   /// whichever example an app happens to ship.
-  AppController.forTest(AppSpec spec, ContentPack content, SharedPreferences prefs)
-      : this._(spec, content, prefs);
-
+  AppController.forTest(
+    AppSpec spec,
+    ContentPack content,
+    SharedPreferences prefs,
+  ) : this._(spec, content, prefs);
 
   late final L _stringsEn;
   late final L _stringsAr;
@@ -155,6 +202,7 @@ class AppController extends ChangeNotifier {
     await _persistRecords();
     notifyListeners();
   }
+
   Map<String, bool> taskState = {};
 
   /// The facts that belong to the child rather than to one entry: school,
@@ -179,7 +227,8 @@ class AppController extends ChangeNotifier {
       prefs,
     );
     controller.language = prefs.getString('language') ?? 'system';
-    controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
+    controller.currency =
+        prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
     // The seed speaks the same language the screen does: resolvedLanguage is
     // what every label on the page goes through, so a phone whose language the
@@ -196,18 +245,16 @@ class AppController extends ChangeNotifier {
         !(prefs.getBool('example_seeded') ?? false)) {
       controller.records = [
         for (var i = 0; i < example.length; i++)
-          {
-            ...example[i],
-            'id': 'example-${i + 1}',
-            'example': true,
-          },
+          {...example[i], 'id': 'example-${i + 1}', 'example': true},
       ];
       await prefs.setBool('example_seeded', true);
       await prefs.setBool('example_active', true);
       await controller._persistRecords();
     }
-    controller.exampleActive =
-        prefs.getBool('example_active') ?? false;
+    controller.exampleActive = prefs.getBool('example_active') ?? false;
+    // Records bought with a rewarded ad: an extra allowance on top of the free
+    // limit, earned by watching, never granted by a failed ad.
+    controller.adBonus = prefs.getInt('ad_bonus') ?? 0;
     controller.taskState = controller._decodeTasks(prefs.getString('tasks'));
     controller.profile = controller._decodeProfile(prefs.getString('profile'));
     return controller;
@@ -276,7 +323,9 @@ class AppController extends ChangeNotifier {
 
   String get resolvedLanguage {
     if (language == 'en' || language == 'ar') return language;
-    return ui.PlatformDispatcher.instance.locale.languageCode == 'ar' ? 'ar' : 'en';
+    return ui.PlatformDispatcher.instance.locale.languageCode == 'ar'
+        ? 'ar'
+        : 'en';
   }
 
   bool get arabic => resolvedLanguage == 'ar';
@@ -327,18 +376,24 @@ class AppController extends ChangeNotifier {
 
   num totalThisMonth() {
     final now = clock.now();
-    return records.where((r) {
-      final date = parseDate(r[spec.record.dateField]);
-      return date != null && date.year == now.year && date.month == now.month;
-    }).fold<num>(0, (sum, r) => sum + amountOf(r));
+    return records
+        .where((r) {
+          final date = parseDate(r[spec.record.dateField]);
+          return date != null &&
+              date.year == now.year &&
+              date.month == now.month;
+        })
+        .fold<num>(0, (sum, r) => sum + amountOf(r));
   }
 
   num totalThisYear() {
     final now = clock.now();
-    return records.where((r) {
-      final date = parseDate(r[spec.record.dateField]);
-      return date != null && date.year == now.year;
-    }).fold<num>(0, (sum, r) => sum + amountOf(r));
+    return records
+        .where((r) {
+          final date = parseDate(r[spec.record.dateField]);
+          return date != null && date.year == now.year;
+        })
+        .fold<num>(0, (sum, r) => sum + amountOf(r));
   }
 
   List<Map<String, dynamic>> upcoming({int days = 45}) {
@@ -393,7 +448,9 @@ class AppController extends ChangeNotifier {
 
   /// A real record made from the example: same values, a fresh id, no example
   /// mark. This is the only way out of the example, and it is explicit.
-  Future<Map<String, dynamic>> startFromExample(Map<String, dynamic> record) async {
+  Future<Map<String, dynamic>> startFromExample(
+    Map<String, dynamic> record,
+  ) async {
     final copy = Map<String, dynamic>.from(record)
       ..remove('example')
       ..['id'] = clock.now().microsecondsSinceEpoch.toString();
@@ -406,7 +463,9 @@ class AppController extends ChangeNotifier {
   Future<void> saveRecord(Map<String, dynamic> record) async {
     final id = record['id'];
     final index = records.indexWhere((r) => r['id'] == id);
-    if (index >= 0 && isExampleRecord(records[index]) && !isExampleRecord(record)) {
+    if (index >= 0 &&
+        isExampleRecord(records[index]) &&
+        !isExampleRecord(record)) {
       // An edit aimed at an example becomes a real record instead of
       // overwriting the example in place: the example stays, and the person's
       // change is theirs and survives Clear.
@@ -430,7 +489,22 @@ class AppController extends ChangeNotifier {
     await _prefs.setString('records', jsonEncode(records));
   }
 
-  bool get atFreeLimit => records.length >= spec.freeLimit;
+  /// How many extra records one rewarded ad buys.
+  static const int adRewardRecords = 3;
+
+  /// Extra records earned by watching a rewarded ad.
+  int adBonus = 0;
+
+  bool get atFreeLimit => records.length >= spec.freeLimit + adBonus;
+
+  /// Grant the allowance a rewarded ad earned. Called only after the reward
+  /// callback fired, so a dismissed ad changes nothing.
+  Future<void> grantAdBonus(int n) async {
+    if (n <= 0) return;
+    adBonus += n;
+    await _prefs.setInt('ad_bonus', adBonus);
+    notifyListeners();
+  }
 
   // Checklist progress -----------------------------------------------------
 
@@ -443,10 +517,9 @@ class AppController extends ChangeNotifier {
   }
 
   int chapterDone(ChapterSpec chapter) => chapter.items.fold(
-        0,
-        (sum, item) =>
-            sum + item.tasks.where((t) => taskDone(t.id)).length,
-      );
+    0,
+    (sum, item) => sum + item.tasks.where((t) => taskDone(t.id)).length,
+  );
 
   int get totalDone => taskState.values.where((v) => v).length;
 
@@ -463,13 +536,13 @@ class AppController extends ChangeNotifier {
   // Backup -----------------------------------------------------------------
 
   String backupJson() => jsonEncode({
-        'app': spec.id,
-        'version': 1,
-        'exportedAt': clock.now().toIso8601String(),
-        'records': records,
-        'tasks': taskState,
-        'settings': {'language': language, 'currency': currency},
-      });
+    'app': spec.id,
+    'version': 1,
+    'exportedAt': clock.now().toIso8601String(),
+    'records': records,
+    'tasks': taskState,
+    'settings': {'language': language, 'currency': currency},
+  });
 
   Future<bool> restoreJson(String raw) async {
     try {
@@ -489,8 +562,10 @@ class AppController extends ChangeNotifier {
       }
       final settings = data['settings'];
       if (settings is Map) {
-        if (settings['language'] is String) language = '${settings['language']}';
-        if (settings['currency'] is String) currency = '${settings['currency']}';
+        if (settings['language'] is String)
+          language = '${settings['language']}';
+        if (settings['currency'] is String)
+          currency = '${settings['currency']}';
         await _prefs.setString('language', language);
         await _prefs.setString('currency', currency);
       }

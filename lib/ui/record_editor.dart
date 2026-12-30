@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
@@ -5,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/ads/ad_slots.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
@@ -46,11 +48,14 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
           text: initial == null ? '' : '$initial',
         );
       } else if (field.type == 'text' || field.type == 'note') {
-        _text[field.id] = TextEditingController(text: initial == null ? '' : '$initial');
+        _text[field.id] = TextEditingController(
+          text: initial == null ? '' : '$initial',
+        );
       } else if (field.isDate) {
         _values[field.id] = initial;
       } else if (field.isChoice) {
-        _values[field.id] = initial ??
+        _values[field.id] =
+            initial ??
             (field.options.isNotEmpty ? field.options.first.id : null);
       } else if (field.isBool) {
         _values[field.id] = initial == true;
@@ -82,7 +87,10 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
 
   Future<void> _pickPhoto(FieldSpec field) async {
     final picker = ImagePicker();
-    final file = await picker.pickImage(source: ImageSource.gallery, maxWidth: 1600);
+    final file = await picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1600,
+    );
     if (file != null) setState(() => _values[field.id] = file.path);
   }
 
@@ -91,7 +99,7 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     final s = c.strings;
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (_isNew && c.atFreeLimit) {
-      await showPaywall(context);
+      await showPaywall(context, atLimit: true);
       return;
     }
     setState(() => _saving = true);
@@ -106,10 +114,10 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
       if (fromExample) ...{
         'id': clock.now().microsecondsSinceEpoch.toString(),
       } else
-        'id': widget.record?['id'] ??
+        'id':
+            widget.record?['id'] ??
             clock.now().microsecondsSinceEpoch.toString(),
-      'createdAt': widget.record?['createdAt'] ??
-          clock.now().toIso8601String(),
+      'createdAt': widget.record?['createdAt'] ?? clock.now().toIso8601String(),
       'updatedAt': clock.now().toIso8601String(),
     };
     if (fromExample) record.remove('example');
@@ -127,9 +135,10 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     if (!mounted) return;
     setState(() => _saving = false);
     Navigator.of(context).pop();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(s.t('saved'))),
-    );
+    // Saving is a natural break: the interstitial is counted here, not at a tap.
+    unawaited(Ads.atBreak());
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(s.t('saved'))));
   }
 
   Future<void> _delete() async {
@@ -170,9 +179,11 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isNew
-            ? '${s.t('addRecord')} · ${c.spec.record.one(arabic)}'
-            : s.t('editRecord')),
+        title: Text(
+          _isNew
+              ? '${s.t('addRecord')} · ${c.spec.record.one(arabic)}'
+              : s.t('editRecord'),
+        ),
         actions: [
           if (!_isNew)
             IconButton(
@@ -194,12 +205,14 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
             const SizedBox(height: 6),
             FilledButton(
               onPressed: _saving ? null : _save,
-              child: Text(s.t(
-                widget.record != null &&
-                        AppController.isExampleRecord(widget.record!)
-                    ? 'startFromExample'
-                    : 'save',
-              )),
+              child: Text(
+                s.t(
+                  widget.record != null &&
+                          AppController.isExampleRecord(widget.record!)
+                      ? 'startFromExample'
+                      : 'save',
+                ),
+              ),
             ),
             if (!_isNew) ...[
               const SizedBox(height: 10),

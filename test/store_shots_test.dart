@@ -38,25 +38,151 @@ final DateTime kShotAt = DateTime.utc(2026, 12, 22, 9, 30);
 /// free limit is eight, and a seeded record list sitting exactly on the limit
 /// puts an upsell banner on the list screen.
 const _records = [
-  {'service': 'Netflix', 'amount': 16, 'renews': '2026-12-24', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'Cancel in the app store.'},
-  {'service': 'Spotify', 'amount': 12, 'renews': '2026-12-28', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'Family plan, five people.'},
-  {'service': 'iCloud+', 'amount': 3, 'renews': '2026-12-26', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': '2 TB.'},
-  {'service': 'YouTube Premium', 'amount': 14, 'renews': '2026-12-26', 'cycle': 'monthly', 'status': 'trial', 'trial': true, 'paid': false, 'note': 'Trial ends on the charge date.'},
-  {'service': 'Gym', 'amount': 45, 'renews': '2027-01-05', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'Cancel 30 days ahead.'},
-  {'service': 'Home insurance', 'amount': 420, 'renews': '2026-12-20', 'cycle': 'yearly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'Renews yearly, pays in one go.'},
-  {'service': 'Domain', 'amount': 35, 'renews': '2027-02-01', 'cycle': 'yearly', 'status': 'active', 'trial': false, 'paid': true, 'note': 'Renews with the registrar.'},
+  {
+    'service': 'Netflix',
+    'amount': 16,
+    'renews': '2026-12-24',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'Cancel in the app store.',
+  },
+  {
+    'service': 'Spotify',
+    'amount': 12,
+    'renews': '2026-12-28',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'Family plan, five people.',
+  },
+  {
+    'service': 'iCloud+',
+    'amount': 3,
+    'renews': '2026-12-26',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': '2 TB.',
+  },
+  {
+    'service': 'YouTube Premium',
+    'amount': 14,
+    'renews': '2026-12-26',
+    'cycle': 'monthly',
+    'status': 'trial',
+    'trial': true,
+    'paid': false,
+    'note': 'Trial ends on the charge date.',
+  },
+  {
+    'service': 'Gym',
+    'amount': 45,
+    'renews': '2027-01-05',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'Cancel 30 days ahead.',
+  },
+  {
+    'service': 'Home insurance',
+    'amount': 420,
+    'renews': '2026-12-20',
+    'cycle': 'yearly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'Renews yearly, pays in one go.',
+  },
+  {
+    'service': 'Domain',
+    'amount': 35,
+    'renews': '2027-02-01',
+    'cycle': 'yearly',
+    'status': 'active',
+    'trial': false,
+    'paid': true,
+    'note': 'Renews with the registrar.',
+  },
 ];
 
 /// The same list in Arabic: an Arabic screen carries Arabic service names,
 /// never Latin ones.
 const _recordsAr = [
-  {'service': 'نتفليكس', 'amount': 16, 'renews': '2026-12-24', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'الإلغاء من متجر التطبيقات.'},
-  {'service': 'سبوتيفاي', 'amount': 12, 'renews': '2026-12-28', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'خطة عائلية، خمسة أشخاص.'},
-  {'service': 'آي كلاود بلس', 'amount': 3, 'renews': '2026-12-26', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'سعتان تيرابايت.'},
-  {'service': 'يوتيوب بريميوم', 'amount': 14, 'renews': '2026-12-26', 'cycle': 'monthly', 'status': 'trial', 'trial': true, 'paid': false, 'note': 'تنتهي التجربة يوم الخصم.'},
-  {'service': 'النادي الرياضي', 'amount': 45, 'renews': '2027-01-05', 'cycle': 'monthly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'الإلغاء قبل ثلاثين يوماً.'},
-  {'service': 'تأمين المنزل', 'amount': 420, 'renews': '2026-12-20', 'cycle': 'yearly', 'status': 'active', 'trial': false, 'paid': false, 'note': 'يُجدد سنوياً دفعة واحدة.'},
-  {'service': 'النطاق', 'amount': 35, 'renews': '2027-02-01', 'cycle': 'yearly', 'status': 'active', 'trial': false, 'paid': true, 'note': 'يتجدد عند المسجل.'},
+  {
+    'service': 'نتفليكس',
+    'amount': 16,
+    'renews': '2026-12-24',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'الإلغاء من متجر التطبيقات.',
+  },
+  {
+    'service': 'سبوتيفاي',
+    'amount': 12,
+    'renews': '2026-12-28',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'خطة عائلية، خمسة أشخاص.',
+  },
+  {
+    'service': 'آي كلاود بلس',
+    'amount': 3,
+    'renews': '2026-12-26',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'سعتان تيرابايت.',
+  },
+  {
+    'service': 'يوتيوب بريميوم',
+    'amount': 14,
+    'renews': '2026-12-26',
+    'cycle': 'monthly',
+    'status': 'trial',
+    'trial': true,
+    'paid': false,
+    'note': 'تنتهي التجربة يوم الخصم.',
+  },
+  {
+    'service': 'النادي الرياضي',
+    'amount': 45,
+    'renews': '2027-01-05',
+    'cycle': 'monthly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'الإلغاء قبل ثلاثين يوماً.',
+  },
+  {
+    'service': 'تأمين المنزل',
+    'amount': 420,
+    'renews': '2026-12-20',
+    'cycle': 'yearly',
+    'status': 'active',
+    'trial': false,
+    'paid': false,
+    'note': 'يُجدد سنوياً دفعة واحدة.',
+  },
+  {
+    'service': 'النطاق',
+    'amount': 35,
+    'renews': '2027-02-01',
+    'cycle': 'yearly',
+    'status': 'active',
+    'trial': false,
+    'paid': true,
+    'note': 'يتجدد عند المسجل.',
+  },
 ];
 
 /// Checklist progress a subscriber would have after a few weeks of use.
@@ -75,12 +201,16 @@ const _tasks = <String, bool>{
 
 /// Where the frames go, found from wherever the test runner starts: the first
 /// ancestor that holds a store/ directory. Keeps the captures out of test/.
-const String _captureSubdir = String.fromEnvironment('CAPTURE_SUBDIR', defaultValue: 'captures');
+const String _captureSubdir = String.fromEnvironment(
+  'CAPTURE_SUBDIR',
+  defaultValue: 'captures',
+);
 
 String captureDir() {
   var d = Directory.current;
   for (var i = 0; i < 4; i++) {
-    if (Directory('${d.path}/store').existsSync()) return '${d.path}/store/$_captureSubdir';
+    if (Directory('${d.path}/store').existsSync())
+      return '${d.path}/store/$_captureSubdir';
     d = d.parent;
   }
   return 'store/$_captureSubdir';
@@ -115,7 +245,9 @@ Future<void> _loadFonts() async {
     for (final path in entry.value) {
       final file = File(path);
       if (!file.existsSync()) continue;
-      loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+      loader.addFont(
+        Future.value(ByteData.sublistView(file.readAsBytesSync())),
+      );
       loaded++;
     }
     if (loaded > 0) await loader.load();
@@ -140,7 +272,8 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   // Always write: a helper that returns early when the PNG exists makes a
   // capture run a no-op, and a no-op is indistinguishable from success in the
   // log. The set cannot go stale if it cannot be refreshed.
-  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  final boundary =
+      key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3.0);
     final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -161,77 +294,95 @@ void main() {
   // Both languages in one test. A second test in the same file hangs: the prefs
   // instance the first test completed never resolves again, so the run sits
   // until its timeout with nothing captured for the second language.
-  testWidgets('capture en and ar frames',
-      (tester) => withClock(Clock.fixed(kShotAt), () async {
-    debugDisableShadows = false; // real soft shadows, not solid shapes
-    addTearDown(() => debugDisableShadows = true);
-    // 390x844 logical: a real phone screen, so a capture is one screenful and
-    // the frame's card is exactly that screen. 740 cut the tab bar's own labels
-    // in half on this app ("Money going out" is a long tab name), and 966 left
-    // blank paper above the tab bar on the sibling apps.
-    final parts = const String.fromEnvironment('SHOT_SIZE', defaultValue: '1170x2532').split('x');
-    tester.view.physicalSize = Size(double.parse(parts[0]), double.parse(parts[1]));
-    tester.view.devicePixelRatio = 3.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets(
+    'capture en and ar frames',
+    (tester) => withClock(Clock.fixed(kShotAt), () async {
+      debugDisableShadows = false; // real soft shadows, not solid shapes
+      addTearDown(() => debugDisableShadows = true);
+      // 390x844 logical: a real phone screen, so a capture is one screenful and
+      // the frame's card is exactly that screen. 740 cut the tab bar's own labels
+      // in half on this app ("Money going out" is a long tab name), and 966 left
+      // blank paper above the tab bar on the sibling apps.
+      final parts = const String.fromEnvironment(
+        'SHOT_SIZE',
+        defaultValue: '1170x2532',
+      ).split('x');
+      tester.view.physicalSize = Size(
+        double.parse(parts[0]),
+        double.parse(parts[1]),
+      );
+      tester.view.devicePixelRatio = 3.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    await _loadFonts();
+      await _loadFonts();
 
-    for (final arabic in [false, true]) {
-      final suffix = arabic ? '_ar' : '';
-      final controller = await _boot(arabic: arabic);
-      final key = GlobalKey();
-      await tester.pumpWidget(RepaintBoundary(key: key, child: RoidApp(controller: controller)));
-      await tester.pump(const Duration(milliseconds: 600));
+      for (final arabic in [false, true]) {
+        final suffix = arabic ? '_ar' : '';
+        final controller = await _boot(arabic: arabic);
+        final key = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: key,
+            child: RoidApp(controller: controller),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 600));
 
-      final nav = controller.spec.nav.isEmpty
-          ? const ['signature', 'records', 'tools', 'library', 'settings']
-          : controller.spec.nav;
-      for (var i = 0; i < nav.length; i++) {
-        if (i > 0) {
-          await tester.tap(find.byType(NavigationDestination).at(i));
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 600));
+        final nav = controller.spec.nav.isEmpty
+            ? const ['signature', 'records', 'tools', 'library', 'settings']
+            : controller.spec.nav;
+        for (var i = 0; i < nav.length; i++) {
+          if (i > 0) {
+            await tester.tap(find.byType(NavigationDestination).at(i));
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 600));
+          }
+          await _shoot(tester, key, 'tab_${nav[i]}$suffix');
         }
-        await _shoot(tester, key, 'tab_${nav[i]}$suffix');
-      }
 
-      // The home page on its own, so the frame carries no navigation bar. Pumped
-      // straight over the nav tree rather than through an empty SizedBox: an
-      // empty tree has nowhere for the framework's queued system-fonts relayout
-      // to run, and the run then dies at "an animation is still running even
-      // after the widget tree was disposed" before it writes the home frame.
-      final homeKey = GlobalKey();
-      await tester.pumpWidget(
-        RepaintBoundary(
-          key: homeKey,
-          child: AppScope(
-            controller: controller,
-            child: Builder(
-              builder: (context) => MaterialApp(
-                debugShowCheckedModeBanner: false,
-                theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
-                locale: arabic ? const Locale('ar') : const Locale('en'),
-                supportedLocales: const [Locale('en'), Locale('ar')],
-                localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                home: const SignaturePage(),
+        // The home page on its own, so the frame carries no navigation bar. Pumped
+        // straight over the nav tree rather than through an empty SizedBox: an
+        // empty tree has nowhere for the framework's queued system-fonts relayout
+        // to run, and the run then dies at "an animation is still running even
+        // after the widget tree was disposed" before it writes the home frame.
+        final homeKey = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: homeKey,
+            child: AppScope(
+              controller: controller,
+              child: Builder(
+                builder: (context) => MaterialApp(
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.build(
+                    controller.spec,
+                    Brightness.light,
+                    arabic: arabic,
+                  ),
+                  locale: arabic ? const Locale('ar') : const Locale('en'),
+                  supportedLocales: const [Locale('en'), Locale('ar')],
+                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+                  home: const SignaturePage(),
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 600));
-      await _shoot(tester, homeKey, 'home$suffix');
-      // The tree stays mounted until the test ends. Disposing it here leaves the
-      // framework's queued system-fonts relayout without a tree to run on, and at
-      // a short viewport the test then fails before writing anything.
-      await tester.pump();
-    }
-    // Run out the framework's queued system-fonts relayout before the test ends.
-    // A transient callback still pending when the tree is torn down fails the run
-    // with "an animation is still running even after the widget tree was
-    // disposed", which is a race between the engine's font message and the end
-    // of the test, not a defect in a frame.
-    await tester.pumpAndSettle();
-  }), timeout: const Timeout(Duration(seconds: 45)));
+        );
+        await tester.pump(const Duration(milliseconds: 600));
+        await _shoot(tester, homeKey, 'home$suffix');
+        // The tree stays mounted until the test ends. Disposing it here leaves the
+        // framework's queued system-fonts relayout without a tree to run on, and at
+        // a short viewport the test then fails before writing anything.
+        await tester.pump();
+      }
+      // Run out the framework's queued system-fonts relayout before the test ends.
+      // A transient callback still pending when the tree is torn down fails the run
+      // with "an animation is still running even after the widget tree was
+      // disposed", which is a race between the engine's font message and the end
+      // of the test, not a defect in a frame.
+      await tester.pumpAndSettle();
+    }),
+    timeout: const Timeout(Duration(seconds: 45)),
+  );
 }

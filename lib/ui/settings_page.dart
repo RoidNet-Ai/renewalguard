@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app.dart';
+import '../core/config/app_config.dart';
 import '../core/billing.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
@@ -122,8 +124,12 @@ class SettingsPage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               FilledButton(
-                onPressed: Billing.isPro.value ? null : () => showPaywall(context),
-                child: Text(Billing.isPro.value ? s.t('proActive') : s.t('unlockPro')),
+                onPressed: Billing.isPro.value
+                    ? null
+                    : () => showPaywall(context),
+                child: Text(
+                  Billing.isPro.value ? s.t('proActive') : s.t('unlockPro'),
+                ),
               ),
               TextButton(
                 onPressed: () async {
@@ -136,10 +142,53 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SectionCard(
+          title: s.t('contactTitle'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Contact follows the market, not the developer's habit: the
+              // Arabic screen opens a WhatsApp chat, the English one writes an
+              // email. Neither prints a phone number.
+              if (arabic)
+                OutlinedButton.icon(
+                  onPressed: () => _open(AppConfig.getWhatsappUrl('ar')),
+                  icon: const Icon(Icons.chat_outlined, size: 20),
+                  label: Text(s.t('contactWhatsapp')),
+                )
+              else
+                FilledButton.icon(
+                  onPressed: () => _open(AppConfig.getSupportEmailUrl()),
+                  icon: const Icon(Icons.mail_outline, size: 20),
+                  label: Text(s.t('contactEmail')),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
           title: s.t('privacyTitle'),
-          child: Text(
-            s.t('privacyBody'),
-            style: theme.textTheme.bodyMedium?.copyWith(color: p.inkSoft),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                s.t('privacyBody'),
+                style: theme.textTheme.bodyMedium?.copyWith(color: p.inkSoft),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton(
+                    onPressed: () => _open(AppConfig.privacyPolicyUrl),
+                    child: Text(s.t('openPrivacy')),
+                  ),
+                  TextButton(
+                    onPressed: () => _open(AppConfig.termsOfUseUrl),
+                    child: Text(s.t('openTerms')),
+                  ),
+                ],
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 12),
@@ -150,11 +199,38 @@ class SettingsPage extends StatelessWidget {
             children: [
               FactRow(label: s.t('version'), value: '1.0.0'),
               FactRow(label: 'Package', value: c.spec.package),
+              // RoidNet belongs here and nowhere else in the app: the store
+              // name and this line, with the site behind it.
+              FactRow(
+                label: s.t('developerLabel'),
+                value: AppConfig.developerName,
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () => _open(AppConfig.roidnetUrl),
+                  icon: const Icon(Icons.public, size: 18),
+                  label: Text(s.t('websiteLabel')),
+                ),
+              ),
             ],
           ),
         ),
       ],
     );
+  }
+
+  /// Opening a link never throws into a build: a phone with no browser, or a
+  /// tap that arrives after the page is gone, is not an error the person sees.
+  Future<void> _open(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return;
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // Silent on purpose: nothing on this screen depends on the browser.
+    }
   }
 
   Future<void> _restore(BuildContext context, AppController c) async {
@@ -167,7 +243,10 @@ class SettingsPage extends StatelessWidget {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(s.t('restoreHint'), style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              s.t('restoreHint'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 10),
             TextField(controller: controller, maxLines: 4),
           ],

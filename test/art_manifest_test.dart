@@ -635,6 +635,13 @@ String _writerFrom(List<String> lines) {
 Map<String, String> _stamp(Directory root) {
   final out = <String, String>{};
   for (final path in shippingFiles(root)) {
+    // A capture is what the frame is drawn from, not the frame: the shot tests
+    // write store/captures on purpose, and this suite runs beside them. Stamping
+    // them made this guard a coin toss - petrecords run 52796598578 failed on a
+    // capture rewritten mid-comparison while the same tree passed locally. The
+    // subject of the guard is the shipped set under store/screenshots, which is
+    // still stamped here in full.
+    if (path.startsWith('store/captures/')) continue;
     final stat = File('${root.path}/$path').statSync();
     out[path] = '${stat.size}:${stat.modified.millisecondsSinceEpoch}';
   }
