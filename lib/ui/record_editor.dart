@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/ads/ad_slots.dart';
+import '../core/reminders.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
@@ -137,8 +138,24 @@ class _RecordEditorPageState extends State<RecordEditorPage> {
     Navigator.of(context).pop();
     // Saving is a natural break: the interstitial is counted here, not at a tap.
     unawaited(Ads.atBreak());
+    unawaited(_syncReminders(c, asked: record[c.spec.record.dueField] != null));
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(s.t('saved'))));
+  }
+
+  /// Reminders follow the person's own dates; the permission is asked the
+  /// first time a record with a due date is saved, in context.
+  Future<void> _syncReminders(AppController c, {required bool asked}) async {
+    if (asked) await Reminders.ensurePermission();
+    final plan = Reminders.plan(
+      records: c.records,
+      dueField: c.spec.record.dueField,
+      titleOf: (r) => '${r[c.spec.record.titleField] ?? ''}',
+      bodyOf: (r, due, daysBefore) => daysBefore == 0
+          ? 'Today: ${r[c.spec.record.titleField] ?? ''}'
+          : 'In $daysBefore days: ${r[c.spec.record.titleField] ?? ''}',
+    );
+    await Reminders.reschedule(plan);
   }
 
   Future<void> _delete() async {

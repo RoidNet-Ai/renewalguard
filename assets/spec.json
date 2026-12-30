@@ -26,6 +26,7 @@
   "titleField": "service",
   "amountField": "amount",
   "dateField": "renews",
+   "dueField": "renews",
   "groupField": "cycle",
   "doneField": "paid"
  },

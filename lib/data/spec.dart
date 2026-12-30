@@ -35,11 +35,8 @@ class OptionSpec {
   final String ar;
   String label(bool arabic) => arabic ? ar : en;
 
-  factory OptionSpec.fromJson(Map<String, dynamic> m) => OptionSpec(
-        _s(m, 'id'),
-        _s(m, 'en'),
-        _s(m, 'ar'),
-      );
+  factory OptionSpec.fromJson(Map<String, dynamic> m) =>
+      OptionSpec(_s(m, 'id'), _s(m, 'en'), _s(m, 'ar'));
 }
 
 class FieldSpec {
@@ -79,17 +76,17 @@ class FieldSpec {
   bool get isPhoto => type == 'photo';
 
   factory FieldSpec.fromJson(Map<String, dynamic> m) => FieldSpec(
-        id: _s(m, 'id'),
-        type: _s(m, 'type', 'text'),
-        labelEn: _s(m, 'labelEn'),
-        labelAr: _s(m, 'labelAr'),
-        required: _b(m, 'required'),
-        options: _list(m, 'options').map(OptionSpec.fromJson).toList(),
-        hintEn: _s(m, 'hintEn'),
-        hintAr: _s(m, 'hintAr'),
-        unitEn: _s(m, 'unitEn'),
-        unitAr: _s(m, 'unitAr'),
-      );
+    id: _s(m, 'id'),
+    type: _s(m, 'type', 'text'),
+    labelEn: _s(m, 'labelEn'),
+    labelAr: _s(m, 'labelAr'),
+    required: _b(m, 'required'),
+    options: _list(m, 'options').map(OptionSpec.fromJson).toList(),
+    hintEn: _s(m, 'hintEn'),
+    hintAr: _s(m, 'hintAr'),
+    unitEn: _s(m, 'unitEn'),
+    unitAr: _s(m, 'unitAr'),
+  );
 }
 
 class ToolInput {
@@ -108,12 +105,12 @@ class ToolInput {
   String label(bool arabic) => arabic ? labelAr : labelEn;
 
   factory ToolInput.fromJson(Map<String, dynamic> m) => ToolInput(
-        id: _s(m, 'id'),
-        labelEn: _s(m, 'labelEn'),
-        labelAr: _s(m, 'labelAr'),
-        type: _s(m, 'type', 'number'),
-        options: _list(m, 'options').map(OptionSpec.fromJson).toList(),
-      );
+    id: _s(m, 'id'),
+    labelEn: _s(m, 'labelEn'),
+    labelAr: _s(m, 'labelAr'),
+    type: _s(m, 'type', 'number'),
+    options: _list(m, 'options').map(OptionSpec.fromJson).toList(),
+  );
 }
 
 class ToolSpec {
@@ -157,20 +154,20 @@ class ToolSpec {
   String note(bool arabic) => arabic ? noteAr : noteEn;
 
   factory ToolSpec.fromJson(Map<String, dynamic> m) => ToolSpec(
-        id: _s(m, 'id'),
-        titleEn: _s(m, 'titleEn'),
-        titleAr: _s(m, 'titleAr'),
-        bodyEn: _s(m, 'bodyEn'),
-        bodyAr: _s(m, 'bodyAr'),
-        inputs: _list(m, 'inputs').map(ToolInput.fromJson).toList(),
-        formula: _s(m, 'formula', 'sum'),
-        resultLabelEn: _s(m, 'resultLabelEn'),
-        resultLabelAr: _s(m, 'resultLabelAr'),
-        unit: _s(m, 'unit', 'number'),
-        noteEn: _s(m, 'noteEn'),
-        noteAr: _s(m, 'noteAr'),
-        factor: (m['factor'] is num) ? (m['factor'] as num).toDouble() : 1,
-      );
+    id: _s(m, 'id'),
+    titleEn: _s(m, 'titleEn'),
+    titleAr: _s(m, 'titleAr'),
+    bodyEn: _s(m, 'bodyEn'),
+    bodyAr: _s(m, 'bodyAr'),
+    inputs: _list(m, 'inputs').map(ToolInput.fromJson).toList(),
+    formula: _s(m, 'formula', 'sum'),
+    resultLabelEn: _s(m, 'resultLabelEn'),
+    resultLabelAr: _s(m, 'resultLabelAr'),
+    unit: _s(m, 'unit', 'number'),
+    noteEn: _s(m, 'noteEn'),
+    noteAr: _s(m, 'noteAr'),
+    factor: (m['factor'] is num) ? (m['factor'] as num).toDouble() : 1,
+  );
 }
 
 class RecordSpec {
@@ -182,6 +179,7 @@ class RecordSpec {
     required this.titleField,
     required this.amountField,
     required this.dateField,
+    required this.dueField,
     required this.groupField,
     required this.doneField,
     this.commitField = '',
@@ -194,6 +192,9 @@ class RecordSpec {
   final String titleField;
   final String amountField;
   final String dateField;
+
+  /// The field a reminder is scheduled from. Empty when the app has none.
+  final String dueField;
   final String groupField;
 
   /// The boolean field that means "this one is finished", so a paid rent
@@ -210,16 +211,17 @@ class RecordSpec {
   String many(bool arabic) => arabic ? manyAr : manyEn;
 
   factory RecordSpec.fromJson(Map<String, dynamic> m) => RecordSpec(
-        oneEn: _s(m, 'oneEn', 'Entry'),
-        oneAr: _s(m, 'oneAr', 'سجل'),
-        manyEn: _s(m, 'manyEn', 'Entries'),
-        manyAr: _s(m, 'manyAr', 'سجلات'),
-        titleField: _s(m, 'titleField', 'title'),
-        amountField: _s(m, 'amountField', 'amount'),
-        dateField: _s(m, 'dateField', 'date'),
-        groupField: _s(m, 'groupField', 'group'),
-        doneField: _s(m, 'doneField', 'done'),
-      );
+    oneEn: _s(m, 'oneEn', 'Entry'),
+    oneAr: _s(m, 'oneAr', 'سجل'),
+    manyEn: _s(m, 'manyEn', 'Entries'),
+    manyAr: _s(m, 'manyAr', 'سجلات'),
+    titleField: _s(m, 'titleField', 'title'),
+    amountField: _s(m, 'amountField', 'amount'),
+    dateField: _s(m, 'dateField', 'date'),
+    dueField: _s(m, 'dueField', ''),
+    groupField: _s(m, 'groupField', 'group'),
+    doneField: _s(m, 'doneField', 'done'),
+  );
 }
 
 class TaskSpec {
@@ -253,13 +255,13 @@ class ItemSpec {
   String body(bool arabic) => arabic ? bodyAr : bodyEn;
 
   factory ItemSpec.fromJson(Map<String, dynamic> m) => ItemSpec(
-        id: _s(m, 'id'),
-        titleEn: _s(m, 'titleEn'),
-        titleAr: _s(m, 'titleAr'),
-        bodyEn: _s(m, 'bodyEn'),
-        bodyAr: _s(m, 'bodyAr'),
-        tasks: _list(m, 'tasks').map(TaskSpec.fromJson).toList(),
-      );
+    id: _s(m, 'id'),
+    titleEn: _s(m, 'titleEn'),
+    titleAr: _s(m, 'titleAr'),
+    bodyEn: _s(m, 'bodyEn'),
+    bodyAr: _s(m, 'bodyAr'),
+    tasks: _list(m, 'tasks').map(TaskSpec.fromJson).toList(),
+  );
 }
 
 class ChapterSpec {
@@ -284,13 +286,13 @@ class ChapterSpec {
   int get taskCount => items.fold(0, (sum, item) => sum + item.tasks.length);
 
   factory ChapterSpec.fromJson(Map<String, dynamic> m) => ChapterSpec(
-        id: _s(m, 'id'),
-        titleEn: _s(m, 'titleEn'),
-        titleAr: _s(m, 'titleAr'),
-        subtitleEn: _s(m, 'subtitleEn'),
-        subtitleAr: _s(m, 'subtitleAr'),
-        items: _list(m, 'items').map(ItemSpec.fromJson).toList(),
-      );
+    id: _s(m, 'id'),
+    titleEn: _s(m, 'titleEn'),
+    titleAr: _s(m, 'titleAr'),
+    subtitleEn: _s(m, 'subtitleEn'),
+    subtitleAr: _s(m, 'subtitleAr'),
+    items: _list(m, 'items').map(ItemSpec.fromJson).toList(),
+  );
 }
 
 class ContentPack {
@@ -474,13 +476,13 @@ class ProfileFieldSpec {
   bool get isLong => type == 'long';
 
   factory ProfileFieldSpec.fromJson(Map<String, dynamic> m) => ProfileFieldSpec(
-        id: _s(m, 'id'),
-        labelEn: _s(m, 'labelEn'),
-        labelAr: _s(m, 'labelAr'),
-        hintEn: _s(m, 'hintEn'),
-        hintAr: _s(m, 'hintAr'),
-        type: _s(m, 'type', 'text'),
-      );
+    id: _s(m, 'id'),
+    labelEn: _s(m, 'labelEn'),
+    labelAr: _s(m, 'labelAr'),
+    hintEn: _s(m, 'hintEn'),
+    hintAr: _s(m, 'hintAr'),
+    type: _s(m, 'type', 'text'),
+  );
 }
 
 class ProfileGroupSpec {
@@ -498,11 +500,11 @@ class ProfileGroupSpec {
   String title(bool arabic) => arabic ? titleAr : titleEn;
 
   factory ProfileGroupSpec.fromJson(Map<String, dynamic> m) => ProfileGroupSpec(
-        id: _s(m, 'id'),
-        titleEn: _s(m, 'titleEn'),
-        titleAr: _s(m, 'titleAr'),
-        fields: _list(m, 'fields').map(ProfileFieldSpec.fromJson).toList(),
-      );
+    id: _s(m, 'id'),
+    titleEn: _s(m, 'titleEn'),
+    titleAr: _s(m, 'titleAr'),
+    fields: _list(m, 'fields').map(ProfileFieldSpec.fromJson).toList(),
+  );
 }
 
 class ProfileSpec {
@@ -524,10 +526,10 @@ class ProfileSpec {
   List<ProfileFieldSpec> get fields => [for (final g in groups) ...g.fields];
 
   factory ProfileSpec.fromJson(Map<String, dynamic> m) => ProfileSpec(
-        titleEn: _s(m, 'titleEn'),
-        titleAr: _s(m, 'titleAr'),
-        introEn: _s(m, 'introEn'),
-        introAr: _s(m, 'introAr'),
-        groups: _list(m, 'groups').map(ProfileGroupSpec.fromJson).toList(),
-      );
+    titleEn: _s(m, 'titleEn'),
+    titleAr: _s(m, 'titleAr'),
+    introEn: _s(m, 'introEn'),
+    introAr: _s(m, 'introAr'),
+    groups: _list(m, 'groups').map(ProfileGroupSpec.fromJson).toList(),
+  );
 }
