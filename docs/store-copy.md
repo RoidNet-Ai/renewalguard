@@ -80,8 +80,9 @@ same page.
 - Contains ads: yes, one banner. It is non-personalised only: the request is
   built from a single constant in the app and a check fails the build if it ever
   asks for a personalised one. No tracking permission, no ATT prompt.
-- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the free limit of 8 records.
+- In-app purchases: `pro_lifetime` one-time 7.99 USD, plus the real
+  discount product `pro_lifetime_discount` one-time 4.99 USD shown when
+  the paywall is closed. Both remove ads and lift the free limit of 8 records.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
