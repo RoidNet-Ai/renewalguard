@@ -111,6 +111,6 @@ else:
  t=t.replace("val admobAppId: String =",f'val pinnedAdmobAppId = "{A["app"]}"\nval admobAppId: String = pinnedAdmobAppId.takeIf {{ System.getenv("ALLOW_TEST_ADMOB") != "true" }} ?:')
 g.write_text(t)
 rel=pathlib.Path("ios/Flutter/Release.xcconfig"); t=rel.read_text()
-t=re.sub(r"ADMOB_renewalguard_ID_IOS=.*",f'ADMOB_renewalguard_ID_IOS={I["app"]}',t) if "ADMOB_renewalguard_ID_IOS=" in t else t.rstrip()+f'\nADMOB_renewalguard_ID_IOS={I["app"]}\n'
+t=re.sub(r"ADMOB_APP_ID_IOS=.*",f'ADMOB_APP_ID_IOS={I["app"]}',t) if "ADMOB_APP_ID_IOS=" in t else t.rstrip()+f'\nADMOB_APP_ID_IOS={I["app"]}\n'
 rel.write_text(t)
 print("PINNED units=5+5 android_tail=...%s ios_tail=...%s"%(A["app"][-4:],I["app"][-4:]))
