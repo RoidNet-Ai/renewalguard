@@ -424,6 +424,10 @@ jobs:
           echo "appl_ occurrences in App binary: $COUNT"
           test "$COUNT" -ge 1 || { echo "::error::RevenueCat iOS key not in binary"; exit 1; }
 
+      - name: Rename IPA for artifact/upload (display names may contain a colon)
+        run: |
+          for f in app/build/ios/ipa/*.ipa; do mv "$f" "app/build/ios/ipa/$BUNDLE_ID.ipa"; done
+          ls -l app/build/ios/ipa/
       - uses: actions/upload-artifact@v4
         with:
           name: ipa
