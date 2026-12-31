@@ -1,0 +1,24 @@
+name: Store capture
+
+# One dispatched run takes the app's own captures and composes the store frames
+# from them, so the frame a listing ships is built from a capture taken in the
+# same run rather than from whatever was last on disk. Both land in the run's
+# artifacts; nothing is committed and no store is touched.
+#
+# The capture and the compose live in RoidNet-Ai/roidnet-workflows so the guard
+# that fails a run which wrote nothing is the same in every app.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
+    with:
+      capture_command: flutter test test/store_shots_test.dart
+      artifact_dirs: store/captures store/captures_play
+      compose_command: python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
+      frame_dirs: store/screenshots/app-store store/screenshots/google-play store/screenshots/graphics
