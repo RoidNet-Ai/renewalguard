@@ -50,13 +50,20 @@ def shot(html, path, size):
     # written. Remove the target first, and fail if it is not there afterwards.
     if os.path.exists(path):
         os.remove(path)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+    run = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                     "--hide-scrollbars", "--force-device-scale-factor=1",
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
                     "--virtual-time-budget=1500", "--screenshot=" + path,
                     "file://" + hp], capture_output=True, text=True, timeout=180)
     if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+        # Chrome's own words, not just the path: a bare "render failed" says the
+        # picture is missing and nothing about why, and the reason is in its
+        # stderr (a missing binary, a profile it cannot write, a page it refused
+        # to load). One line here saves a whole re-run to find out.
+        raise RuntimeError(
+            "render failed: %s (chrome exit %s) %s" % (
+                path, run.returncode,
+                (run.stderr or run.stdout or "").strip()[-800:] or "no output"))
     return path
 
 
