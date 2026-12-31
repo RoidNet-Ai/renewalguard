@@ -69,7 +69,7 @@ APPLE = [
      "Add a subscription in simple steps",
      "أضف اشتراكا بخطوات بسيطة",
      {"apple": (2100, 2100), "play": (1425, 1425)}),
-    ("chapter_methods", (390, 450),
+    ("chapter_methods", (390, 410),
      "Where to cancel, by where you subscribed",
      "أين تلغي حسب مكان اشتراكك",
      {"apple": (2100, 2100), "play": (1425, 1425)}),
