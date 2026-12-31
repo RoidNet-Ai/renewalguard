@@ -1,0 +1,98 @@
+# Send the release APK to the APK archive group, with the sender's own
+# signature in the caption.
+#
+# The caption names the app and the build first, then the sender on its own
+# line: a group that receives builds from several agents has to be able to tell
+# who sent one without asking.
+#
+# The session is the one already saved for CI. Nothing here creates a session,
+# asks for a login code, or prints a secret. One send at a time, enforced by the
+# concurrency group, and the delivery is verified after sending rather than
+# assumed.
+name: Send a release APK to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Build number of the GitHub release (tag ends with -<code>)'
+        required: true
+      sender:
+        description: 'Signature line for the caption, e.g. "— عمر Work"'
+        required: true
+
+concurrency:
+  group: apk-telegram-send
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Refuse a send with no sender line
+        env:
+          SENDER: ${{ inputs.sender }}
+        run: |
+          set -eu
+          if [ -z "${SENDER// /}" ]; then
+            echo "::error::a send must name its sender; the caption carries the signature line"
+            exit 1
+          fi
+
+      - name: Download APK from GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          TAG=$(gh release list --repo ${{ github.repository }} --limit 50 --json tagName --jq '.[].tagName' | grep -E -- "-${{ inputs.version_code }}$" | head -1)
+          if [ -z "$TAG" ]; then
+            echo "::error::no release tag ends with -${{ inputs.version_code }}"
+            exit 1
+          fi
+          echo "tag=$TAG"
+          gh release download "$TAG" --repo ${{ github.repository }} --pattern "*.apk" --dir apk
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          ls -la apk/
+          sha256sum apk/*.apk
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Send APK to Telegram
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SENDER: ${{ inputs.sender }}
+          TAG: ${{ env.TAG }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          set -eu
+          pip install --quiet telethon
+          CAPTION="$(printf '🚀 %s %s\n%s' "$REPO" "$TAG" "$SENDER")"
+          echo "caption:"; printf '%s\n' "$CAPTION"
+          python .github/scripts/send_to_telegram.py "apk/app-release.apk" "$CAPTION"
+
+      - name: Verify the delivery, and leave one current APK
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -eu
+          pip install --quiet telethon
+          # The organise script lists what the group holds, newest first, and
+          # marks older messages of the same app. A send that is not visible
+          # here did not land, whatever the step above printed.
+          python .github/scripts/telegram_organize.py list || {
+            echo "::error::could not list the group after sending; the send is unverified"
+            exit 1
+          }

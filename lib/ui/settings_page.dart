@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app.dart';
@@ -138,6 +139,26 @@ class SettingsPage extends StatelessWidget {
                 child: Text(s.t('restorePurchases')),
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
+          title: s.t('rateApp'),
+          child: OutlinedButton.icon(
+            onPressed: () async {
+              final review = InAppReview.instance;
+              try {
+                if (await review.isAvailable()) {
+                  await review.requestReview();
+                  return;
+                }
+              } catch (_) {}
+              await review.openStoreListing(
+                appStoreId: '',
+              );
+            },
+            icon: const Icon(Icons.star_outline, size: 20),
+            label: Text(s.t('rateApp')),
           ),
         ),
         const SizedBox(height: 12),
