@@ -24,7 +24,7 @@ for a in apps:
  if a.get("platform") in found: print("AMBIGUOUS",a.get("platform")); sys.exit(1)
  found[a.get("platform")]=a; print(f"FOUND {a.get('platform')} name={name!r} tail=...{a.get('appId','')[-4:]} approval={a.get('appApprovalState')}")
 if set(found)!={"ANDROID","IOS"}: print("MISSING",sorted(set(found))); sys.exit(1)
-fmt={"BANNER":"banner","INTERSTITIAL":"interstitial","REWARDED":"rewarded","NATIVE":"native","renewalguard_OPEN":"appOpen"}
+fmt={"BANNER":"banner","INTERSTITIAL":"interstitial","REWARDED":"rewarded","NATIVE":"native","APP_OPEN":"appOpen"}
 ids={}
 for platform,a in found.items():
  m={}
