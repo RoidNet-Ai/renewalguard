@@ -53,7 +53,7 @@ APPLE = [
      "Family and shared plans, kept clear",
      "خطط العائلة والمشتركة بوضوح",
      {"apple": (2100, 2100), "play": (1425, 1425)}),
-    ("chapter_trial", (390, 450),
+    ("chapter_trial", (440, 450),
      "Cancel a trial before it charges you",
      "ألغ التجربة قبل أن تخصم منك",
      {"apple": (2100, 2100), "play": (1425, 1425)}),
