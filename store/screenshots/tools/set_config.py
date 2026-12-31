@@ -52,7 +52,7 @@ APPLE = [
     ("tab_tools", (0, 0),
      "See what a year of subscriptions really costs",
      "اعرف تكلفة اشتراكات سنة كاملة",
-     {"apple": (1911, 1710), "play": (1420, 1280)}),
+     {"apple": (1750, 1600), "play": (1300, 1200)}),
     ("chapter_trial", (400, 400),
      "Cancel a trial before it charges you",
      "ألغ التجربة قبل أن تخصم منك",
@@ -72,7 +72,7 @@ APPLE = [
     ("import", (0, 0),
      "Bring subscriptions in from a file",
      "استورد الاشتراكات من ملف",
-     {"apple": (1911, 1710), "play": (1420, 1280)}),
+     {"apple": (1750, 1600), "play": (1300, 1200)}),
 ]
 
 # Play frames come from their own capture pass at 1170x1640, the viewport that
@@ -99,7 +99,7 @@ PLAY = [
     ("tab_tools", (0, 0),
      "See what a year of subscriptions really costs",
      "اعرف تكلفة اشتراكات سنة كاملة",
-     {"apple": (1911, 1710), "play": (1420, 1280)}),
+     {"apple": (1750, 1600), "play": (1300, 1200)}),
     ("chapter_trial", (0, 0),
      "Cancel a trial before it charges you",
      "ألغ التجربة قبل أن تخصم منك",
