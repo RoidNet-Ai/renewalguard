@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3648"/><stop offset="1" stop-color="#131A24"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#rg)"/><path d="M 231 420 A 292 292 0 1 1 779 619" fill="none" stroke="#34D399" stroke-width="62" stroke-linecap="round"/><polygon points="736,714 879,612 717,540" fill="#34D399"/>
+<rect x="352" y="296" width="320" height="376" rx="44" fill="#FFFFFF"/>
+<rect x="414" y="262" width="38" height="76" rx="19" fill="#16324A"/>
+<rect x="572" y="262" width="38" height="76" rx="19" fill="#16324A"/>
+<rect x="404" y="356" width="216" height="28" rx="14" fill="#16324A"/>
+<g fill="#CBD5E1">
+  <rect x="404" y="420" width="68" height="24" rx="12"/>
+  <rect x="492" y="420" width="68" height="24" rx="12"/>
+  <rect x="580" y="420" width="40" height="24" rx="12"/>
+  <rect x="404" y="486" width="68" height="24" rx="12"/>
+  <rect x="492" y="486" width="68" height="24" rx="12"/>
+  <rect x="580" y="486" width="40" height="24" rx="12"/>
+  <rect x="404" y="552" width="68" height="24" rx="12"/>
+  <rect x="492" y="552" width="68" height="24" rx="12"/>
+</g>
+</svg>
