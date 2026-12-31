@@ -30,6 +30,7 @@ for platform,a in found.items():
  m={}
  for u in byapp.get(a["appId"],[]):
   k=fmt.get(u.get("adFormat"))
+  if not k: print("UNKNOWN_FORMAT",platform,u.get("adFormat"),u.get("displayName"))
   if k:
    if k in m: print("AMBIGUOUS unit",platform,k); sys.exit(1)
    m[k]=u["adUnitId"]; print(f"UNIT {platform} {k} tail=...{u['adUnitId'][-4:]}")
