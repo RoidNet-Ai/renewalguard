@@ -429,6 +429,41 @@ void main() {
         }
         await _shoot(tester, pricesKey, 'chapter_prices$suffix');
 
+
+        final familyKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          familyKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'family'),
+          ),
+        );
+        final familyTile = find.byType(ExpansionTile).first;
+        if (familyTile.evaluate().isNotEmpty) {
+          await tester.tap(familyTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, familyKey, 'chapter_family$suffix');
+
+        final methodsKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          methodsKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'methods'),
+          ),
+        );
+        final methodsTile = find.byType(ExpansionTile).first;
+        if (methodsTile.evaluate().isNotEmpty) {
+          await tester.tap(methodsTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, methodsKey, 'chapter_methods$suffix');
+
         final editorKey = GlobalKey();
         await _pumpPage(
           tester,
