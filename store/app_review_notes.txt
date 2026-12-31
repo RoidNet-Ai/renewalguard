@@ -1,0 +1,44 @@
+Renewal Guard: Subscriptions (com.roidnet.renewalguard) lists every
+subscription and free trial the user types in, with amount, cycle, next
+charge date and trial state, shows the yearly cost beside the monthly
+one, and flags a trial before it converts with the date to cancel by.
+Calculators cover yearly cost, the real increase after a price rise,
+and the date a trial ends.
+
+What it does not do: no bank or card connection, nothing is read from
+statements, nothing is detected automatically, and it does not cancel
+anything for the user; it tells the user when and how, and the user
+cancels. No shared household account.
+
+Access: no account, no login, no demo credentials needed. The app works
+offline; records stay on the device. Ads and purchases use the internet.
+Onboarding is short, then the paywall is shown once. Closing the paywall
+shows the discount/launch offer where one exists; closing that goes to
+the free app. Restore Purchases, Terms of Use and Privacy Policy links
+are on the paywall.
+
+External services: RevenueCat for purchases, Google AdMob for ads in
+the free version (banner above the bottom bar, interstitial at natural
+breaks, app-open on return from background, labelled native ads in
+lists, rewarded video). Ads are non-personalised. There is no App
+Tracking Transparency prompt because the app does not track users
+across apps or sites; NSPrivacyTracking is false and all declared data
+types are Not Linked and Tracking No. No analytics SDK, no account
+system, no cloud sync, no server of ours.
+
+Languages and regions: English and Arabic with full RTL. The same
+content and features in every region. Contact follows the UI language:
+Arabic shows a WhatsApp button, English shows a support email first.
+Latin digits (0-9) are used in both languages.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
+
+Free and paid: subscriptions work free up to 8 records; the user's own
+records are never locked. Pro removes all ads and lifts the limit.
+
+Products (entitlement: pro, one payment, never renews):
+- pro_lifetime: Pro lifetime unlock, 7.99 USD.
+- pro_lifetime_discount: the same Pro lifetime unlock, 4.99 USD, shown
+  when the paywall is closed.
+All prices are shown from the store on the paywall before purchase.

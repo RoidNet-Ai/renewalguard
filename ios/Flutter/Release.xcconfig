@@ -1,2 +1,2 @@
 #include "Generated.xcconfig"
-ADMOB_renewalguard_ID_IOS=ca-app-pub-1953373847953177~2728276970
+ADMOB_APP_ID_IOS=ca-app-pub-1953373847953177~2728276970
