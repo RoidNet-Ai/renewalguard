@@ -23,7 +23,7 @@ jobs:
           flutter test --dart-define=CAPTURE_SUBDIR=captures_play --dart-define=SHOT_SIZE=1170x1640 test/store_shots_test.dart
       - name: Render frames
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow numpy
           python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
           find store/screenshots -type f -name '*.png' | sort
       - if: always()

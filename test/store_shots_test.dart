@@ -26,6 +26,7 @@ import 'package:renewalguard/ui/signature_page.dart';
 import 'package:renewalguard/ui/library_page.dart';
 import 'package:renewalguard/ui/record_editor.dart';
 import 'package:renewalguard/ui/import_page.dart';
+import 'package:renewalguard/ui/tools_page.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
 /// print renewal dates and countdowns, so a capture taken on the wall clock
@@ -371,6 +372,11 @@ void main() {
           await _shoot(tester, key, 'tab_${nav[i]}$suffix');
         }
 
+
+
+        final toolsKey = GlobalKey();
+        await _pumpPage(tester, controller, toolsKey, const ToolsPage());
+        await _shoot(tester, toolsKey, 'tab_tools$suffix');
 
         final trialKey = GlobalKey();
         await _pumpPage(
