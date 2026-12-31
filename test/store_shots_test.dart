@@ -23,6 +23,9 @@ import 'package:renewalguard/app.dart';
 import 'package:renewalguard/core/theme.dart';
 import 'package:renewalguard/data/store.dart';
 import 'package:renewalguard/ui/signature_page.dart';
+import 'package:renewalguard/ui/library_page.dart';
+import 'package:renewalguard/ui/record_editor.dart';
+import 'package:renewalguard/ui/import_page.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
 /// print renewal dates and countdowns, so a capture taken on the wall clock
@@ -282,6 +285,33 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   });
 }
 
+Future<void> _pumpPage(
+  WidgetTester tester,
+  AppController controller,
+  GlobalKey key,
+  Widget page,
+) async {
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: key,
+      child: AppScope(
+        controller: controller,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(controller.spec, Brightness.light,
+              arabic: controller.arabic),
+          locale: controller.arabic ? const Locale('ar') : const Locale('en'),
+          supportedLocales: const [Locale('en'), Locale('ar')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: page,
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 600));
+}
+
 void main() {
   // The test renderer draws shadows as solid shapes by default, which turns a
   // soft button shadow into a black ring. Draw the real shadow.
@@ -340,6 +370,71 @@ void main() {
           }
           await _shoot(tester, key, 'tab_${nav[i]}$suffix');
         }
+
+
+        final trialKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          trialKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'trial'),
+          ),
+        );
+        final trialTile = find.byType(ExpansionTile).first;
+        if (trialTile.evaluate().isNotEmpty) {
+          await tester.tap(trialTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, trialKey, 'chapter_trial$suffix');
+
+        final cancelKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          cancelKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'cancel'),
+          ),
+        );
+        final cancelTile = find.byType(ExpansionTile).first;
+        if (cancelTile.evaluate().isNotEmpty) {
+          await tester.tap(cancelTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, cancelKey, 'chapter_cancel$suffix');
+
+        final pricesKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          pricesKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'prices'),
+          ),
+        );
+        final pricesTile = find.byType(ExpansionTile).first;
+        if (pricesTile.evaluate().isNotEmpty) {
+          await tester.tap(pricesTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, pricesKey, 'chapter_prices$suffix');
+
+        final editorKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          editorKey,
+          RecordEditorPage(record: controller.records.first),
+        );
+        await _shoot(tester, editorKey, 'editor$suffix');
+
+        final importKey = GlobalKey();
+        await _pumpPage(tester, controller, importKey, const ImportPage());
+        await _shoot(tester, importKey, 'import$suffix');
 
         // The home page on its own, so the frame carries no navigation bar. Pumped
         // straight over the nav tree rather than through an empty SizedBox: an
