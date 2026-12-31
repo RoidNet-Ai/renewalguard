@@ -1,0 +1,25 @@
+name: AdMob pin ids
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Fetch AdMob ids by exact name and pin in code
+        env:
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+        run: python3 .github/scripts/pin_admob.py
+      - name: Commit pinned ids
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib/core/ads/ad_config.dart android/app/build.gradle.kts ios/Flutter/Release.xcconfig
+          git diff --cached --quiet || git commit -m "Pin real AdMob app and unit ids from live records"
+          git push origin HEAD:${{ github.ref_name }}
