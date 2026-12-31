@@ -393,6 +393,7 @@ jobs:
                   assert 'NSUserTrackingUsageDescription' not in parsed, strings_file
               except Exception:
                   pass
+          print('PrivacyInfo in IPA:', [os.path.join(r, f) for r, _, fs in os.walk(app) for f in fs if f == 'PrivacyInfo.xcprivacy'])
           manifest_path = os.path.join(app, 'PrivacyInfo.xcprivacy')
           assert os.path.exists(manifest_path), 'PrivacyInfo.xcprivacy missing from IPA'
           with open(manifest_path, 'rb') as f:
