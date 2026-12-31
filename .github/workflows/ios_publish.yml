@@ -257,6 +257,11 @@ jobs:
                           seen_bundles.append((a.get("app_store") or {}).get("bundle_id"))
                       if a.get("type") == "app_store" and (a.get("app_store") or {}).get("bundle_id") == bundle:
                           k = (a.get("app_store") or {}).get("public_api_key") or a.get("public_api_key") or ""
+                          if not k.startswith("appl_"):
+                              kd = get(f"https://api.revenuecat.com/v2/projects/{proj['id']}/apps/{a['id']}/public_api_keys?limit=100")
+                              for kk in kd.get("items") or []:
+                                  if (kk.get("key") or "").startswith("appl_"):
+                                      k = kk["key"]; break
                           if k.startswith("appl_"):
                               found.append((proj["id"], a["id"], k))
               assert len(found) == 1, f"expected exactly one RevenueCat iOS app for {bundle}, found {len(found)}; projects={len(projects)} app_store_bundles={sorted(b for b in seen_bundles if b)}"
