@@ -50,13 +50,16 @@ def shot(html, path, size):
     # written. Remove the target first, and fail if it is not there afterwards.
     if os.path.exists(path):
         os.remove(path)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
-                    "file://" + hp], capture_output=True, text=True, timeout=180)
+    run = _run_chrome(path, hp, size)
     if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+        # Chrome's own words, not just the path: a bare "render failed" says the
+        # picture is missing and nothing about why, and the reason is in its
+        # stderr (a missing binary, a profile it cannot write, a page it refused
+        # to load). One line here saves a whole re-run to find out.
+        raise RuntimeError(
+            "render failed: %s (chrome exit %s) %s" % (
+                path, run.returncode,
+                (run.stderr or run.stdout or "").strip()[-800:] or "no output"))
     return path
 
 
@@ -245,5 +248,33 @@ def main():
         raise SystemExit("render refused: a frame carries the framework's debug banner")
 
 
+def _run_chrome(path, hp, size, attempts=2):
+    """Render one page, in a profile of its own, and try twice.
+
+    Chrome on a CI runner has no HOME it can always write and no session bus;
+    when it cannot open a profile it exits 0 and writes nothing, with a message
+    about a server address. A fresh --user-data-dir under /tmp, --no-first-run
+    and --disable-dev-shm-usage remove the three causes, and a second attempt
+    covers the flake. The last attempt's result is returned either way, so the
+    caller still fails loudly when Chrome genuinely cannot draw.
+    """
+    last = None
+    for _ in range(attempts):
+        profile = tempfile.mkdtemp(prefix="chrome-profile-")
+        last = subprocess.run(
+            [CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+             "--hide-scrollbars", "--force-device-scale-factor=1",
+             "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+             "--run-all-compositor-stages-before-draw",
+             "--virtual-time-budget=1500", "--screenshot=" + path,
+             "--user-data-dir=" + profile, "--no-first-run",
+             "--disable-dev-shm-usage", "--disable-extensions",
+             "file://" + hp], capture_output=True, text=True, timeout=180)
+        if os.path.exists(path):
+            return last
+    return last
+
+
 if __name__ == "__main__":
     main()
+
