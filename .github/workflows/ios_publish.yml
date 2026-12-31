@@ -249,19 +249,21 @@ jobs:
                   url = d.get("next_page")
                   if url and url.startswith("/"):
                       url = "https://api.revenuecat.com" + url
-              found = []
+              found, seen_bundles = [], []
               for proj in projects:
                   d = get(f"https://api.revenuecat.com/v2/projects/{proj['id']}/apps?limit=100")
                   for a in d.get("items") or []:
+                      if a.get("type") == "app_store":
+                          seen_bundles.append((a.get("app_store") or {}).get("bundle_id"))
                       if a.get("type") == "app_store" and (a.get("app_store") or {}).get("bundle_id") == bundle:
                           k = (a.get("app_store") or {}).get("public_api_key") or a.get("public_api_key") or ""
                           if k.startswith("appl_"):
                               found.append((proj["id"], a["id"], k))
-              assert len(found) == 1, f"expected exactly one RevenueCat iOS app for {bundle}, found {len(found)}"
+              assert len(found) == 1, f"expected exactly one RevenueCat iOS app for {bundle}, found {len(found)}; projects={len(projects)} app_store_bundles={sorted(b for b in seen_bundles if b)}"
               key, source = found[0][2], f"RevenueCat API {found[0][0]}/{found[0][1]}"
           assert key.startswith("appl_"), "RC iOS public key missing"
           with open(os.environ["GITHUB_ENV"], "a") as f:
-              f.write("RC_IOS_KEY=" + key + chr(92) + "n")
+              f.write("RC_IOS_KEY=" + key + chr(10))
           print("RC iOS key pinned from", source, "len", len(key))
           PY
           echo "::add-mask::$RC_IOS_KEY" || true
