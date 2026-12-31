@@ -10,6 +10,7 @@ import 'data/store.dart';
 import 'ui/extra_page.dart';
 import 'ui/intro.dart';
 import 'ui/library_page.dart';
+import 'ui/paywall.dart';
 import 'ui/records_page.dart';
 import 'ui/settings_page.dart';
 import 'ui/signature_page.dart';
@@ -115,6 +116,15 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
                       onDone: () {
                         setState(() => _intro = false);
                         unawaited(_rememberIntroSeen());
+                        // The paywall appears once, right after the first-run
+                        // steps: the person has just seen what the app does and
+                        // what the free tier holds, which is the honest moment to
+                        // say what the unlock costs. Closing it shows the real
+                        // discount once; showPaywall owns that rule.
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (!mounted) return;
+                          unawaited(_showPaywallAfterIntro(context));
+                        });
                       },
                     )
                   : const RootShell(),
@@ -129,6 +139,17 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
 Future<void> _rememberIntroSeen() async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.setBool('intro_seen', true);
+}
+
+/// The one paywall that follows the first-run steps, and only once: the flag is
+/// written before the sheet opens, so a person who kills the app on the sheet
+/// does not meet it again on the next launch.
+Future<void> _showPaywallAfterIntro(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool('paywall_after_intro') ?? false) return;
+  await prefs.setBool('paywall_after_intro', true);
+  if (!context.mounted) return;
+  await showPaywall(context);
 }
 
 class RootShell extends StatefulWidget {
