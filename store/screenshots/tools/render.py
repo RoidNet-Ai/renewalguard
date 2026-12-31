@@ -248,10 +248,6 @@ def main():
         raise SystemExit("render refused: a frame carries the framework's debug banner")
 
 
-if __name__ == "__main__":
-    main()
-
-
 def _run_chrome(path, hp, size, attempts=2):
     """Render one page, in a profile of its own, and try twice.
 
@@ -277,3 +273,8 @@ def _run_chrome(path, hp, size, attempts=2):
         if os.path.exists(path):
             return last
     return last
+
+
+if __name__ == "__main__":
+    main()
+
