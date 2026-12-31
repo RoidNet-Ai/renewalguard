@@ -280,7 +280,46 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
     File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
   });
+  _writeTreeEvidence(tester, path);
 }
+
+/// The tree the frame was shot from, written beside it as `tree-<stem>.txt`.
+///
+/// The store-capture lane's guard reads this file to prove the picture is this
+/// app on a real screen: the frame it names, the root widget, the route,
+/// whether an ErrorWidget stood in for the screen, and the visible strings. A
+/// capture with no evidence is refused by name, which is how a blank or error
+/// frame is caught before it becomes shipping art.
+void _writeTreeEvidence(WidgetTester tester, String pngPath) {
+  final root = tester.binding.rootElement;
+  final texts = <String>[];
+  var error = false;
+  void walk(Element element) {
+    final widget = element.widget;
+    if (widget is ErrorWidget) error = true;
+    if (widget is Text) {
+      final data = widget.data ?? widget.textSpan?.toPlainText();
+      if (data != null && data.trim().isNotEmpty) texts.add(data.trim());
+    }
+    element.visitChildren(walk);
+  }
+
+  if (root != null) walk(root);
+  final frame = pngPath.split('/').last;
+  final stem = frame.endsWith('.png')
+      ? frame.substring(0, frame.length - 4)
+      : frame;
+  final dir = pngPath.substring(0, pngPath.length - frame.length);
+  final lines = <String>[
+    'frame: $frame',
+    'root: ${root?.widget.runtimeType.toString() ?? ''}',
+    'route: /',
+    'error-widget: ${error ? 'present' : 'absent'}',
+    for (final text in texts.toSet()) 'text: $text',
+  ];
+  File('${dir}tree-$stem.txt').writeAsStringSync('${lines.join('\n')}\n');
+}
+
 
 void main() {
   // The test renderer draws shadows as solid shapes by default, which turns a

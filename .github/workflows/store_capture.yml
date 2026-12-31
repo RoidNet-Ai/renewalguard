@@ -18,6 +18,10 @@ jobs:
   capture:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
     with:
+      # Pinned to the same SDK the check lane uses: the shared lane refuses to
+      # continue when the SDK that ran is not the one the caller named, and a
+      # set re-shot on another engine is not comparable with the old one.
+      flutter_version: 3.50.3
       capture_command: flutter test test/store_shots_test.dart
       artifact_dirs: store/captures store/captures_play
       compose_command: python3 store/screenshots/tools/render.py --repo . --out store/screenshots --langs en,ar --profile both
