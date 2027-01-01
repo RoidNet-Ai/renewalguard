@@ -57,10 +57,17 @@ class _IntroPagesState extends State<IntroPages> {
                   onPageChanged: (i) => setState(() => _index = i),
                   itemBuilder: (context, i) {
                     final page = pages[i];
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
+                    return LayoutBuilder(
+                      builder: (context, constraints) =>
+                          SingleChildScrollView(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
                         HeroArt(
                           motif: c.spec.motif,
                           height: 200,
@@ -80,7 +87,10 @@ class _IntroPagesState extends State<IntroPages> {
                             color: p.inkSoft,
                           ),
                         ),
-                      ],
+                            ],
+                          ),
+                        ),
+                      ),
                     );
                   },
                 ),
