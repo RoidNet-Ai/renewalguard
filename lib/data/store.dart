@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/billing.dart';
 import '../core/seed_example.dart';
 
 import '../core/l10n.dart';
@@ -495,7 +496,9 @@ class AppController extends ChangeNotifier {
   /// Extra records earned by watching a rewarded ad.
   int adBonus = 0;
 
-  bool get atFreeLimit => records.length >= spec.freeLimit + adBonus;
+  /// Pro is never blocked; free stops at the limit plus rewarded extra.
+  bool get atFreeLimit =>
+      !Billing.isPro.value && records.length >= spec.freeLimit + adBonus;
 
   /// Grant the allowance a rewarded ad earned. Called only after the reward
   /// callback fired, so a dismissed ad changes nothing.

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import 'widgets.dart';
@@ -107,7 +106,6 @@ class LibraryPage extends StatelessWidget {
               ],
             ),
           ),
-          const BannerAdBar(),
         ],
       ),
     );

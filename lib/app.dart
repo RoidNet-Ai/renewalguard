@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/ads/ad_slots.dart';
+import 'core/ads/banner_ad_bar.dart';
 import 'core/back_guard.dart';
 import 'core/theme.dart';
 import 'data/store.dart';
@@ -267,16 +268,23 @@ class _RootShellState extends State<RootShell> {
             ],
           ),
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: (i) => setState(() => _index = i),
-          destinations: [
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const BannerAdBar(),
+            NavigationBar(
+              height: 64,
+              selectedIndex: _index,
+              onDestinationSelected: (i) => setState(() => _index = i),
+              destinations: [
             for (final id in nav)
               NavigationDestination(
                 icon: Icon(_icon(id, c.spec.signatureIcon, false)),
                 selectedIcon: Icon(_icon(id, c.spec.signatureIcon, true)),
                 label: _label(id, s),
               ),
+              ],
+            ),
           ],
         ),
       ),
