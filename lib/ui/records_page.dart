@@ -188,17 +188,16 @@ class _RecordsPageState extends State<RecordsPage> {
                   // that count printed it a second time.
                   if (!Billing.isPro.value) ...[
                     SectionCard(
-                      child: Row(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            child: Text(
+                          Text(
                               s.t('freeLimitBody', {
                                 'n': '${c.spec.freeLimit + c.adBonus}',
                               }),
-                              style: theme.textTheme.bodyMedium,
-                            ),
+                            style: theme.textTheme.bodyMedium,
                           ),
-                          const SizedBox(width: 12),
+                          const SizedBox(height: 12),
                           OutlinedButton.icon(
                             onPressed: _busy
                                 ? null
