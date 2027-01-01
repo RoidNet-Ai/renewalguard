@@ -142,7 +142,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       child: SafeArea(
         top: false,
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -203,7 +204,8 @@ class _PaywallSheetState extends State<PaywallSheet> {
               onPressed: () => Navigator.of(context).pop(true),
               child: Text(s.t('notNow')),
             ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -232,7 +234,8 @@ class DiscountSheet extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       child: SafeArea(
         top: false,
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -274,7 +277,8 @@ class DiscountSheet extends StatelessWidget {
               onPressed: () => Navigator.of(context).pop(),
               child: Text(s.t('discountClose')),
             ),
-          ],
+            ],
+          ),
         ),
       ),
     );
