@@ -18,9 +18,6 @@ class Billing {
   static bool configured = false;
   static String? lastError;
 
-  /// What Pro lifts. Free keeps unlimited manual logging and every rate.
-  static const int freeVehicles = 1;
-
   static bool get gating => !isPro.value;
 
   static Future<void> start() async {

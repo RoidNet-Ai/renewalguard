@@ -353,4 +353,19 @@ void main() {
           '("Press back again to exit")',
     );
   });
+
+  test('one shell banner above slim bar, rewarded entry, Pro unblocked', () {
+    String readPath(String path) => File(path).readAsStringSync();
+    final lib = files.map(read).join('\n');
+    expect('const BannerAdBar()'.allMatches(lib).length, 1);
+    final app = readPath('lib/app.dart');
+    expect(app.contains('const BannerAdBar()'), isTrue);
+    expect(app.contains('height: 64'), isTrue);
+    final records = readPath('lib/ui/records_page.dart');
+    expect(records.contains("s.t('rewardedOffer')"), isTrue);
+    final store = readPath('lib/data/store.dart');
+    expect(store.contains('!Billing.isPro.value'), isTrue);
+    expect(lib.contains('freeVehicles'), isFalse);
+    expect(lib.toLowerCase().contains('vehicle'), isFalse);
+  });
 }

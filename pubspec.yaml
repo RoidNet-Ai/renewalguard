@@ -1,7 +1,7 @@
 name: renewalguard
 description: "Track subscriptions and free trials with the date each one charges, the real yearly cost and a reminder before the money leaves. No bank login, no account, Arabic and English."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+4
 
 environment:
   sdk: ^3.14.0
