@@ -44,6 +44,7 @@ class RoidApp extends StatefulWidget {
 }
 
 class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
+  final _navigatorKey = GlobalKey<NavigatorState>();
   bool _resumed = true;
   late bool _intro = widget.showIntro;
 
@@ -82,6 +83,7 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
           return TickerMode(
             enabled: _resumed,
             child: MaterialApp(
+              navigatorKey: _navigatorKey,
               title: controller.spec.nameEn,
               debugShowCheckedModeBanner: false,
               theme: AppTheme.build(
@@ -124,7 +126,10 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
                         // discount once; showPaywall owns that rule.
                         WidgetsBinding.instance.addPostFrameCallback((_) {
                           if (!mounted) return;
-                          unawaited(_showPaywallAfterIntro(context));
+                          final navContext = _navigatorKey.currentContext;
+                          if (navContext != null) {
+                            unawaited(_showPaywallAfterIntro(navContext));
+                          }
                         });
                       },
                     )
